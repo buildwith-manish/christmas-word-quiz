@@ -18,7 +18,7 @@ npm run typecheck && npm run test:unit
 ## Render
 GitHub: Actions > "Render video (chunked)" > Run workflow, composition `ChristmasWord`, preset `final-1440`
 (or `preview` for a quick half-size check). It renders in parallel chunks, joins them and normalises audio to -14 LUFS.
-Upload: Actions > "Upload to YouTube" (needs the secrets that workflow lists).
+Upload: Actions > "Upload Video to YouTube (Private)" (needs the secrets that workflow lists).
 
 ## Layers
 `src/kit` -> `src/quiz/theme` -> `src/quiz/engine` -> `src/quiz/components`, `screens` -> `src/quiz/formats/emoji-clue`
