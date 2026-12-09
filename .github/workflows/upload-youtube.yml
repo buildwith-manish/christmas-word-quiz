@@ -1,0 +1,60 @@
+name: Upload Video to YouTube (Private)
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_name:
+        description: Render artifact name to download
+        required: true
+        type: string
+      video_file:
+        description: Relative path to the MP4 inside the artifact
+        required: true
+        default: out/video.mp4
+        type: string
+      title:
+        description: Video title
+        required: true
+        type: string
+      description:
+        description: Video description (include chapters)
+        required: false
+        default: ""
+        type: string
+      thumbnail_file:
+        description: Optional path to PNG thumbnail inside the artifact
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install upload dependencies
+        run: pip install google-api-python-client google-auth-oauthlib
+      - name: Download render artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: artifact
+      - name: Upload private video to YouTube
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python3 scripts/youtube_upload.py \
+            --video "artifact/${{ inputs.video_file }}" \
+            --title "${{ inputs.title }}" \
+            --description "${{ inputs.description }}" \
+            --privacy private \
+            ${{ inputs.thumbnail_file != '' && format('--thumbnail "artifact/{0}"', inputs.thumbnail_file) || '' }}

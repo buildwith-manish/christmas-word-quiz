@@ -1,0 +1,183 @@
+import React from 'react';
+import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {buildTimeline, DEFAULT_FPS, type Episode, type FormatManifest} from '../../engine';
+import {EndScreen, Hook, LevelCard, RulesSheet, ScoreCard, Scoreboard} from '../../screens';
+import {createQuizTheme} from '../../theme';
+import {EmojiClueScene} from './EmojiClueScene';
+import manifestJson from './format.json';
+
+export const EMOJI_CLUE_MANIFEST = manifestJson as FormatManifest;
+
+export type EmojiClueEpisodeProps = {
+  episode: Episode;
+};
+
+const LocalFrame: React.FC<{render: (frame: number) => React.ReactNode}> = ({render}) => {
+  const frame = useCurrentFrame();
+  return <>{render(frame)}</>;
+};
+
+export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => {
+  const theme = createQuizTheme({variant: episode.variant, episode});
+  const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST});
+  const firstLevel = episode.levels[0]?.id ?? 0;
+
+  return (
+    <AbsoluteFill>
+      {timeline.segments.map((seg, idx) => {
+        const duration = Math.max(1, seg.to - seg.from);
+        const durSec = duration / DEFAULT_FPS;
+
+        if (seg.kind === 'hook') {
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <LocalFrame
+                render={(frame) => (
+                  <Hook
+                    theme={theme}
+                    frame={frame}
+                    dur={durSec}
+                    level={firstLevel}
+                    variant="title"
+                    title={episode.title}
+                    subtitle={episode.subtitle ?? `${episode.questions.length} Emoji & Picture Clues`}
+                  />
+                )}
+              />
+            </Sequence>
+          );
+        }
+        if (seg.kind === 'rules') {
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <LocalFrame
+                render={(frame) => (
+                  <RulesSheet
+                    theme={theme}
+                    frame={frame}
+                    dur={durSec}
+                    level={firstLevel}
+                    heading="How to Play"
+                    rows={[
+                      {icon: 'rule', label: 'Clues', value: 'Combine the emoji or picture tiles'},
+                      {icon: 'timer', label: 'Timer', value: 'Call out the answer before the bar fills'},
+                      {icon: 'points', label: 'Score', value: 'Track your score across every level'},
+                    ]}
+                  />
+                )}
+              />
+            </Sequence>
+          );
+        }
+        if (seg.kind === 'levelCard') {
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <LocalFrame
+                render={(frame) => (
+                  <LevelCard
+                    theme={theme}
+                    frame={frame}
+                    dur={durSec}
+                    level={seg.level.id}
+                    badge={String(seg.level.index + 1)}
+                    title={seg.level.name}
+                  />
+                )}
+              />
+            </Sequence>
+          );
+        }
+        if (seg.kind === 'question') {
+          const localPhases = {
+            intro: {from: seg.phases.intro.from - seg.from, to: seg.phases.intro.to - seg.from},
+            read: {from: seg.phases.read.from - seg.from, to: seg.phases.read.to - seg.from},
+            timer: {from: seg.phases.timer.from - seg.from, to: seg.phases.timer.to - seg.from},
+            reveal: {from: seg.phases.reveal.from - seg.from, to: seg.phases.reveal.to - seg.from},
+            ...(seg.phases.dyk
+              ? {dyk: {from: seg.phases.dyk.from - seg.from, to: seg.phases.dyk.to - seg.from}}
+              : {}),
+            hold: {from: seg.phases.hold.from - seg.from, to: seg.phases.hold.to - seg.from},
+          };
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <EmojiClueScene
+                theme={theme}
+                question={seg.question}
+                phases={localPhases}
+                totalQuestions={episode.questions.length}
+              />
+            </Sequence>
+          );
+        }
+        if (seg.kind === 'scoreCard') {
+          const played = episode.questions.filter((q) => {
+            const qLvl = episode.levels.find((l) => l.id === q.level);
+            return (qLvl?.index ?? 0) <= seg.level.index;
+          }).length;
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <LocalFrame
+                render={(frame) => (
+                  <ScoreCard
+                    theme={theme}
+                    frame={frame}
+                    dur={durSec}
+                    level={seg.level.id}
+                    heading={`${seg.level.name} Complete`}
+                    played={played}
+                    total={episode.questions.length}
+                    levels={episode.levels.slice(0, seg.level.index + 1).map((l) => {
+                      const count = episode.questions.filter((q) => q.level === l.id).length;
+                      return {level: l.id, label: l.name, done: count, total: count};
+                    })}
+                  />
+                )}
+              />
+            </Sequence>
+          );
+        }
+        if (seg.kind === 'scoreboard') {
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <LocalFrame
+                render={(frame) => (
+                  <Scoreboard
+                    theme={theme}
+                    frame={frame}
+                    dur={durSec}
+                    level={firstLevel}
+                    heading="Final Rank"
+                    ranks={[
+                      {name: 'Emoji Master', range: `${episode.questions.length}`},
+                      {name: 'Sharp Eye', range: `${Math.max(1, episode.questions.length - 1)}`},
+                      {name: 'Clue Rookie', range: '0–1'},
+                    ]}
+                  />
+                )}
+              />
+            </Sequence>
+          );
+        }
+        if (seg.kind === 'outro') {
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <LocalFrame
+                render={(frame) => (
+                  <EndScreen
+                    theme={theme}
+                    frame={frame}
+                    dur={durSec}
+                    level={firstLevel}
+                    headline={episode.title}
+                    lines={[{text: 'Thanks for playing! Drop your score below.', at: 0.4, icon: 'comment'}]}
+                  />
+                )}
+              />
+            </Sequence>
+          );
+        }
+        return null;
+      })}
+    </AbsoluteFill>
+  );
+};

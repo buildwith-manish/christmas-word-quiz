@@ -1,0 +1,26 @@
+{
+  "note": "Used by scripts/kit_render.mjs --preset and .github/workflows/render-video.yml `preset`. profile = kit render profile (draft/review/final) that sets kitRender.profile. Compositions are authored at 2560x1440 (see CLAUDE.md), so scale 1 is native 1440p and scale 1.5 is 3840x2160 (4K).",
+  "presets": {
+    "preview": {
+      "profile": "draft",
+      "scale": 0.5,
+      "crf": 28,
+      "x264Preset": "veryfast",
+      "audioBitrate": "160k"
+    },
+    "final-1440": {
+      "profile": "final",
+      "scale": 1,
+      "crf": 16,
+      "x264Preset": "slow",
+      "audioBitrate": "320k"
+    },
+    "final-4k": {
+      "profile": "final",
+      "scale": 1.5,
+      "crf": 17,
+      "x264Preset": "slow",
+      "audioBitrate": "320k"
+    }
+  }
+}

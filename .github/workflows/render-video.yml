@@ -1,0 +1,320 @@
+name: Render video (chunked)
+
+# Renders one composition as N frame-range chunks in parallel (video only), renders the audio once, checks the
+# frame count and the audio length, then joins everything into one mp4 with a two-pass loudnorm to -14 LUFS.
+# Built from ios-motion-kit's reusable-render.yml (plan -> matrix -> audio -> concat, chunk caching, resume) and
+# guess-the-word's dontsay-quiz:.github/workflows/render-video.yml (save-chunk-before-merge, cleanup). Unlike
+# reusable-render.yml this is not a reusable workflow and needs no KIT_TOKEN: everything this kit renders lives
+# in this repo (no submodule, no private-release data fetch).
+#
+# Start it: Actions > "Render video (chunked)" > Run workflow > composition (required), preset (optional).
+# Continue: if some chunks failed, "Re-run failed jobs" in the same run (cached chunks are kept); or start a new
+#   run with `resume_from_run` set to the earlier run id (its finished chunks / audio are reused).
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: 'Composition id to render'
+        required: true
+      preset:
+        description: 'render-presets.json preset: preview, final-1440 or final-4k'
+        required: false
+        default: 'final-1440'
+      chunk_frames:
+        description: 'Frames per piece (max 256 pieces)'
+        required: false
+        default: '270'
+      frames:
+        description: 'Optional frame range a-b (smoke tests only; empty = the whole composition)'
+        required: false
+        default: ''
+      lufs:
+        description: 'Target integrated loudness (LUFS)'
+        required: false
+        default: '-14'
+      true_peak:
+        description: 'True peak ceiling (dBTP)'
+        required: false
+        default: '-1'
+      output_name:
+        description: 'File / artifact name (without extension)'
+        required: false
+        default: 'video'
+      force_rerender:
+        description: 'Ignore cached / resumed pieces and render everything again'
+        required: false
+        type: boolean
+        default: false
+      resume_from_run:
+        description: 'Run id of an earlier run whose finished chunks / audio should be reused'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: write # the cleanup job deletes this run's chunk artifacts
+
+env:
+  ENTRY: src/index.ts
+  KIT_NO_DOWNLOAD: '1'
+
+jobs:
+  # --------------------------------------------------------------------------------------------
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      total: ${{ steps.plan.outputs.total }}
+      fps: ${{ steps.plan.outputs.fps }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      preset_scale: ${{ steps.preset.outputs.preset_scale }}
+      preset_crf: ${{ steps.preset.outputs.preset_crf }}
+      preset_xp: ${{ steps.preset.outputs.preset_xp }}
+      preset_ab: ${{ steps.preset.outputs.preset_ab }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            ~/.cache/ms-playwright
+            /tmp/chromium
+          key: ${{ runner.os }}-kit-chromium-${{ hashFiles('package-lock.json') }}
+      - name: Browser dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+      - id: preset
+        run: node scripts/kit_preset_env.mjs "${{ inputs.preset }}" >> "$GITHUB_OUTPUT"
+      - id: plan
+        run: |
+          FR=""; if [ -n "${{ inputs.frames }}" ]; then FR="--frames=${{ inputs.frames }}"; fi
+          node scripts/kit_ci_plan.mjs --comp "${{ inputs.composition }}" --entry "$ENTRY" --chunk-frames ${{ inputs.chunk_frames }} $FR
+
+  # --------------------------------------------------------------------------------------------
+  # One job per chunk. Video only (--muted); the sound is rendered once in the `audio` job so no seam appears
+  # where chunks meet.
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    name: render ${{ matrix.id }} (frames ${{ matrix.start }}-${{ matrix.end }})
+    strategy:
+      fail-fast: false
+      max-parallel: 39
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - name: Try this chunk from the earlier run
+        if: ${{ inputs.resume_from_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: chunk-${{ matrix.id }}
+          path: out/clips
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.resume_from_run }}
+        continue-on-error: true
+
+      - uses: actions/checkout@v4
+      - name: Cached chunk (same sources, same settings)
+        if: ${{ !inputs.force_rerender }}
+        uses: actions/cache@v4
+        with:
+          path: out/clips/chunk-${{ matrix.id }}.mp4
+          key: kit-chunk-${{ inputs.composition }}-${{ inputs.preset }}-${{ matrix.id }}-${{ matrix.start }}-${{ matrix.end }}-${{ hashFiles('src/**', 'public/**', 'package-lock.json') }}
+
+      - name: Is the chunk already there?
+        id: have
+        run: |
+          F="out/clips/chunk-${{ matrix.id }}.mp4"
+          if [ "${{ inputs.force_rerender }}" != "true" ] && [ -f "$F" ] && [ "$(stat -c%s "$F")" -gt 20000 ]; then
+            echo "have=true" >> "$GITHUB_OUTPUT"; echo "Reusing $F"
+          else
+            rm -f "$F"; echo "have=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.have.outputs.have != 'true'
+        with: { node-version: 22, cache: npm }
+      - name: Install
+        if: steps.have.outputs.have != 'true'
+        run: |
+          npm ci
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+      - uses: actions/cache@v4
+        if: steps.have.outputs.have != 'true'
+        with:
+          path: |
+            ~/.cache/remotion
+            ~/.cache/ms-playwright
+            /tmp/chromium
+          key: ${{ runner.os }}-kit-chromium-${{ hashFiles('package-lock.json') }}
+      - name: Render the chunk (h264, bt709, video only)
+        if: steps.have.outputs.have != 'true'
+        run: |
+          mkdir -p out/clips
+          SCALE='${{ needs.plan.outputs.preset_scale }}'; SCALE=${SCALE:-1}
+          CRF='${{ needs.plan.outputs.preset_crf }}'; CRF=${CRF:-16}
+          XP='${{ needs.plan.outputs.preset_xp }}'; XP=${XP:-slow}
+          npx remotion render "$ENTRY" "${{ inputs.composition }}" "out/clips/chunk-${{ matrix.id }}.mp4" \
+            --frames=${{ matrix.start }}-${{ matrix.end }} --muted --codec=h264 --crf=$CRF --x264-preset=$XP \
+            --color-space=bt709 --scale=$SCALE --concurrency=$(nproc) --log=error > render.log 2>&1 \
+            || { echo "::error::remotion render failed: $(tail -c 600 render.log | tr '\n' ' ')"; exit 1; }
+          FRAMES=$(( ${{ matrix.end }} - ${{ matrix.start }} + 1 ))
+          ACTUAL_FRAMES=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "out/clips/chunk-${{ matrix.id }}.mp4")
+          echo "chunk ${{ matrix.id }}: $ACTUAL_FRAMES frames (expected $FRAMES)"
+          [ "$ACTUAL_FRAMES" = "$FRAMES" ] || { echo "::error::chunk ${{ matrix.id }} has $ACTUAL_FRAMES frames, expected $FRAMES"; exit 1; }
+
+      # saved BEFORE the merge, so a failed merge or a failed sibling job never loses this chunk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.id }}
+          path: out/clips/chunk-${{ matrix.id }}.mp4
+          retention-days: 7
+          compression-level: 0
+          overwrite: true
+
+  # --------------------------------------------------------------------------------------------
+  audio:
+    needs: plan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try the audio from the earlier run
+        if: ${{ inputs.resume_from_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-track
+          path: out/audio
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.resume_from_run }}
+        continue-on-error: true
+
+      - name: Is the audio already there?
+        id: have
+        run: |
+          if [ "${{ inputs.force_rerender }}" != "true" ] && [ -s out/audio/audio.wav ]; then
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.have.outputs.have != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.have.outputs.have != 'true'
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+        if: steps.have.outputs.have != 'true'
+      - name: Browser dependencies
+        if: steps.have.outputs.have != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+      - uses: actions/cache@v4
+        if: steps.have.outputs.have != 'true'
+        with:
+          path: |
+            ~/.cache/remotion
+            ~/.cache/ms-playwright
+            /tmp/chromium
+          key: ${{ runner.os }}-kit-chromium-${{ hashFiles('package-lock.json') }}
+      - name: Render the whole soundtrack once (audio only)
+        if: steps.have.outputs.have != 'true'
+        run: |
+          mkdir -p out/audio
+          FR=""; if [ -n "${{ inputs.frames }}" ]; then FR="--frames=${{ inputs.frames }}"; fi
+          npx remotion render "$ENTRY" "${{ inputs.composition }}" out/audio/audio.wav --codec=wav --log=error $FR > audio.log 2>&1 \
+            || { echo "::error::remotion audio render failed: $(tail -c 600 audio.log | tr '\n' ' ')"; exit 1; }
+      - name: Check the soundtrack length
+        run: |
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/audio/audio.wav)
+          E=$(python3 -c "print(round(${{ needs.plan.outputs.total }} / ${{ needs.plan.outputs.fps }}.0, 3))")
+          echo "audio ${D}s, video ${E}s"
+          python3 -c "import sys; sys.exit(0 if abs(float('$D') - float('$E')) < 0.5 else 1)" || { echo "::error::soundtrack (${D}s) and video (${E}s) differ in length"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with: { name: audio-track, path: out/audio/audio.wav, retention-days: 7, compression-level: 0, overwrite: true }
+
+  # --------------------------------------------------------------------------------------------
+  concat:
+    needs: [plan, render, audio]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { pattern: chunk-*, path: out/clips, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: audio-track, path: out/audio }
+
+      - name: Check that nothing is missing
+        env:
+          CHUNKS: ${{ needs.plan.outputs.chunks }}
+        run: |
+          WANT=$(python3 -c "import json,os; print(len(json.loads(os.environ['CHUNKS'])))")
+          HAVE=$(ls out/clips/chunk-*.mp4 2>/dev/null | wc -l)
+          [ "$HAVE" = "$WANT" ] || { echo "::error::$HAVE of $WANT chunks present. Use 'Re-run failed jobs': finished chunks are kept."; exit 1; }
+          [ -s out/audio/audio.wav ] || { echo "::error::missing out/audio/audio.wav"; exit 1; }
+
+      - name: Join the chunks (no re-encode) and check the total frame count
+        run: |
+          cd out
+          for f in $(ls clips/chunk-*.mp4 | sort -V); do echo "file '$PWD/$f'"; done > concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy video_only.mp4
+          FRAMES=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 video_only.mp4)
+          echo "joined frames: $FRAMES, expected ${{ needs.plan.outputs.total }}"
+          [ "$FRAMES" = "${{ needs.plan.outputs.total }}" ] || { echo "::error::joined video has $FRAMES frames, expected ${{ needs.plan.outputs.total }}"; exit 1; }
+
+      - name: Mix in the soundtrack (two-pass loudnorm) and mux
+        run: |
+          cd out
+          I=${{ inputs.lufs }}; TP=${{ inputs.true_peak }}
+          stats=$(ffmpeg -hide_banner -nostats -i audio/audio.wav -af "loudnorm=I=$I:TP=$TP:LRA=11:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
+          get() { echo "$stats" | python3 -c "import sys,json; print(json.load(sys.stdin)['$1'])"; }
+          case "$(get input_i)" in
+            *inf*) echo "soundtrack is silent: loudnorm skipped"; AF="anull" ;;
+            *) AF="loudnorm=I=$I:TP=$TP:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true" ;;
+          esac
+          ffmpeg -y -v error -i video_only.mp4 -i audio/audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a ${{ needs.plan.outputs.preset_ab || '320k' }} -ar 48000 \
+            -af "$AF" -shortest -movflags +faststart "${{ inputs.output_name }}.mp4"
+          ls -l "${{ inputs.output_name }}.mp4"
+
+      - name: Check that the audio and video lengths match
+        run: |
+          cd out
+          V=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "${{ inputs.output_name }}.mp4")
+          A=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 "${{ inputs.output_name }}.mp4")
+          echo "video ${V}s, audio ${A}s"
+          python3 - "$V" "$A" <<'PY'
+          import sys
+          v, a = float(sys.argv[1]), float(sys.argv[2])
+          d = abs(v - a)
+          print(f"difference {d:.3f}s (allowed 0.150s)")
+          if d > 0.15:
+              print("::error title=audio and video lengths differ::video %.3fs, audio %.3fs." % (v, a))
+              sys.exit(1)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: '${{ inputs.output_name }}-${{ inputs.composition }}'
+          path: 'out/${{ inputs.output_name }}.mp4'
+          retention-days: 14
+          compression-level: 0
+
+  # --------------------------------------------------------------------------------------------
+  # Only after the merge succeeded and the final video is saved: delete this run's chunk and audio artifacts.
+  cleanup:
+    needs: concat
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the chunk and audio artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --jq '.artifacts[] | select(.name | test("^(chunk-|audio-track$)")) | .id' |
+          while read -r ID; do
+            echo "deleting artifact $ID"
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$ID"
+          done

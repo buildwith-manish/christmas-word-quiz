@@ -1,0 +1,21 @@
+{
+  "name": "emoji-clue",
+  "variant": "christmas",
+  "description": "Emoji and picture clue format: two or more glass clue tiles above a segmented timer pill that morphs into the answer.",
+  "timings": {
+    "introSec": 2.0,
+    "readSec": 1.0,
+    "timerSec": 8.0,
+    "revealSec": 3.2,
+    "dykSec": 2.5
+  },
+  "segments": {
+    "hook": true,
+    "rules": true,
+    "levelCards": true,
+    "firstLevelCard": true,
+    "scoreCards": true,
+    "scoreboard": true,
+    "outro": true
+  }
+}

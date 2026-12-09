@@ -1,0 +1,24 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {buildTimeline, DEFAULT_FPS, parseEpisode} from '../quiz/engine';
+import {QUIZ_CANVAS} from '../quiz/theme';
+import {EMOJI_CLUE_MANIFEST, EmojiClueEpisode} from '../quiz/formats/emoji-clue';
+import raw from '../../episodes/christmas-word.json';
+
+/** The video. Edit episodes/christmas-word.json (questions, levels, timings); nothing else needs to change. */
+const episode = parseEpisode(raw);
+const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST});
+
+const ChristmasWordRegister: React.FC = () => (
+  <Composition
+    id="ChristmasWord"
+    component={EmojiClueEpisode}
+    durationInFrames={Math.max(1, timeline.totalFrames)}
+    fps={DEFAULT_FPS}
+    width={QUIZ_CANVAS.landscape.width}
+    height={QUIZ_CANVAS.landscape.height}
+    defaultProps={{episode}}
+  />
+);
+
+export default ChristmasWordRegister;
