@@ -1,6 +1,7 @@
 import React from 'react';
 import {SPRING, iosEase, iosSpring} from '../../kit/motion';
 import {IosBackground, layoutOf, levelStyle, ref, textStyle, type QuizTheme} from '../theme';
+import {LevelAd} from './LevelAd';
 import {clamp01, exitSpring, riseStyle, springIn, timeOf, type LevelRef} from './shared';
 
 export type LevelCardProps = {
@@ -10,7 +11,9 @@ export type LevelCardProps = {
   dur: number;
   level: LevelRef;
   /** `launch`: an app icon zooms to fill the screen. `title`: text over the level backdrop. */
-  variant?: 'launch' | 'title';
+  variant?: 'launch' | 'title' | 'ad';
+  /** `ad` only: how many levels the episode has (for the progress capsule). */
+  levelCount?: number;
   title: string;
   subtitle?: string;
   /** Text inside the launching icon (the level number). */
@@ -25,7 +28,8 @@ const DEFAULT_GRID = {cols: 4, rows: 3, iconCol: 2, iconRow: 1};
 export const levelCardMarks = (dur: number) => ({gridIn: 0.3, press: 0.5, launch: 0.7, text: 1.0, subtitle: 1.15, exit: Math.max(0, dur - 0.5)});
 
 /** The level card. Level name, subtitle and badge come from the episode; colour from the level's accent. */
-export const LevelCard: React.FC<LevelCardProps> = ({theme, frame, dur, level, variant = 'launch', title, subtitle, badge, grid = DEFAULT_GRID}) => {
+export const LevelCard: React.FC<LevelCardProps> = ({theme, frame, dur, level, variant = 'launch', title, subtitle, badge, grid = DEFAULT_GRID, levelCount = 3}) => {
+  if (variant === 'ad') return <LevelAd theme={theme} frame={frame} dur={dur} level={level} title={title} subtitle={subtitle} levelNumber={Number(badge) || 1} levelCount={levelCount} />;
   const t = timeOf(theme, frame);
   const lv = levelStyle(theme, level);
   const L = layoutOf(theme);

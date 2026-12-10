@@ -117,6 +117,9 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     level={seg.level.id}
                     badge={String(seg.level.index + 1)}
                     title={seg.level.name}
+                    variant="ad"
+                    levelCount={episode.levels.length}
+                    subtitle={`${episode.questions.filter((q) => q.level === seg.level.id).length} words · ${seg.level.timerSec} s timer`}
                   />
                 )}
               />
