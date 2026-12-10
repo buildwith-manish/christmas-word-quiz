@@ -6,3 +6,5 @@
 | whoosh, pop, tick, tick-urgent, time-up, chime, reveal | Synthesized by `scripts/synth_sfx.py` (no samples) | Original |
 
 The scene currently uses only the Kenney files. The synthesized set is kept as an alternative.
+
+| notif, tink, taptic, swoosh-soft, success | Synthesized by `scripts/synth_ios_sfx.py` (iOS-style glass notes, picker tick, haptic thud, sent sweep, pay-style ding) | Original |

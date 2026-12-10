@@ -2,6 +2,7 @@ import React from 'react';
 import {SPRING, iosSpring, staggerDelay} from '../../kit/motion';
 import {TimerPill} from '../components/question';
 import type {BonusRound as BonusData} from '../engine';
+import {SfxTrack, type SfxEvent} from '../sound/SfxTrack';
 import {clamp01, exitSpring, riseStyle, springIn, timeOf, type LevelRef} from '../screens/shared';
 import {IosBackground, glassPanel, layoutOf, levelStyle, ref, textStyle, type QuizTheme} from '../theme';
 
@@ -113,9 +114,39 @@ export const BonusRound: React.FC<BonusRoundProps> = ({theme, frame, dur, level,
     );
   }
 
+  const PENTA = [1, 1.122, 1.26, 1.498];
+  const stag = (i: number) => staggerDelay(i, theme.motion.stagger.tight);
+  const sounds: SfxEvent[] = [
+    {sfx: 'swoosh-soft', at: 0.05, volume: 0.22},
+    {sfx: 'tink', at: 0.15, volume: 0.3, rate: 1.5},
+    ...[3, 2, 1].map((back): SfxEvent => ({sfx: 'thump', at: play.to - back, volume: 0.35, rate: 1.042})),
+    {sfx: 'success', at: reveal.from, volume: 0.45},
+    {sfx: 'shimmer', at: reveal.from + 0.2, volume: 0.2},
+  ];
+  const span = Math.max(0.01, play.to - play.from);
+  if (type === 'blur-rush') sounds.push({sfx: 'tink', at: play.from + span / 3, volume: 0.3, rate: 1.26}, {sfx: 'tink', at: play.from + (2 * span) / 3, volume: 0.3, rate: 1.5});
+  if (type === 'mash-up') sounds.push({sfx: 'tile', at: 0.15, volume: 0.32}, {sfx: 'tile', at: 0.3, volume: 0.32, rate: 1.335}, {sfx: 'taptic', at: reveal.from, volume: 0.4});
+  if (type === 'odd-one-out') list(d.emojis).forEach((_, i) => sounds.push({sfx: 'tink', at: 0.2 + stag(i), volume: 0.3, rate: PENTA[i % 4]}));
+  if (type === 'odd-one-out') sounds.push({sfx: 'taptic', at: reveal.from, volume: 0.4});
+  if (type === 'missing-emoji') {
+    list(d.sequence).forEach((_, i) => sounds.push({sfx: 'tink', at: 0.2 + stag(i), volume: 0.3, rate: PENTA[i % 4]}));
+    sounds.push({sfx: 'swoosh-soft', at: reveal.from, volume: 0.25});
+  }
+  if (type === 'spin-wheel') {
+    const n = Math.max(1, list(d.wheel).length);
+    const total = Number(d.landIndex ?? 0) + 4 * n;
+    const sp0 = phases.spin ?? {from: 2, to: 5};
+    for (let k = 1; k <= total; k++) {
+      const f = k / total;
+      const at = sp0.from + (1 - Math.pow(1 - f, 1 / 3)) * (sp0.to - sp0.from);
+      sounds.push({sfx: 'tink', at, volume: 0.12 + 0.2 * f, rate: 1.1 - 0.2 * f});
+    }
+    sounds.push({sfx: 'taptic', at: sp0.to, volume: 0.45});
+  }
   const showTimer = t >= play.from - 0.2;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out, overflow: 'hidden'}}>
+      <SfxTrack events={sounds} fps={theme.canvas.fps} />
       <IosBackground theme={theme} accent={lv.accent} background={lv.background} frame={frame} />
       <div style={{position: 'absolute', left: r(L.safeX), right: r(L.safeX), top: r(L.content.top), bottom: r(L.safeBottom), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', textAlign: 'center'}}>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: r(14), ...riseStyle(intro, r(20))}}>

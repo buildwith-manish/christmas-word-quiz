@@ -1,6 +1,7 @@
 import React from 'react';
 import {SPRING, iosSpring, staggerDelay} from '../../kit/motion';
 import {IosBackground, glassPanel, layoutOf, levelStyle, ref, textStyle, type QuizTheme} from '../theme';
+import {SfxTrack, type SfxEvent} from '../sound/SfxTrack';
 import {clamp01, exitSpring, riseStyle, springIn, timeOf, type LevelRef} from './shared';
 
 export type HookNotification = {appName: string; title: string; body: string; timeLabel: string; icon?: string};
@@ -49,8 +50,16 @@ export const Hook: React.FC<HookProps> = ({theme, frame, dur, level, variant = '
   const bannerIn = iosSpring(t - m.bannerIn, SPRING.GENTLE);
   const bannerOut = clamp01((t - m.bannerOut) / 0.2);
   const bannerW = Math.min(523, L.content.w);
+  const PENTA = [1, 1.122, 1.26, 1.498];
+  const sounds: SfxEvent[] = [
+    ...(variant === 'lock' && notification ? [{sfx: 'notif', at: m.bannerIn, volume: 0.5} as SfxEvent, {sfx: 'swoosh-soft', at: m.bannerOut, volume: 0.22} as SfxEvent] : []),
+    {sfx: 'taptic', at: m.title, volume: 0.4},
+    ...tiles.map((_, i): SfxEvent => ({sfx: 'tink', at: m.title + 0.2 + staggerDelay(i, theme.motion.stagger.tight), volume: 0.3, rate: PENTA[i % 4]})),
+    ...facts.map((_, i): SfxEvent => ({sfx: 'tink', at: m.facts + staggerDelay(i, theme.motion.stagger.tight), volume: 0.2, rate: 1.5 * PENTA[i % 4]})),
+  ];
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out, overflow: 'hidden'}}>
+      <SfxTrack events={sounds} fps={theme.canvas.fps} />
       <div style={{position: 'absolute', inset: 0, filter: variant === 'lock' ? `blur(${r(glass.blur * 0.6 * (1 - clamp01(tp * 1.5)))}px)` : undefined}}>
         <IosBackground theme={theme} accent={lv.accent} background={lv.background} frame={frame} />
       </div>
