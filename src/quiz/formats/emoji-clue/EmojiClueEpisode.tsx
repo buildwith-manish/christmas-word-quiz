@@ -3,6 +3,8 @@ import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {buildTimeline, DEFAULT_FPS, type Episode, type FormatManifest} from '../../engine';
 import {EndScreen, Hook, LevelCard, RulesSheet, ScoreCard, Scoreboard} from '../../screens';
 import {createQuizTheme} from '../../theme';
+import type {ParsedEpisode} from '../../engine/schema';
+import {parseEmojiClueData} from './types';
 import {EmojiClueScene} from './EmojiClueScene';
 import manifestJson from './format.json';
 
@@ -21,6 +23,8 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
   const theme = createQuizTheme({variant: episode.variant, episode});
   const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST});
   const firstLevel = episode.levels[0]?.id ?? 0;
+  const hookCopy = (episode as ParsedEpisode).copy?.hook;
+  const hookTiles = (episode.questions[0] ? parseEmojiClueData(episode.questions[0]).tiles : []).map((x) => x.emoji ?? '').filter(Boolean).slice(0, 4);
 
   return (
     <AbsoluteFill>
@@ -38,7 +42,12 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     frame={frame}
                     dur={durSec}
                     level={firstLevel}
-                    variant="title"
+                    variant="lock"
+                    lockSec={1.6}
+                    tiles={hookTiles}
+                    notification={hookCopy?.notification ?? {appName: 'CLUE', title: 'Guess the movie', body: hookTiles.join(' ') || '🎄🎬', timeLabel: 'now', icon: '🎄'}}
+                    eyebrow={hookCopy?.eyebrow ?? 'Only 1 in 10 get them all'}
+                    facts={hookCopy?.facts ?? [`${episode.questions.length} clues`, 'No pausing', 'Score yourself']}
                     title={episode.title}
                     subtitle={episode.subtitle ?? `${episode.questions.length} Emoji & Picture Clues`}
                   />
