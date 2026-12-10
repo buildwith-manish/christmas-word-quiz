@@ -119,7 +119,7 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     title={seg.level.name}
                     variant="ad"
                     levelCount={episode.levels.length}
-                    subtitle={`${episode.questions.filter((q) => q.level === seg.level.id).length} words · ${seg.level.timerSec} s timer`}
+                    subtitle={(() => { const n = episode.questions.filter((q) => q.level === seg.level.id).length; return `${n} ${n === 1 ? 'word' : 'words'} · ${seg.level.timerSec} s timer`; })()}
                   />
                 )}
               />
