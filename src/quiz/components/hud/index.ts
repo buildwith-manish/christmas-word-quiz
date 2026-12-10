@@ -1,4 +1,5 @@
 export {ScoreHud, type ScoreHudProps} from './ScoreHud';
+export {QuestionChip, type QuestionChipProps} from './QuestionChip';
 export {StatusPill, type StatusPillProps} from './StatusPill';
 export {ToastChip, ChipRow, ChipStack, SourceLine, chipText, type ToastTiming, type ToastChipProps, type ChipLine, type ChipStackProps, type SourceLineProps} from './ToastChips';
 export {PointsPill, PILL_MORPH, type PointsPillProps} from './PointsPill';

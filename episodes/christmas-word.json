@@ -5,13 +5,14 @@
   "title": "Guess the Christmas Word",
   "subtitle": "Emoji clues · Can you get them all?",
   "levels": [
-    {"id": "easy", "name": "Jingle Bells", "timerSec": 7},
-    {"id": "hard", "name": "North Pole", "timerSec": 8}
+    {"id": "easy", "name": "Jingle Bells", "timerSec": 7, "accent": "#30D158"},
+    {"id": "medium", "name": "Snow Globe", "timerSec": 8, "accent": "#30D158"},
+    {"id": "hard", "name": "North Pole", "timerSec": 9, "accent": "#30D158"}
   ],
   "questions": [
     {"id": "q1", "level": "easy", "prompt": "Guess the Christmas word", "answer": "Snowman",
      "data": {"caption": "Guess the Christmas word", "tiles": [{"emoji": "❄️"}, {"emoji": "🧍"}]}},
-    {"id": "q2", "level": "easy", "prompt": "Guess the Christmas word", "answer": "Reindeer",
+    {"id": "q2", "level": "medium", "prompt": "Guess the Christmas word", "answer": "Reindeer",
      "data": {"caption": "Guess the Christmas word", "tiles": [{"emoji": "👑"}, {"emoji": "🦌"}]}},
     {"id": "q3", "level": "hard", "prompt": "Guess the Christmas word", "answer": "Mistletoe",
      "data": {"caption": "Star round", "featured": true, "tiles": [{"emoji": "🌿"}, {"emoji": "🦶"}]}}

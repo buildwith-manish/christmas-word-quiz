@@ -245,10 +245,26 @@ export interface TimerPillProps extends TimerBaseProps {
   height?: number;
   /** The title pill never grows wider than this (reference units). */
   maxWidth?: number;
+  /** A band of light that sweeps across the title: `progress` 0..1 (outside 0..1 shows no band). */
+  shine?: {progress: number; color: string};
+  /** Soft coloured glow around the pill once the title is shown: `amount` 0..1. */
+  glow?: {color: string; amount: number};
 }
 
+/** Text painted with a moving band of light: `p` 0..1 sweeps the band from left of the word to right of it. */
+const shineStyle = (base: string, light: string, p: number): React.CSSProperties => {
+  const c = -25 + 150 * p;
+  return {
+    backgroundImage: `linear-gradient(100deg, ${base} ${c - 16}%, ${light} ${c}%, ${base} ${c + 16}%)`,
+    WebkitBackgroundClip: 'text',
+    backgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    color: 'transparent',
+  };
+};
+
 /** Segmented bar that flashes when full and morphs into the title pill (christmas TimerToPill). Backdrop blur is off: it is a small pill. */
-export const TimerPill: React.FC<TimerPillProps> = ({theme, t: tProp, start, duration, accent, segments, title, morphAt, colors, width = 520, height = 44, maxWidth = 900}) => {
+export const TimerPill: React.FC<TimerPillProps> = ({theme, t: tProp, start, duration, accent, segments, title, morphAt, colors, width = 520, height = 44, maxWidth = 900, shine, glow}) => {
   const t = useSeconds(theme, tProp);
   const plan = pillPlan(start, duration, segments, morphAt);
   const {color: C} = theme.quiz;
@@ -280,7 +296,7 @@ export const TimerPill: React.FC<TimerPillProps> = ({theme, t: tProp, start, dur
 
   return (
     <div style={{width: Math.max(capW, w), height: Math.max(capH, h), display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-      <div style={{...flat, position: 'relative', width: w, height: h, transform: `scale(${1 + 0.018 * flash})`, boxShadow: `${flat.boxShadow}, 0 0 ${px(theme, 34 * flash)}px ${mix(accent, 0.55, 'transparent')}`}}>
+      <div style={{...flat, position: 'relative', width: w, height: h, transform: `scale(${1 + 0.018 * flash})`, boxShadow: `${flat.boxShadow}, 0 0 ${px(theme, 34 * flash)}px ${mix(accent, 0.55, 'transparent')}${glow && glow.amount > 0.001 ? `, 0 0 ${px(theme, 46 * glow.amount)}px ${mix(glow.color, 0.5 * glow.amount, 'transparent')}` : ''}`}}>
         <div style={{position: 'absolute', left: (w - capW) / 2, top: (h - capH) / 2, width: capW, height: capH, opacity: barOpacity, transform: `scaleX(${1 - 0.3 * mc})`}}>
           {Array.from({length: segments}, (_, i) => {
             const f = ease(t, plan.fills[i], PILL.fillSec);
@@ -297,7 +313,7 @@ export const TimerPill: React.FC<TimerPillProps> = ({theme, t: tProp, start, dur
         </div>
         {titleK > 0 ? (
           <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: titleK, transform: `translateY(${px(theme, 6) * (1 - titleK)}px)`}}>
-            <span style={{...textStyle(theme, 'title'), fontSize: fit, whiteSpace: 'nowrap'}}>{title}</span>
+            <span style={{...textStyle(theme, 'title'), fontSize: fit, whiteSpace: 'nowrap', ...(shine && shine.progress > 0 && shine.progress < 1 ? shineStyle(C.text.primary, shine.color, shine.progress) : null)}}>{title}</span>
           </div>
         ) : null}
       </div>
