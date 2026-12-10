@@ -7,6 +7,8 @@ import type {ParsedEpisode} from '../../engine/schema';
 import {parseEmojiClueData} from './types';
 import {BonusRound} from '../../bonus';
 import {VoiceTrack} from '../../sound/VoiceTrack';
+import {QuizMatrixBadge} from '../../components/hud';
+import {layoutOf, ref} from '../../theme';
 import {EmojiClueScene} from './EmojiClueScene';
 import manifestJson from './format.json';
 
@@ -14,6 +16,19 @@ export const EMOJI_CLUE_MANIFEST = manifestJson as FormatManifest;
 
 export type EmojiClueEpisodeProps = {
   episode: Episode;
+};
+
+const Watermark: React.FC<{theme: ReturnType<typeof createQuizTheme>; since: number; until: number}> = ({theme, since, until}) => {
+  const frame = useCurrentFrame();
+  const t = frame / DEFAULT_FPS;
+  const L = layoutOf(theme);
+  const fade = Math.min(1, Math.max(0, (until - t) / 0.4));
+  if (t < since || fade <= 0) return null;
+  return (
+    <div style={{position: 'absolute', zIndex: 50, right: ref(theme.canvas, L.safeX), bottom: ref(theme.canvas, 28), pointerEvents: 'none', opacity: fade}}>
+      <QuizMatrixBadge theme={theme} frame={frame} since={since} height={45} quiz="QUIZ" matrix="MATRIX" />
+    </div>
+  );
 };
 
 const LocalFrame: React.FC<{render: (frame: number) => React.ReactNode}> = ({render}) => {
@@ -31,6 +46,7 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
   return (
     <AbsoluteFill>
       <VoiceTrack cues={timeline.voice} />
+      <Watermark theme={theme} since={(timeline.segments.find((s) => s.kind === 'question')?.from ?? 0) / DEFAULT_FPS} until={(timeline.segments.find((s) => s.kind === 'scoreboard' || s.kind === 'outro')?.from ?? timeline.totalFrames) / DEFAULT_FPS} />
       {timeline.segments.map((seg, idx) => {
         const duration = Math.max(1, seg.to - seg.from);
         const durSec = duration / DEFAULT_FPS;
@@ -49,7 +65,7 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     lockSec={1.6}
                     tiles={hookTiles}
                     notification={hookCopy?.notification ?? {appName: 'CLUE', title: 'Guess the word', body: hookTiles.join(' ') || '🎄🎬', timeLabel: 'now', icon: '🎄'}}
-                    eyebrow={hookCopy?.eyebrow ?? 'Only 1 in 10 get them all'}
+                    eyebrow={hookCopy?.eyebrow ?? 'Can you get them all?'}
                     facts={hookCopy?.facts ?? [`${episode.questions.length} clues`, 'No pausing', 'Score yourself']}
                     title={episode.title}
                     subtitle={episode.subtitle ?? `${episode.questions.length} Emoji & Picture Clues`}
