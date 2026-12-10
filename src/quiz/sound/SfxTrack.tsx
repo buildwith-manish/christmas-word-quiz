@@ -1,8 +1,11 @@
 import React from 'react';
 import {Audio, Sequence, staticFile} from 'remotion';
 
-/** The synthesized effects in public/sfx (made by scripts/synth_sfx.py). */
-export type SfxName = 'whoosh' | 'pop' | 'tick' | 'tick-urgent' | 'time-up' | 'chime' | 'reveal';
+/**
+ * Sound files in public/sfx. 'tile', 'shimmer', 'thump', 'reveal-soft' and 'swish' are CC0 Kenney interface sounds (see
+ * public/sfx/README.md); the rest are synthesized by scripts/synth_sfx.py.
+ */
+export type SfxName = 'tile' | 'shimmer' | 'thump' | 'reveal-soft' | 'swish' | 'whoosh' | 'pop' | 'tick' | 'tick-urgent' | 'time-up' | 'chime' | 'reveal';
 
 export interface SfxEvent {
   sfx: SfxName;

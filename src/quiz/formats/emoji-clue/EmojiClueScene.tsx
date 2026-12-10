@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {SPRING, iosEase, iosSpring} from '../../../kit/motion';
-import {timerTicks, type Question, type QuestionPhases} from '../../engine';
+import type {Question, QuestionPhases} from '../../engine';
 import {CameraRig, FAR_SNOW, NEAR_SNOW, SnowField, SparkleBurst, StringLights} from '../../components/fx';
 import {DidYouKnowCard, QuestionChip, ScoreHud} from '../../components/hud';
 import {ClueReveal, DEFAULT_URGENT_SEC, GLASS_TILE, TimerPill, UrgentEdge, revealBeats} from '../../components/question';
@@ -174,14 +174,17 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
   const urgentFrom = Math.max(timerStart, timerEnd - DEFAULT_URGENT_SEC);
   const cam = {t, urgentFrom, urgentTo: timerEnd, releaseAt: joinAt, punchAt: joinAt + 0.05};
 
+  /*
+   * A quiet mix in one key (E major): two glass notes as the clues land (B and E above), no ticking, three soft low
+   * thumps in the last seconds, then one clean note when the clues join and a faint glass shimmer as the word appears.
+   */
   const sounds: SfxEvent[] = [
-    {sfx: 'whoosh', at: 0, volume: 0.5},
-    {sfx: 'pop', at: T.enterAtSec, volume: 0.55},
-    {sfx: 'pop', at: T.enterAtSec + T.tileStepSec, volume: 0.55, rate: 1.12},
-    ...timerTicks(phases.timer, fps, DEFAULT_URGENT_SEC).map((b): SfxEvent => ({sfx: b.urgent ? 'tick-urgent' : 'tick', at: b.frame / fps, volume: b.urgent ? 0.7 : 0.45})),
-    {sfx: 'time-up', at: timerEnd, volume: 0.5},
-    {sfx: 'chime', at: joinAt, volume: 0.3},
-    {sfx: 'reveal', at: joinAt + T.stingAfterJoinSec, volume: 0.85},
+    {sfx: 'swish', at: 0, volume: 0.18},
+    {sfx: 'tile', at: T.enterAtSec, volume: 0.32},
+    {sfx: 'tile', at: T.enterAtSec + T.tileStepSec, volume: 0.32, rate: 1.335},
+    ...[3, 2, 1].map((back): SfxEvent => ({sfx: 'thump', at: timerEnd - back, volume: 0.4, rate: 1.042})),
+    {sfx: 'reveal-soft', at: joinAt + T.stingAfterJoinSec, volume: 0.34},
+    {sfx: 'shimmer', at: beats.morph.from + 0.2, volume: 0.22},
   ];
 
   return (
