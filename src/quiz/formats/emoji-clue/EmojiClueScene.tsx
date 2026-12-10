@@ -41,7 +41,7 @@ export const EMOJI_CLUE_TIMING = {
 } as const;
 
 /** Layout on the 1280 x 720 reference frame. */
-const STAGE = {tileCy: 345, pillCy: 568, picturePillCy: 618, joinGap: 20} as const;
+const STAGE = {tileCy: 345, pillCy: 568, picturePillCy: 650, joinGap: 20} as const;
 
 /** Enlarges the interface so it stays readable when the 16:9 video is watched on a phone held upright. */
 const PHONE = {hud: 1.45, score: 1.15, pill: 1.4, caption: 1.4} as const;
@@ -154,6 +154,8 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
   const morphDelay = hasAllImages ? PICTURE_REVEAL.morphDelaySec : 0;
   const morph = {from: beats.morph.from + morphDelay, to: beats.morph.to + morphDelay};
   const pillCy = hasAllImages ? STAGE.picturePillCy : STAGE.pillCy;
+  /* the large answer card takes the whole frame, so the chip and score step out of its way */
+  const hudOpacity = hasAllImages ? 1 - clamp01((t - hitAt) / 0.25) : 1;
   const burstY = hasAllImages ? PICTURE_REVEAL.card.cy : STAGE.tileCy;
 
   const captionIn = iosSpring(t - T.captionAtSec, SPRING.SMOOTH);
@@ -315,7 +317,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
           ) : null}
         </div>
 
-        <SparkleBurst theme={theme} t={t} at={hitAt + T.stingAfterJoinSec} origin={{x: 640, y: burstY}} count={30} seed={7} reach={hasAllImages ? [250, 450] : [110, 330]} />
+        <SparkleBurst theme={theme} t={t} at={hitAt + T.stingAfterJoinSec} origin={{x: 640, y: burstY}} count={30} seed={7} reach={hasAllImages ? [340, 560] : [110, 330]} />
         <SparkleBurst theme={theme} t={t} at={morph.from + 0.22} origin={{x: 640, y: pillCy}} count={18} seed={19} reach={[80, 220]} lifeSec={1.1} />
       </CameraRig>
 
@@ -325,8 +327,10 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
       </CameraRig>
 
       {/* HUD stays put: the camera moves the world, not the interface */}
-      <QuestionChip theme={theme} frame={frame} number={question.number} total={totalQuestions} levelName={lvl.id.charAt(0).toUpperCase() + lvl.id.slice(1)} stars={lvl.index + 1} at={T.chipAtSec} scale={PHONE.hud} />
-      <ScoreHud theme={theme} frame={frame} score={question.number - 1} total={totalQuestions} scale={PHONE.score} />
+      <AbsoluteFill style={hudOpacity < 1 ? {opacity: hudOpacity} : undefined}>
+        <QuestionChip theme={theme} frame={frame} number={question.number} total={totalQuestions} levelName={lvl.id.charAt(0).toUpperCase() + lvl.id.slice(1)} stars={lvl.index + 1} at={T.chipAtSec} scale={PHONE.hud} />
+        <ScoreHud theme={theme} frame={frame} score={question.number - 1} total={totalQuestions} scale={PHONE.score} />
+      </AbsoluteFill>
       <UrgentEdge theme={theme} t={t} start={timerStart} duration={timerSec} peak={0.35} />
 
       {question.didYouKnow && dykDur > 0 ? (

@@ -23,8 +23,8 @@ export const PICTURE_REVEAL = {
   /** Extra hold before the timer bar morphs into the word, so the word lands as the card settles. */
   morphDelaySec: 0.7,
   /** The answer card, reference units on the 1280 x 720 frame. */
-  card: {w: 600, aspect: 3 / 2, cy: 340},
-  clueCy: 365,
+  card: {w: 780, aspect: 3 / 2, cy: 330},
+  clueCy: 355,
   clueGap: 130,
 } as const;
 
@@ -97,7 +97,7 @@ export const PictureReveal: React.FC<PictureRevealProps> = ({theme, t, joinAt, s
   const s = pictureReveal(t - joinAt);
   const {gold} = theme.quiz.color;
   const n = srcs.length;
-  const size = n <= 2 ? 360 : n === 3 ? 280 : 220;
+  const size = n <= 2 ? 410 : n === 3 ? 310 : 240;
   const gap = n <= 2 ? R.clueGap : 48;
   const cardW = R.card.w;
   const cardH = cardW / R.card.aspect;
