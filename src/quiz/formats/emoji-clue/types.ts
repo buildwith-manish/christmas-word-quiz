@@ -23,6 +23,8 @@ export type EmojiClueData = {
   segments: number;
   /** Optional subtitle shown under the revealed answer. */
   subtitle?: string;
+  /** Optional landscape picture shown at the reveal when every tile is a picture (public/ path or URL). */
+  answerSrc?: string;
 };
 
 export const parseEmojiClueData = (q: Question): EmojiClueData => {
@@ -57,5 +59,6 @@ export const parseEmojiClueData = (q: Question): EmojiClueData => {
     pauseSec: typeof raw.pauseSec === 'number' && raw.pauseSec >= 0 ? raw.pauseSec : 0,
     segments,
     subtitle: typeof raw.subtitle === 'string' ? raw.subtitle : undefined,
+    answerSrc: typeof raw.answerSrc === 'string' && raw.answerSrc ? raw.answerSrc : undefined,
   };
 };

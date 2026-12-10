@@ -4,9 +4,10 @@ import {SPRING, iosEase, iosSpring} from '../../../kit/motion';
 import type {Question, QuestionPhases} from '../../engine';
 import {CameraRig, FAR_SNOW, NEAR_SNOW, SnowField, SparkleBurst, StringLights} from '../../components/fx';
 import {DidYouKnowCard, QuestionChip, ScoreHud} from '../../components/hud';
-import {ClueReveal, DEFAULT_URGENT_SEC, GLASS_TILE, TimerPill, UrgentEdge, revealBeats} from '../../components/question';
+import {DEFAULT_URGENT_SEC, GLASS_TILE, TimerPill, UrgentEdge, revealBeats} from '../../components/question';
 import {SfxTrack, type SfxEvent} from '../../sound/SfxTrack';
 import {IosBackground, glassPanel, levelStyle, mixHex, ref, textStyle, type QuizTheme} from '../../theme';
+import {PICTURE_REVEAL, PictureReveal} from './PictureReveal';
 import {parseEmojiClueData, type EmojiClueTile} from './types';
 
 export type EmojiClueSceneProps = {
@@ -144,12 +145,17 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
 
   const beats = revealBeats(revealStart, data.pauseSec);
   const joinAt = beats.glide;
+  const hasAllImages = data.tiles.every((tile) => Boolean(tile.src));
+  /* pictures: the light and sound hit when the clues have merged, and the word waits for the answer card */
+  const hitAt = hasAllImages ? joinAt + PICTURE_REVEAL.flashAt : joinAt;
+  const morphDelay = hasAllImages ? PICTURE_REVEAL.morphDelaySec : 0;
+  const morph = {from: beats.morph.from + morphDelay, to: beats.morph.to + morphDelay};
+  const burstY = hasAllImages ? PICTURE_REVEAL.card.cy : STAGE.tileCy;
 
   const captionIn = iosSpring(t - T.captionAtSec, SPRING.SMOOTH);
   const captionOut = 1 - clamp01((t - revealStart) / T.captionFadeSec);
   const captionOpacity = clamp01(captionIn * captionOut);
 
-  const hasAllImages = data.tiles.every((tile) => Boolean(tile.src));
   const tileCount = data.tiles.length;
   const tileSize = tileCount <= 2 ? 300 : tileCount === 3 ? 240 : 200;
   const gap = tileCount <= 2 ? 56 : 36;
@@ -168,11 +174,11 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
   const barColors = segmentColors(theme, data.segments, accent);
 
   const pillIn = iosSpring(t - T.timerEnterSec, SPRING.SNAPPY, {bounce: 0.1});
-  const shine = {progress: clamp01((t - (beats.morph.from + 0.18)) / 0.9), color: gold};
-  const glow = {color: gold, amount: win(t, beats.morph.from + 0.1, 0.5)};
+  const shine = {progress: clamp01((t - (morph.from + 0.18)) / 0.9), color: gold};
+  const glow = {color: gold, amount: win(t, morph.from + 0.1, 0.5)};
 
   const urgentFrom = Math.max(timerStart, timerEnd - DEFAULT_URGENT_SEC);
-  const cam = {t, urgentFrom, urgentTo: timerEnd, releaseAt: joinAt, punchAt: joinAt + 0.05};
+  const cam = {t, urgentFrom, urgentTo: timerEnd, releaseAt: joinAt, punchAt: hitAt + 0.05};
 
   /*
    * A quiet mix in one key (E major): two glass notes as the clues land (B and E above), no ticking, three soft low
@@ -183,8 +189,9 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
     {sfx: 'tile', at: T.enterAtSec, volume: 0.32},
     {sfx: 'tile', at: T.enterAtSec + T.tileStepSec, volume: 0.32, rate: 1.335},
     ...[3, 2, 1].map((back): SfxEvent => ({sfx: 'thump', at: timerEnd - back, volume: 0.4, rate: 1.042})),
-    {sfx: 'reveal-soft', at: joinAt + T.stingAfterJoinSec, volume: 0.34},
-    {sfx: 'shimmer', at: beats.morph.from + 0.2, volume: 0.22},
+    ...(hasAllImages ? [{sfx: 'swish', at: joinAt + PICTURE_REVEAL.mergeFrom, volume: 0.2} as SfxEvent] : []),
+    {sfx: 'reveal-soft', at: hitAt + T.stingAfterJoinSec, volume: 0.34},
+    {sfx: 'shimmer', at: morph.from + 0.2, volume: 0.22},
   ];
 
   return (
@@ -196,7 +203,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
       </CameraRig>
 
       <CameraRig theme={theme} depth={0.6} overscan={0.02} {...cam}>
-        <StringLights theme={theme} t={t} enterAt={0.1} sweepAt={joinAt + 0.1} />
+        <StringLights theme={theme} t={t} enterAt={0.1} sweepAt={hitAt + 0.1} />
       </CameraRig>
 
       {/* the scene: caption, clues, timer, reveal light */}
@@ -221,23 +228,16 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
         </div>
 
         {hasAllImages ? (
-          <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: px(40)}}>
-            <ClueReveal
-              theme={theme}
-              tiles={data.tiles.map((tile, i) => ({src: tile.src!, tone: tile.tone ?? defaultTones[i % defaultTones.length]}))}
-              title={question.answer}
-              start={revealStart}
-              timerSec={timerSec}
-              segments={data.segments}
-              accent={accent}
-              pauseSec={data.pauseSec}
-              t={t}
-              enterAt={T.enterAtSec}
-              tileSize={tileSize}
-              gap={gap}
-              segmentColors={barColors}
-            />
-          </AbsoluteFill>
+          <PictureReveal
+            theme={theme}
+            t={t}
+            joinAt={joinAt}
+            srcs={data.tiles.map((tile) => tile.src!)}
+            tones={data.tiles.map((tile, i) => tile.tone ?? defaultTones[i % defaultTones.length])}
+            answerSrc={data.answerSrc}
+            enterAt={T.enterAtSec}
+            stepSec={T.tileStepSec}
+          />
         ) : (
           <>
             {/* light that flashes at the seam where the clues join */}
@@ -275,44 +275,44 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
                 );
               })}
             </div>
-
-            <div
-              style={{
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                top: px(STAGE.pillCy - 44),
-                height: px(88),
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: clamp01(pillIn * 1.4),
-                transform: `translateY(${(1 - pillIn) * px(24)}px) scale(${0.94 + 0.06 * pillIn})`,
-              }}
-            >
-              <TimerPill
-                theme={theme}
-                t={t}
-                start={timerStart}
-                duration={timerSec}
-                segments={data.segments}
-                accent={accent}
-                title={question.answer}
-                morphAt={beats.morph.from}
-                colors={barColors}
-                shine={shine}
-                glow={glow}
-              />
-              {data.subtitle && t >= beats.morph.to ? (
-                <div style={{position: 'absolute', top: px(80), ...textStyle(theme, 'caption'), color: theme.quiz.color.text.secondary, opacity: clamp01((t - beats.morph.to) / 0.3)}}>{data.subtitle}</div>
-              ) : null}
-            </div>
           </>
         )}
 
-        <SparkleBurst theme={theme} t={t} at={joinAt + T.stingAfterJoinSec} origin={{x: 640, y: STAGE.tileCy}} count={30} seed={7} reach={[110, 330]} />
-        <SparkleBurst theme={theme} t={t} at={beats.morph.from + 0.22} origin={{x: 640, y: STAGE.pillCy}} count={18} seed={19} reach={[80, 220]} lifeSec={1.1} />
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: px(STAGE.pillCy - 44),
+            height: px(88),
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: clamp01(pillIn * 1.4),
+            transform: `translateY(${(1 - pillIn) * px(24)}px) scale(${0.94 + 0.06 * pillIn})`,
+          }}
+        >
+          <TimerPill
+            theme={theme}
+            t={t}
+            start={timerStart}
+            duration={timerSec}
+            segments={data.segments}
+            accent={accent}
+            title={question.answer}
+            morphAt={morph.from}
+            colors={barColors}
+            shine={shine}
+            glow={glow}
+          />
+          {data.subtitle && t >= morph.to ? (
+            <div style={{position: 'absolute', top: px(80), ...textStyle(theme, 'caption'), color: theme.quiz.color.text.secondary, opacity: clamp01((t - morph.to) / 0.3)}}>{data.subtitle}</div>
+          ) : null}
+        </div>
+
+        <SparkleBurst theme={theme} t={t} at={hitAt + T.stingAfterJoinSec} origin={{x: 640, y: burstY}} count={30} seed={7} reach={hasAllImages ? [250, 450] : [110, 330]} />
+        <SparkleBurst theme={theme} t={t} at={morph.from + 0.22} origin={{x: 640, y: STAGE.pillCy}} count={18} seed={19} reach={[80, 220]} lifeSec={1.1} />
       </CameraRig>
 
       {/* a few big flakes in front of the scene */}

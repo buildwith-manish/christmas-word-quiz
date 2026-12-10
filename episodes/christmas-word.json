@@ -9,9 +9,11 @@
     {"id": "medium", "name": "Snow Globe", "timerSec": 8, "accent": "#30D158"},
     {"id": "hard", "name": "North Pole", "timerSec": 9, "accent": "#30D158"}
   ],
+  "timings": {"revealSec": 4.2},
   "questions": [
     {"id": "q1", "level": "easy", "prompt": "Guess the Christmas word", "answer": "Snowman",
-     "data": {"caption": "Guess the Christmas word", "tiles": [{"emoji": "❄️"}, {"emoji": "🧍"}]}},
+     "data": {"caption": "Guess the Christmas word", "tiles": [{"src": "christmas/clues/r01_a.png"}, {"src": "christmas/clues/r01_b.png"}],
+       "answerSrc": "christmas/answers/r01.png"}},
     {"id": "q2", "level": "medium", "prompt": "Guess the Christmas word", "answer": "Reindeer",
      "data": {"caption": "Guess the Christmas word", "tiles": [{"emoji": "👑"}, {"emoji": "🦌"}]}},
     {"id": "q3", "level": "hard", "prompt": "Guess the Christmas word", "answer": "Mistletoe",
