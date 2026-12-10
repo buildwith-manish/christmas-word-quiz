@@ -5,18 +5,149 @@
   "title": "Guess the Christmas Word",
   "subtitle": "Emoji clues · Can you get them all?",
   "levels": [
-    {"id": "easy", "name": "Jingle Bells", "timerSec": 7, "accent": "#30D158"},
-    {"id": "medium", "name": "Snow Globe", "timerSec": 8, "accent": "#30D158"},
-    {"id": "hard", "name": "North Pole", "timerSec": 9, "accent": "#30D158"}
+    {
+      "id": "easy",
+      "name": "Jingle Bells",
+      "timerSec": 7,
+      "accent": "#30D158"
+    },
+    {
+      "id": "medium",
+      "name": "Snow Globe",
+      "timerSec": 8,
+      "accent": "#30D158"
+    },
+    {
+      "id": "hard",
+      "name": "North Pole",
+      "timerSec": 9,
+      "accent": "#30D158"
+    }
   ],
-  "timings": {"revealSec": 4.2},
+  "timings": {
+    "revealSec": 4.2
+  },
   "questions": [
-    {"id": "q1", "level": "easy", "prompt": "Guess the Christmas word", "answer": "Snowman",
-     "data": {"caption": "Guess the Christmas word", "tiles": [{"src": "christmas/clues/r01_a.png"}, {"src": "christmas/clues/r01_b.png"}],
-       "answerSrc": "christmas/answers/r01.png"}},
-    {"id": "q2", "level": "medium", "prompt": "Guess the Christmas word", "answer": "Reindeer",
-     "data": {"caption": "Guess the Christmas word", "tiles": [{"emoji": "👑"}, {"emoji": "🦌"}]}},
-    {"id": "q3", "level": "hard", "prompt": "Guess the Christmas word", "answer": "Mistletoe",
-     "data": {"caption": "Star round", "featured": true, "tiles": [{"emoji": "🌿"}, {"emoji": "🦶"}]}}
+    {
+      "id": "q1",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Snowman",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r01_a.png"
+          },
+          {
+            "src": "christmas/clues/r01_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r01.png"
+      }
+    },
+    {
+      "id": "q2",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Reindeer",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "emoji": "👑"
+          },
+          {
+            "emoji": "🦌"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Mistletoe",
+      "data": {
+        "caption": "Star round",
+        "featured": true,
+        "tiles": [
+          {
+            "emoji": "🌿"
+          },
+          {
+            "emoji": "🦶"
+          }
+        ]
+      }
+    }
+  ],
+  "bonus": [
+    {
+      "id": "b1",
+      "type": "blur-rush",
+      "afterQuestion": "q1",
+      "data": {
+        "emoji": "⛄",
+        "answer": "Snowman"
+      }
+    },
+    {
+      "id": "b2",
+      "type": "odd-one-out",
+      "afterQuestion": "q2",
+      "data": {
+        "emojis": [
+          "🎅",
+          "🦌",
+          "🎁",
+          "🐰"
+        ],
+        "odd": 3,
+        "answer": "Easter Bunny"
+      }
+    },
+    {
+      "id": "b3",
+      "type": "mash-up",
+      "afterQuestion": "q2",
+      "data": {
+        "left": "❄️",
+        "right": "👸",
+        "answerLeft": "Snow",
+        "answerRight": "Queen"
+      }
+    },
+    {
+      "id": "b4",
+      "type": "missing-emoji",
+      "afterQuestion": "q3",
+      "data": {
+        "sequence": [
+          "🎅",
+          "🦌",
+          "?"
+        ],
+        "missing": "🛷",
+        "answer": "Sleigh"
+      }
+    },
+    {
+      "id": "b5",
+      "type": "spin-wheel",
+      "afterQuestion": "q3",
+      "data": {
+        "wheel": [
+          "🎄",
+          "⭐",
+          "🔔",
+          "🧦",
+          "🍪",
+          "🎁"
+        ],
+        "landIndex": 3,
+        "answer": "Stocking"
+      }
+    }
   ]
 }

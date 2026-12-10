@@ -1,10 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
-import {buildTimeline, DEFAULT_FPS, type Episode, type FormatManifest} from '../../engine';
+import {bonusRegistry, buildTimeline, DEFAULT_FPS, type Episode, type FormatManifest} from '../../engine';
 import {EndScreen, Hook, LevelCard, RulesSheet, ScoreCard, Scoreboard} from '../../screens';
 import {createQuizTheme} from '../../theme';
 import type {ParsedEpisode} from '../../engine/schema';
 import {parseEmojiClueData} from './types';
+import {BonusRound} from '../../bonus';
 import {EmojiClueScene} from './EmojiClueScene';
 import manifestJson from './format.json';
 
@@ -21,7 +22,7 @@ const LocalFrame: React.FC<{render: (frame: number) => React.ReactNode}> = ({ren
 
 export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => {
   const theme = createQuizTheme({variant: episode.variant, episode});
-  const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST});
+  const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST, bonusTypes: bonusRegistry()});
   const firstLevel = episode.levels[0]?.id ?? 0;
   const hookCopy = (episode as ParsedEpisode).copy?.hook;
   const hookTiles = (episode.questions[0] ? parseEmojiClueData(episode.questions[0]).tiles : []).map((x) => x.emoji ?? '').filter(Boolean).slice(0, 4);
@@ -45,7 +46,7 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     variant="lock"
                     lockSec={1.6}
                     tiles={hookTiles}
-                    notification={hookCopy?.notification ?? {appName: 'CLUE', title: 'Guess the movie', body: hookTiles.join(' ') || '🎄🎬', timeLabel: 'now', icon: '🎄'}}
+                    notification={hookCopy?.notification ?? {appName: 'CLUE', title: 'Guess the word', body: hookTiles.join(' ') || '🎄🎬', timeLabel: 'now', icon: '🎄'}}
                     eyebrow={hookCopy?.eyebrow ?? 'Only 1 in 10 get them all'}
                     facts={hookCopy?.facts ?? [`${episode.questions.length} clues`, 'No pausing', 'Score yourself']}
                     title={episode.title}
@@ -53,6 +54,14 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                   />
                 )}
               />
+            </Sequence>
+          );
+        }
+        if (seg.kind === 'bonus') {
+          const phases = Object.fromEntries(Object.entries(seg.phases).map(([k, v]) => [k, {from: (v.from - seg.from) / DEFAULT_FPS, to: (v.to - seg.from) / DEFAULT_FPS}]));
+          return (
+            <Sequence key={idx} from={seg.from} durationInFrames={duration}>
+              <LocalFrame render={(frame) => <BonusRound theme={theme} frame={frame} dur={durSec} level={seg.level.id} bonus={seg.bonus} phases={phases} />} />
             </Sequence>
           );
         }

@@ -1,0 +1,27 @@
+{
+  "type": "mash-up",
+  "description": "Two emoji clues side by side; name both words for double points.",
+  "phases": [
+    {
+      "id": "intro",
+      "sec": 2.0,
+      "voiced": true
+    },
+    {
+      "id": "play",
+      "sec": 8.0,
+      "timer": true
+    },
+    {
+      "id": "reveal",
+      "sec": 3.2,
+      "voiced": true
+    }
+  ],
+  "dataKeys": [
+    "left",
+    "right",
+    "answerLeft",
+    "answerRight"
+  ]
+}

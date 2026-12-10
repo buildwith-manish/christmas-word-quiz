@@ -1,0 +1,30 @@
+{
+  "type": "spin-wheel",
+  "description": "An iOS-style wheel spins and lands on the clue to guess.",
+  "phases": [
+    {
+      "id": "intro",
+      "sec": 2.0,
+      "voiced": true
+    },
+    {
+      "id": "spin",
+      "sec": 3.0
+    },
+    {
+      "id": "play",
+      "sec": 8.0,
+      "timer": true
+    },
+    {
+      "id": "reveal",
+      "sec": 3.2,
+      "voiced": true
+    }
+  ],
+  "dataKeys": [
+    "wheel",
+    "landIndex",
+    "answer"
+  ]
+}

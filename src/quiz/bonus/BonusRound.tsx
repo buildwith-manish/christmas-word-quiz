@@ -1,0 +1,132 @@
+import React from 'react';
+import {SPRING, iosSpring, staggerDelay} from '../../kit/motion';
+import {TimerPill} from '../components/question';
+import type {BonusRound as BonusData} from '../engine';
+import {clamp01, exitSpring, riseStyle, springIn, timeOf, type LevelRef} from '../screens/shared';
+import {IosBackground, glassPanel, layoutOf, levelStyle, ref, textStyle, type QuizTheme} from '../theme';
+
+/** Phase id -> [from, to] in seconds, local to the bonus segment. */
+export type BonusPhases = Record<string, {from: number; to: number}>;
+export type BonusRoundProps = {theme: QuizTheme; frame: number; dur: number; level: LevelRef; bonus: BonusData; phases: BonusPhases};
+
+const str = (v: unknown, d = ''): string => (typeof v === 'string' ? v : d);
+const list = (v: unknown): string[] => (Array.isArray(v) ? v.map((x) => String(x)) : []);
+const easeOut = (p: number) => 1 - Math.pow(1 - clamp01(p), 3);
+
+const BADGE: Record<string, string> = {'blur-rush': 'Blur Rush', 'mash-up': 'Mash-Up', 'odd-one-out': 'Odd One Out', 'missing-emoji': 'Missing Emoji', 'spin-wheel': 'Spin the Wheel'};
+const CAPTION: Record<string, string> = {'blur-rush': 'Answer early for more points', 'mash-up': 'Name both words · double points', 'odd-one-out': 'One of these does not belong', 'missing-emoji': 'What completes the story?', 'spin-wheel': 'Spin it. Guess it.'};
+
+export const BonusRound: React.FC<BonusRoundProps> = ({theme, frame, dur, level, bonus, phases}) => {
+  const t = timeOf(theme, frame);
+  const lv = levelStyle(theme, level);
+  const L = layoutOf(theme);
+  const r = (n: number) => ref(theme.canvas, n);
+  const {color, radius} = theme.quiz;
+  const d = bonus.data;
+  const play = phases.play ?? {from: 2, to: 10};
+  const reveal = phases.reveal ?? {from: play.to, to: dur};
+  const out = exitSpring(t, dur);
+  const intro = springIn(t, 0.1, SPRING.GENTLE);
+  const rv = springIn(t, reveal.from, SPRING.GENTLE);
+  const playP = clamp01((t - play.from) / Math.max(0.01, play.to - play.from));
+  const type = bonus.type;
+  const tile = (e: string, size: number, extra: React.CSSProperties = {}) => (
+    <div style={{...glassPanel(theme, radius.xl, {accent: lv.accent, depth: 0.6}), width: r(size), height: r(size), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: r(size * 0.55), ...extra}}>{e}</div>
+  );
+  let stage: React.ReactNode = null;
+  let answer = str(d.answer);
+
+  if (type === 'blur-rush') {
+    const blur = r(70) * (1 - easeOut(playP)) * (1 - rv);
+    const pts = playP < 0.34 ? 3 : playP < 0.67 ? 2 : 1;
+    const pop = t < play.from ? 0 : iosSpring((t - play.from) % ((play.to - play.from) / 3), SPRING.SNAPPY);
+    stage = (
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: r(28)}}>
+        <div style={{fontSize: r(300), lineHeight: 1, filter: `blur(${blur}px)`, transform: `scale(${0.85 + 0.15 * easeOut(Math.max(intro, playP))})`, opacity: clamp01(intro)}}>{str(d.emoji)}</div>
+        {t >= play.from && t < reveal.from ? (
+          <div style={{...glassPanel(theme, radius.pill, {accent: lv.accent, depth: 0.5}), padding: `${r(8)}px ${r(26)}px`, transform: `scale(${1 + 0.12 * (1 - clamp01(pop))})`}}>
+            <span style={textStyle(theme, 'label')}>+{pts} {pts === 1 ? 'POINT' : 'POINTS'}</span>
+          </div>
+        ) : null}
+      </div>
+    );
+  } else if (type === 'mash-up') {
+    answer = `${str(d.answerLeft)} + ${str(d.answerRight)}`;
+    const slide = (sign: number) => `translateX(${sign * r(220) * (1 - intro)}px)`;
+    const label = (s: string) => <div style={{...textStyle(theme, 'body'), fontWeight: 700, marginTop: r(14), ...riseStyle(rv, r(14))}}>{s}</div>;
+    stage = (
+      <div style={{display: 'flex', alignItems: 'flex-start', gap: r(36)}}>
+        <div style={{textAlign: 'center', transform: slide(-1), opacity: clamp01(intro)}}>{tile(str(d.left), 240)}{label(str(d.answerLeft))}</div>
+        <div style={{...textStyle(theme, 'hero'), paddingTop: r(70), opacity: clamp01(intro) * (1 - 0.5 * rv), transform: `scale(${1 + 0.25 * Math.sin(Math.PI * clamp01(rv))})`}}>+</div>
+        <div style={{textAlign: 'center', transform: slide(1), opacity: clamp01(intro)}}>{tile(str(d.right), 240)}{label(str(d.answerRight))}</div>
+      </div>
+    );
+  } else if (type === 'odd-one-out') {
+    const odd = Number(d.odd ?? 0);
+    stage = (
+      <div style={{display: 'flex', gap: r(24)}}>
+        {list(d.emojis).map((e, i) => {
+          const p = springIn(t, 0.2 + staggerDelay(i, theme.motion.stagger.tight), SPRING.GENTLE);
+          const isOdd = i === odd;
+          return <React.Fragment key={i}>{tile(e, 190, {opacity: clamp01(p) * (isOdd ? 1 : 1 - 0.65 * rv), transform: `translateY(${r(30) * (1 - clamp01(p))}px) scale(${(0.6 + 0.4 * p) * (isOdd ? 1 + 0.22 * rv : 1)})`, boxShadow: isOdd && rv > 0 ? `0 0 ${r(60) * rv}px ${lv.accent}` : undefined})}</React.Fragment>;
+        })}
+      </div>
+    );
+  } else if (type === 'missing-emoji') {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 4);
+    const seq = list(d.sequence);
+    stage = (
+      <div style={{display: 'flex', alignItems: 'center', gap: r(22)}}>
+        {seq.map((e, i) => {
+          const p = springIn(t, 0.2 + staggerDelay(i, theme.motion.stagger.tight), SPRING.GENTLE);
+          const hole = e === '?';
+          const flip = hole ? clamp01(rv) : 0;
+          return (
+            <React.Fragment key={i}>
+              {i > 0 ? <div style={{...textStyle(theme, 'body', {color: color.text.secondary}), opacity: clamp01(p)}}>→</div> : null}
+              {tile(hole && flip > 0.5 ? str(d.missing) : e, 200, {opacity: clamp01(p), transform: `translateY(${r(30) * (1 - clamp01(p))}px) rotateY(${hole ? (flip < 0.5 ? flip * 180 : (flip - 1) * 180) : 0}deg) scale(${0.7 + 0.3 * p})`, boxShadow: hole && flip < 0.5 ? `0 0 ${r(30 + 40 * pulse)}px ${lv.accent}` : undefined})}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    );
+  } else if (type === 'spin-wheel') {
+    const wheel = list(d.wheel);
+    const n = Math.max(1, wheel.length);
+    const land = Number(d.landIndex ?? 0);
+    const spin = phases.spin ?? {from: 2, to: 5};
+    const sp = easeOut((t - spin.from) / Math.max(0.01, spin.to - spin.from));
+    const rot = -(land * (360 / n)) * 1 - 360 * 4 * 1 + sp * (land * (360 / n) + 360 * 4);
+    const R = 230;
+    const settled = t >= spin.to;
+    stage = (
+      <div style={{position: 'relative', width: r(R * 2 + 40), height: r(R * 2 + 40)}}>
+        <div style={{position: 'absolute', left: '50%', top: 0, width: 0, height: 0, marginLeft: -r(14), borderLeft: `${r(14)}px solid transparent`, borderRight: `${r(14)}px solid transparent`, borderTop: `${r(30)}px solid ${lv.accent}`, zIndex: 2}} />
+        <div style={{...glassPanel(theme, radius.pill, {accent: lv.accent, depth: 0.5}), position: 'absolute', left: r(20), top: r(20), width: r(R * 2), height: r(R * 2), borderRadius: '50%', opacity: clamp01(intro), transform: `rotate(${rot}deg) scale(${settled ? 0.9 : 1})`, transition: 'none'}}>
+          {wheel.map((e, i) => {
+            const a = (i * 360) / n;
+            return <div key={i} style={{position: 'absolute', left: '50%', top: '50%', fontSize: r(84), transform: `rotate(${a}deg) translateY(${-r(R - 70)}px) rotate(${-a}deg) translate(-50%,-50%)`, transformOrigin: '0 0', opacity: settled && i !== land ? 0.25 : 1}}>{e}</div>;
+          })}
+        </div>
+        {settled ? <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: r(250), transform: `scale(${iosSpring(t - spin.to, SPRING.GENTLE)})`, filter: `drop-shadow(0 0 ${r(40)}px ${lv.accent})`}}>{wheel[land]}</div> : null}
+      </div>
+    );
+  }
+
+  const showTimer = t >= play.from - 0.2;
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - out, overflow: 'hidden'}}>
+      <IosBackground theme={theme} accent={lv.accent} background={lv.background} frame={frame} />
+      <div style={{position: 'absolute', left: r(L.safeX), right: r(L.safeX), top: r(L.content.top), bottom: r(L.safeBottom), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', textAlign: 'center'}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: r(14), ...riseStyle(intro, r(20))}}>
+          <div style={{...glassPanel(theme, radius.pill, {accent: lv.accent, depth: 0.5}), padding: `${r(8)}px ${r(22)}px`}}><span style={textStyle(theme, 'label', {color: lv.accent})}>★ BONUS · {BADGE[type] ?? type}</span></div>
+          <div style={textStyle(theme, 'body', {color: color.text.secondary, scale: 1.1})}>{bonus.title ?? CAPTION[type] ?? ''}</div>
+        </div>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{stage}</div>
+        <div style={{height: r(110), display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: showTimer ? clamp01((t - play.from + 0.2) * 4) : 0}}>
+          <TimerPill theme={theme} t={t} start={play.from} duration={play.to - play.from} segments={8} accent={lv.accent} title={answer} morphAt={reveal.from} />
+        </div>
+      </div>
+    </div>
+  );
+};

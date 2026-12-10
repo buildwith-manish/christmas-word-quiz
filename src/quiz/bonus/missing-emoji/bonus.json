@@ -1,0 +1,26 @@
+{
+  "type": "missing-emoji",
+  "description": "An emoji story with a glowing ? tile; guess the missing emoji.",
+  "phases": [
+    {
+      "id": "intro",
+      "sec": 2.0,
+      "voiced": true
+    },
+    {
+      "id": "play",
+      "sec": 8.0,
+      "timer": true
+    },
+    {
+      "id": "reveal",
+      "sec": 3.2,
+      "voiced": true
+    }
+  ],
+  "dataKeys": [
+    "sequence",
+    "missing",
+    "answer"
+  ]
+}
