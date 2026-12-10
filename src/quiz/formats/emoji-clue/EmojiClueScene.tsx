@@ -41,7 +41,10 @@ export const EMOJI_CLUE_TIMING = {
 } as const;
 
 /** Layout on the 1280 x 720 reference frame. */
-const STAGE = {tileCy: 325, pillCy: 541, joinGap: 20} as const;
+const STAGE = {tileCy: 345, pillCy: 568, picturePillCy: 618, joinGap: 20} as const;
+
+/** Enlarges the interface so it stays readable when the 16:9 video is watched on a phone held upright. */
+const PHONE = {hud: 1.45, score: 1.15, pill: 1.4, caption: 1.4} as const;
 
 const CaptionStar: React.FC<{size: number; color: string}> = ({size, color}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{display: 'block', flexShrink: 0}}>
@@ -150,6 +153,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
   const hitAt = hasAllImages ? joinAt + PICTURE_REVEAL.flashAt : joinAt;
   const morphDelay = hasAllImages ? PICTURE_REVEAL.morphDelaySec : 0;
   const morph = {from: beats.morph.from + morphDelay, to: beats.morph.to + morphDelay};
+  const pillCy = hasAllImages ? STAGE.picturePillCy : STAGE.pillCy;
   const burstY = hasAllImages ? PICTURE_REVEAL.card.cy : STAGE.tileCy;
 
   const captionIn = iosSpring(t - T.captionAtSec, SPRING.SMOOTH);
@@ -211,7 +215,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
         <div
           style={{
             position: 'absolute',
-            top: px(108),
+            top: px(130),
             left: px(80),
             right: px(80),
             display: 'flex',
@@ -222,9 +226,9 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
             transform: `translateY(${(1 - captionIn) * px(14)}px)`,
           }}
         >
-          {data.featured ? <CaptionStar size={px(18)} color={gold} /> : null}
-          <span style={{...textStyle(theme, 'label'), color: theme.quiz.color.text.secondary, letterSpacing: px(3), textTransform: 'uppercase', textAlign: 'center'}}>{data.caption}</span>
-          {data.featured ? <CaptionStar size={px(18)} color={gold} /> : null}
+          {data.featured ? <CaptionStar size={px(26)} color={gold} /> : null}
+          <span style={{...textStyle(theme, 'label', {scale: PHONE.caption}), color: theme.quiz.color.text.primary, letterSpacing: px(3), textTransform: 'uppercase', textAlign: 'center'}}>{data.caption}</span>
+          {data.featured ? <CaptionStar size={px(26)} color={gold} /> : null}
         </div>
 
         {hasAllImages ? (
@@ -283,14 +287,14 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
             position: 'absolute',
             left: 0,
             right: 0,
-            top: px(STAGE.pillCy - 44),
+            top: px(pillCy - 44),
             height: px(88),
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
             opacity: clamp01(pillIn * 1.4),
-            transform: `translateY(${(1 - pillIn) * px(24)}px) scale(${0.94 + 0.06 * pillIn})`,
+            transform: `translateY(${(1 - pillIn) * px(24)}px) scale(${(0.94 + 0.06 * pillIn) * PHONE.pill})`,
           }}
         >
           <TimerPill
@@ -312,7 +316,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
         </div>
 
         <SparkleBurst theme={theme} t={t} at={hitAt + T.stingAfterJoinSec} origin={{x: 640, y: burstY}} count={30} seed={7} reach={hasAllImages ? [250, 450] : [110, 330]} />
-        <SparkleBurst theme={theme} t={t} at={morph.from + 0.22} origin={{x: 640, y: STAGE.pillCy}} count={18} seed={19} reach={[80, 220]} lifeSec={1.1} />
+        <SparkleBurst theme={theme} t={t} at={morph.from + 0.22} origin={{x: 640, y: pillCy}} count={18} seed={19} reach={[80, 220]} lifeSec={1.1} />
       </CameraRig>
 
       {/* a few big flakes in front of the scene */}
@@ -321,12 +325,12 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
       </CameraRig>
 
       {/* HUD stays put: the camera moves the world, not the interface */}
-      <QuestionChip theme={theme} frame={frame} number={question.number} total={totalQuestions} levelName={lvl.id.charAt(0).toUpperCase() + lvl.id.slice(1)} stars={lvl.index + 1} at={T.chipAtSec} />
-      <ScoreHud theme={theme} frame={frame} score={question.number - 1} total={totalQuestions} />
+      <QuestionChip theme={theme} frame={frame} number={question.number} total={totalQuestions} levelName={lvl.id.charAt(0).toUpperCase() + lvl.id.slice(1)} stars={lvl.index + 1} at={T.chipAtSec} scale={PHONE.hud} />
+      <ScoreHud theme={theme} frame={frame} score={question.number - 1} total={totalQuestions} scale={PHONE.score} />
       <UrgentEdge theme={theme} t={t} start={timerStart} duration={timerSec} peak={0.35} />
 
       {question.didYouKnow && dykDur > 0 ? (
-        <DidYouKnowCard theme={theme} frame={frame} text={question.didYouKnow} at={dykStart} dur={dykDur} outSec={0.35} accent={accent} left={140} top={590} width={1000} label="Did you know" />
+        <DidYouKnowCard theme={theme} frame={frame} text={question.didYouKnow} at={dykStart} dur={dykDur} outSec={0.35} accent={accent} left={140} top={hasAllImages ? 420 : 590} width={1000} label="Did you know" />
       ) : null}
 
       <SfxTrack events={sounds} fps={fps} />

@@ -23,9 +23,9 @@ export const PICTURE_REVEAL = {
   /** Extra hold before the timer bar morphs into the word, so the word lands as the card settles. */
   morphDelaySec: 0.7,
   /** The answer card, reference units on the 1280 x 720 frame. */
-  card: {w: 540, aspect: 3 / 2, cy: 310},
-  clueCy: 325,
-  clueGap: 120,
+  card: {w: 600, aspect: 3 / 2, cy: 340},
+  clueCy: 365,
+  clueGap: 130,
 } as const;
 
 /** Everything the picture reveal animates, as numbers, for `r` seconds after the reveal starts. Pure. */
@@ -97,7 +97,7 @@ export const PictureReveal: React.FC<PictureRevealProps> = ({theme, t, joinAt, s
   const s = pictureReveal(t - joinAt);
   const {gold} = theme.quiz.color;
   const n = srcs.length;
-  const size = n <= 2 ? 290 : n === 3 ? 240 : 195;
+  const size = n <= 2 ? 360 : n === 3 ? 280 : 220;
   const gap = n <= 2 ? R.clueGap : 48;
   const cardW = R.card.w;
   const cardH = cardW / R.card.aspect;
@@ -138,7 +138,7 @@ export const PictureReveal: React.FC<PictureRevealProps> = ({theme, t, joinAt, s
         : null}
 
       {n === 2 && s.plus > 0 ? (
-        <div style={{...box(640, R.clueCy, 100, 100), display: 'flex', alignItems: 'center', justifyContent: 'center', ...textStyle(theme, 'title'), fontSize: px(72), color: gold, opacity: s.plus * clamp01(iosSpring(t - (enterAt + stepSec / 2), SPRING.SNAPPY))}}>+</div>
+        <div style={{...box(640, R.clueCy, 100, 100), display: 'flex', alignItems: 'center', justifyContent: 'center', ...textStyle(theme, 'title'), fontSize: px(96), color: gold, opacity: s.plus * clamp01(iosSpring(t - (enterAt + stepSec / 2), SPRING.SNAPPY))}}>+</div>
       ) : null}
 
       <div style={{...box(640, R.clueCy, 620, 620), background: `radial-gradient(closest-side, #FFFFFFEE, ${gold}88 34%, transparent)`, opacity: s.flash, transform: `scale(${0.4 + 0.6 * s.flash})`}} />

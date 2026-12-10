@@ -15,12 +15,14 @@ export interface QuestionChipProps {
   stars: number;
   /** Second the chip springs in. */
   at?: number;
+  /** Size of the whole chip, from its top-left corner. */
+  scale?: number;
 }
 
 const STAR = 'M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7-6.2-3.6-6.2 3.6 1.5-7L2 9l7.1-.7z';
 
 /** Top-left glass chip: the level (stars and name) and the question number ("Q 7 / 50"). */
-export const QuestionChip: React.FC<QuestionChipProps> = ({theme, frame, number, total, levelName, stars, at = 0.05}) => {
+export const QuestionChip: React.FC<QuestionChipProps> = ({theme, frame, number, total, levelName, stars, at = 0.05, scale = 1}) => {
   const r = (n: number) => ref(theme.canvas, n);
   const L = layoutOf(theme);
   const t = secondsAt(theme, frame);
@@ -38,7 +40,7 @@ export const QuestionChip: React.FC<QuestionChipProps> = ({theme, frame, number,
         gap: r(14),
         padding: `0 ${r(20)}px 0 ${r(18)}px`,
         opacity: Math.min(1, enter * 1.5),
-        transform: `translateY(${(1 - enter) * -r(18)}px) scale(${0.92 + 0.08 * enter})`,
+        transform: `translateY(${(1 - enter) * -r(18)}px) scale(${(0.92 + 0.08 * enter) * scale})`,
         transformOrigin: 'top left',
         filter: enter < 1 ? `blur(${Math.max(0, 1 - enter) * r(6)}px)` : undefined,
         ...glassPanel(theme, radius.xl, {depth: 0.4}),
