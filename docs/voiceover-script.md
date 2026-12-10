@@ -143,7 +143,7 @@ Levels split 15/15/15 by order of manifest.csv; bonus lines follow episodes/chri
 - `q44_read` [curious] Second to last. What's the word?
 - `q44_reveal` [excited] Lapland! Where many say Santa lives.
 - `q45_intro` [curious] Final question.
-- `q45_read` [curious] Final question. Two clues, one word. Make it count.
+- `q45_read` [curious] Two clues, one word. Make it count.
 - `q45_reveal` [excited] Marshmallow! A sweet finish.
 - `score_hard` [warm] North Pole done. That's every word!
 - `b1_intro` [excited] Bonus round! Blur Rush. The sooner you guess, the more points you earn.

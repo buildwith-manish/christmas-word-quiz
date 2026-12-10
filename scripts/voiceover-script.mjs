@@ -16,7 +16,7 @@ const READ = [
   'Stay sharp. Two clues, one word.', 'Look closely at both pictures.', 'Two clues. What word do they make?', 'Almost through level two. Two clues, go.', 'Last one of level two. Name it!',
   'Final level. The clues get sneakier.', 'Two clues. Take a breath, then guess.', 'What word do these two clues build?', 'Stay focused. Two clues, one word.', "Think wintery. What's the word?",
   'Look twice. Two clues, one word.', "Don't blink. What word is this?", 'Two clues. Quiet your mind and answer.', "Nearly there. What's the word?", 'Five to go. Two clues, one word.',
-  'Four left. Keep your streak alive.', 'Three left. Two clues, one word.', 'Two left. Stay focused!', "Second to last. What's the word?", 'Final question. Two clues, one word. Make it count.',
+  'Four left. Keep your streak alive.', 'Three left. Two clues, one word.', 'Two left. Stay focused!', "Second to last. What's the word?", 'Two clues, one word. Make it count.',
 ];
 const REVEAL = [
   'Snowman! A classic first step.', 'Candy Cane! Sweet and striped.', 'Peppermint! Cool and fresh.', 'Fruitcake! Love it or leave it.', 'Pine Cone! Straight from the forest floor.',
