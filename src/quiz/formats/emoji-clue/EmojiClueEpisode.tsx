@@ -6,6 +6,7 @@ import {createQuizTheme} from '../../theme';
 import type {ParsedEpisode} from '../../engine/schema';
 import {parseEmojiClueData} from './types';
 import {BonusRound} from '../../bonus';
+import {VoiceTrack} from '../../sound/VoiceTrack';
 import {EmojiClueScene} from './EmojiClueScene';
 import manifestJson from './format.json';
 
@@ -29,6 +30,7 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
 
   return (
     <AbsoluteFill>
+      <VoiceTrack cues={timeline.voice} />
       {timeline.segments.map((seg, idx) => {
         const duration = Math.max(1, seg.to - seg.from);
         const durSec = duration / DEFAULT_FPS;
