@@ -44,10 +44,472 @@
           }
         ],
         "answerSrc": "christmas/answers/r01.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q01_read",
+            "sec": 3.213
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q01_reveal",
+            "sec": 1.332
+          }
+        ]
       }
     },
     {
       "id": "q2",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Candy Cane",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r02_a.png"
+          },
+          {
+            "src": "christmas/clues/r02_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r02.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q02_read",
+            "sec": 2.743
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q02_reveal",
+            "sec": 2.142
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Peppermint",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r03_a.png"
+          },
+          {
+            "src": "christmas/clues/r03_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r03.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q03_read",
+            "sec": 2.247
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q03_reveal",
+            "sec": 1.776
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Fruitcake",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r04_a.png"
+          },
+          {
+            "src": "christmas/clues/r04_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r04.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q04_read",
+            "sec": 2.691
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q04_reveal",
+            "sec": 1.411
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Pine Cone",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r05_a.png"
+          },
+          {
+            "src": "christmas/clues/r05_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r05.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q05_read",
+            "sec": 2.247
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q05_reveal",
+            "sec": 3.291
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Sleigh Bell",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r06_a.png"
+          },
+          {
+            "src": "christmas/clues/r06_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r06.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q06_read",
+            "sec": 2.403
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q06_reveal",
+            "sec": 1.776
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Toy Box",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r07_a.png"
+          },
+          {
+            "src": "christmas/clues/r07_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r07.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q07_read",
+            "sec": 3.187
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q07_reveal",
+            "sec": 2.142
+          }
+        ]
+      }
+    },
+    {
+      "id": "q8",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Gingerbread",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r08_a.png"
+          },
+          {
+            "src": "christmas/clues/r08_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r08.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q08_read",
+            "sec": 2.403
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q08_reveal",
+            "sec": 2.743
+          }
+        ]
+      }
+    },
+    {
+      "id": "q9",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Candlelight",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r09_a.png"
+          },
+          {
+            "src": "christmas/clues/r09_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r09.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q09_read",
+            "sec": 2.22
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q09_reveal",
+            "sec": 1.855
+          }
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Cookie Jar",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r10_a.png"
+          },
+          {
+            "src": "christmas/clues/r10_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r10.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q10_read",
+            "sec": 2.429
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q10_reveal",
+            "sec": 1.881
+          }
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Sugar Plum",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r11_a.png"
+          },
+          {
+            "src": "christmas/clues/r11_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r11.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q11_read",
+            "sec": 3.291
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q11_reveal",
+            "sec": 2.403
+          }
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Hot Chocolate",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r12_a.png"
+          },
+          {
+            "src": "christmas/clues/r12_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r12.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q12_read",
+            "sec": 2.194
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q12_reveal",
+            "sec": 2.821
+          }
+        ]
+      }
+    },
+    {
+      "id": "q13",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Gift Tag",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r13_a.png"
+          },
+          {
+            "src": "christmas/clues/r13_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r13.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q13_read",
+            "sec": 2.926
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q13_reveal",
+            "sec": 2.299
+          }
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "Evergreen",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r14_a.png"
+          },
+          {
+            "src": "christmas/clues/r14_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r14.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q14_read",
+            "sec": 2.482
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q14_reveal",
+            "sec": 2.247
+          }
+        ]
+      }
+    },
+    {
+      "id": "q15",
+      "level": "easy",
+      "prompt": "Guess the Christmas word",
+      "answer": "North Pole",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r15_a.png"
+          },
+          {
+            "src": "christmas/clues/r15_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r15.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q15_read",
+            "sec": 2.482
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q15_reveal",
+            "sec": 2.247
+          }
+        ]
+      }
+    },
+    {
+      "id": "q16",
       "level": "medium",
       "prompt": "Guess the Christmas word",
       "answer": "Reindeer",
@@ -55,28 +517,953 @@
         "caption": "Guess the Christmas word",
         "tiles": [
           {
-            "emoji": "👑"
+            "src": "christmas/clues/r16_a.png"
           },
           {
-            "emoji": "🦌"
+            "src": "christmas/clues/r16_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r16.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q16_read",
+            "sec": 2.534
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q16_reveal",
+            "sec": 2.09
           }
         ]
       }
     },
     {
-      "id": "q3",
-      "level": "hard",
+      "id": "q17",
+      "level": "medium",
       "prompt": "Guess the Christmas word",
       "answer": "Mistletoe",
       "data": {
-        "caption": "Star round",
-        "featured": true,
+        "caption": "Guess the Christmas word",
         "tiles": [
           {
-            "emoji": "🌿"
+            "src": "christmas/clues/r17_a.png"
           },
           {
-            "emoji": "🦶"
+            "src": "christmas/clues/r17_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r17.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q17_read",
+            "sec": 2.821
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q17_reveal",
+            "sec": 1.698
+          }
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Cranberry",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r18_a.png"
+          },
+          {
+            "src": "christmas/clues/r18_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r18.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q18_read",
+            "sec": 2.56
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q18_reveal",
+            "sec": 2.456
+          }
+        ]
+      }
+    },
+    {
+      "id": "q19",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Icicle",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r19_a.png"
+          },
+          {
+            "src": "christmas/clues/r19_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r19.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q19_read",
+            "sec": 2.325
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q19_reveal",
+            "sec": 1.959
+          }
+        ]
+      }
+    },
+    {
+      "id": "q20",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Nutcracker",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r20_a.png"
+          },
+          {
+            "src": "christmas/clues/r20_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r20.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q20_read",
+            "sec": 2.743
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q20_reveal",
+            "sec": 2.116
+          }
+        ]
+      }
+    },
+    {
+      "id": "q21",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Eggnog",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r21_a.png"
+          },
+          {
+            "src": "christmas/clues/r21_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r21.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q21_read",
+            "sec": 2.351
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q21_reveal",
+            "sec": 2.168
+          }
+        ]
+      }
+    },
+    {
+      "id": "q22",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Jack Frost",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r22_a.png"
+          },
+          {
+            "src": "christmas/clues/r22_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r22.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q22_read",
+            "sec": 2.56
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q22_reveal",
+            "sec": 2.508
+          }
+        ]
+      }
+    },
+    {
+      "id": "q23",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Tinsel",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r23_a.png"
+          },
+          {
+            "src": "christmas/clues/r23_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r23.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q23_read",
+            "sec": 2.299
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q23_reveal",
+            "sec": 2.194
+          }
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Carol",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r24_a.png"
+          },
+          {
+            "src": "christmas/clues/r24_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r24.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q24_read",
+            "sec": 2.952
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q24_reveal",
+            "sec": 2.377
+          }
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Advent",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r25_a.png"
+          },
+          {
+            "src": "christmas/clues/r25_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r25.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q25_read",
+            "sec": 2.743
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q25_reveal",
+            "sec": 2.612
+          }
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Grinch",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r26_a.png"
+          },
+          {
+            "src": "christmas/clues/r26_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r26.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q26_read",
+            "sec": 2.664
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q26_reveal",
+            "sec": 2.586
+          }
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Santa Claus",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r27_a.png"
+          },
+          {
+            "src": "christmas/clues/r27_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r27.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q27_read",
+            "sec": 2.508
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q27_reveal",
+            "sec": 2.534
+          }
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Stocking",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r28_a.png"
+          },
+          {
+            "src": "christmas/clues/r28_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r28.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q28_read",
+            "sec": 2.664
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q28_reveal",
+            "sec": 1.802
+          }
+        ]
+      }
+    },
+    {
+      "id": "q29",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Chimney",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r29_a.png"
+          },
+          {
+            "src": "christmas/clues/r29_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r29.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q29_read",
+            "sec": 2.873
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q29_reveal",
+            "sec": 2.299
+          }
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "level": "medium",
+      "prompt": "Guess the Christmas word",
+      "answer": "Shepherd",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r30_a.png"
+          },
+          {
+            "src": "christmas/clues/r30_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r30.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q30_read",
+            "sec": 3.082
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q30_reveal",
+            "sec": 1.202
+          }
+        ]
+      }
+    },
+    {
+      "id": "q31",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Blizzard",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r31_a.png"
+          },
+          {
+            "src": "christmas/clues/r31_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r31.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q31_read",
+            "sec": 2.743
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q31_reveal",
+            "sec": 2.534
+          }
+        ]
+      }
+    },
+    {
+      "id": "q32",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Mince Pie",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r32_a.png"
+          },
+          {
+            "src": "christmas/clues/r32_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r32.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q32_read",
+            "sec": 2.534
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q32_reveal",
+            "sec": 2.116
+          }
+        ]
+      }
+    },
+    {
+      "id": "q33",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Wrapping Paper",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r33_a.png"
+          },
+          {
+            "src": "christmas/clues/r33_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r33.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q33_read",
+            "sec": 3.161
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q33_reveal",
+            "sec": 2.717
+          }
+        ]
+      }
+    },
+    {
+      "id": "q34",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "December",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r34_a.png"
+          },
+          {
+            "src": "christmas/clues/r34_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r34.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q34_read",
+            "sec": 3.344
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q34_reveal",
+            "sec": 2.638
+          }
+        ]
+      }
+    },
+    {
+      "id": "q35",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Firewood",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r35_a.png"
+          },
+          {
+            "src": "christmas/clues/r35_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r35.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q35_read",
+            "sec": 1.646
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q35_reveal",
+            "sec": 2.534
+          }
+        ]
+      }
+    },
+    {
+      "id": "q36",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Polar Express",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r36_a.png"
+          },
+          {
+            "src": "christmas/clues/r36_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r36.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q36_read",
+            "sec": 2.56
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q36_reveal",
+            "sec": 2.56
+          }
+        ]
+      }
+    },
+    {
+      "id": "q37",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Home Alone",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r37_a.png"
+          },
+          {
+            "src": "christmas/clues/r37_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r37.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q37_read",
+            "sec": 3.004
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q37_reveal",
+            "sec": 2.273
+          }
+        ]
+      }
+    },
+    {
+      "id": "q38",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Silent Night",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r38_a.png"
+          },
+          {
+            "src": "christmas/clues/r38_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r38.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q38_read",
+            "sec": 3.03
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q38_reveal",
+            "sec": 2.09
+          }
+        ]
+      }
+    },
+    {
+      "id": "q39",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Santa's Workshop",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r39_a.png"
+          },
+          {
+            "src": "christmas/clues/r39_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r39.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q39_read",
+            "sec": 2.717
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q39_reveal",
+            "sec": 2.952
+          }
+        ]
+      }
+    },
+    {
+      "id": "q40",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Elf On The Shelf",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r40_a.png"
+          },
+          {
+            "src": "christmas/clues/r40_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r40.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q40_read",
+            "sec": 2.377
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q40_reveal",
+            "sec": 2.351
+          }
+        ]
+      }
+    },
+    {
+      "id": "q41",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Mitten",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r41_a.png"
+          },
+          {
+            "src": "christmas/clues/r41_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r41.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q41_read",
+            "sec": 2.142
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q41_reveal",
+            "sec": 2.168
+          }
+        ]
+      }
+    },
+    {
+      "id": "q42",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Frankincense",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r42_a.png"
+          },
+          {
+            "src": "christmas/clues/r42_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r42.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q42_read",
+            "sec": 2.482
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q42_reveal",
+            "sec": 2.691
+          }
+        ]
+      }
+    },
+    {
+      "id": "q43",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Partridge",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r43_a.png"
+          },
+          {
+            "src": "christmas/clues/r43_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r43.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q43_read",
+            "sec": 2.429
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q43_reveal",
+            "sec": 2.038
+          }
+        ]
+      }
+    },
+    {
+      "id": "q44",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Lapland",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r44_a.png"
+          },
+          {
+            "src": "christmas/clues/r44_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r44.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q44_read",
+            "sec": 2.9
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q44_reveal",
+            "sec": 2.743
+          }
+        ]
+      }
+    },
+    {
+      "id": "q45",
+      "level": "hard",
+      "prompt": "Guess the Christmas word",
+      "answer": "Marshmallow",
+      "data": {
+        "caption": "Guess the Christmas word",
+        "tiles": [
+          {
+            "src": "christmas/clues/r45_a.png"
+          },
+          {
+            "src": "christmas/clues/r45_b.png"
+          }
+        ],
+        "answerSrc": "christmas/answers/r45.png"
+      },
+      "voice": {
+        "read": [
+          {
+            "id": "q45_read",
+            "sec": 2.847
+          }
+        ],
+        "reveal": [
+          {
+            "id": "q45_reveal",
+            "sec": 2.926
           }
         ]
       }
@@ -86,16 +1473,30 @@
     {
       "id": "b1",
       "type": "blur-rush",
-      "afterQuestion": "q1",
+      "afterQuestion": "q5",
       "data": {
         "emoji": "⛄",
         "answer": "Snowman"
+      },
+      "voice": {
+        "intro": [
+          {
+            "id": "b1_intro",
+            "sec": 4.571
+          }
+        ],
+        "reveal": [
+          {
+            "id": "b1_reveal",
+            "sec": 1.123
+          }
+        ]
       }
     },
     {
       "id": "b2",
       "type": "odd-one-out",
-      "afterQuestion": "q2",
+      "afterQuestion": "q12",
       "data": {
         "emojis": [
           "🎅",
@@ -105,23 +1506,51 @@
         ],
         "odd": 3,
         "answer": "Easter Bunny"
+      },
+      "voice": {
+        "intro": [
+          {
+            "id": "b2_intro",
+            "sec": 3.788
+          }
+        ],
+        "reveal": [
+          {
+            "id": "b2_reveal",
+            "sec": 2.429
+          }
+        ]
       }
     },
     {
       "id": "b3",
       "type": "mash-up",
-      "afterQuestion": "q2",
+      "afterQuestion": "q20",
       "data": {
         "left": "❄️",
         "right": "👸",
         "answerLeft": "Snow",
         "answerRight": "Queen"
+      },
+      "voice": {
+        "intro": [
+          {
+            "id": "b3_intro",
+            "sec": 4.284
+          }
+        ],
+        "reveal": [
+          {
+            "id": "b3_reveal",
+            "sec": 1.567
+          }
+        ]
       }
     },
     {
       "id": "b4",
       "type": "missing-emoji",
-      "afterQuestion": "q3",
+      "afterQuestion": "q27",
       "data": {
         "sequence": [
           "🎅",
@@ -130,12 +1559,26 @@
         ],
         "missing": "🛷",
         "answer": "Sleigh"
+      },
+      "voice": {
+        "intro": [
+          {
+            "id": "b4_intro",
+            "sec": 3.762
+          }
+        ],
+        "reveal": [
+          {
+            "id": "b4_reveal",
+            "sec": 1.959
+          }
+        ]
       }
     },
     {
       "id": "b5",
       "type": "spin-wheel",
-      "afterQuestion": "q3",
+      "afterQuestion": "q37",
       "data": {
         "wheel": [
           "🎄",
@@ -147,7 +1590,87 @@
         ],
         "landIndex": 3,
         "answer": "Stocking"
+      },
+      "voice": {
+        "intro": [
+          {
+            "id": "b5_intro",
+            "sec": 4.232
+          }
+        ],
+        "reveal": [
+          {
+            "id": "b5_reveal",
+            "sec": 0.993
+          }
+        ]
       }
     }
-  ]
+  ],
+  "voice": {
+    "hook": [
+      {
+        "id": "hook",
+        "sec": 4.624
+      }
+    ],
+    "levelCards": {
+      "easy": [
+        {
+          "id": "level_easy",
+          "sec": 2.194
+        }
+      ],
+      "hard": [
+        {
+          "id": "level_hard",
+          "sec": 2.586
+        }
+      ],
+      "medium": [
+        {
+          "id": "level_medium",
+          "sec": 2.09
+        }
+      ]
+    },
+    "outro": [
+      {
+        "id": "outro",
+        "sec": 5.277
+      }
+    ],
+    "rules": [
+      {
+        "id": "rules",
+        "sec": 5.407
+      }
+    ],
+    "scoreCards": {
+      "easy": [
+        {
+          "id": "score_easy",
+          "sec": 3.056
+        }
+      ],
+      "hard": [
+        {
+          "id": "score_hard",
+          "sec": 3.161
+        }
+      ],
+      "medium": [
+        {
+          "id": "score_medium",
+          "sec": 3.187
+        }
+      ]
+    },
+    "scoreboard": [
+      {
+        "id": "scoreboard",
+        "sec": 9.012
+      }
+    ]
+  }
 }

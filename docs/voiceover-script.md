@@ -1,160 +1,122 @@
-# Voiceover script (155 clips)
+# Guess the Christmas Word: Voiceover Script
 
-File name = id, saved as public/voiceover/<id>.mp3. Tags in [brackets] are ElevenLabs emotion cues.
-Levels split 15/15/15 by order of manifest.csv; bonus lines follow episodes/christmas-word.json.
+110 clips in video order. Each clip ID is the audio file name.
 
-- `hook` [excited] Forty-five Christmas words. Two clues each. Think you can get them all?
-- `rules` [warm] Each question shows two clues. Name the Christmas word before the timer runs out. Keep your own score.
-- `level_easy` [excited] Level one. Jingle Bells. Fifteen warm-up words.
-- `level_medium` [excited] Level two. Snow Globe. Fifteen trickier words.
-- `level_hard` [excited] Level three. North Pole. Fifteen tough ones.
-- `q01_intro` [curious] Question one. Here we go.
-- `q01_read` [curious] Let's start easy. Two clues, one Christmas word.
-- `q01_reveal` [excited] Snowman! A classic first step.
-- `q02_intro` [curious] Question two.
-- `q02_read` [curious] Two pictures. One word. Take your time.
-- `q02_reveal` [excited] Candy Cane! Sweet and striped.
-- `q03_intro` [curious] Question three.
-- `q03_read` [curious] What do these two have in common?
-- `q03_reveal` [excited] Peppermint! Cool and fresh.
-- `q04_intro` [curious] Question four.
-- `q04_read` [curious] Look at both clues, then say it out loud.
-- `q04_reveal` [excited] Fruitcake! Love it or leave it.
-- `q05_intro` [curious] Question five.
-- `q05_read` [curious] Two clues again. Which word fits?
-- `q05_reveal` [excited] Pine Cone! Straight from the forest floor.
-- `q06_intro` [curious] Question six.
-- `q06_read` [curious] Think Christmas. Two clues, one answer.
-- `q06_reveal` [excited] Sleigh Bell! Can you hear it jingle?
-- `q07_intro` [curious] Question seven.
-- `q07_read` [curious] Warming up nicely. What's the word?
-- `q07_reveal` [excited] Toy Box! Time to dig in.
-- `q08_intro` [curious] Question eight.
-- `q08_read` [curious] Put these two together and trust your gut.
-- `q08_reveal` [excited] Gingerbread! Smells like the holidays.
-- `q09_intro` [curious] Question nine.
-- `q09_read` [curious] Two clues, go!
-- `q09_reveal` [excited] Candlelight! Warm, soft and glowing.
-- `q10_intro` [curious] Question ten.
-- `q10_read` [curious] Quick one. Two clues, one word.
-- `q10_reveal` [excited] Cookie Jar! Who left the lid off?
-- `q11_intro` [curious] Question eleven.
-- `q11_read` [curious] Say your answer before the timer ends.
-- `q11_reveal` [excited] Sugar Plum! A sweet one.
-- `q12_intro` [curious] Question twelve.
-- `q12_read` [curious] Don't overthink it. Two clues, one word.
-- `q12_reveal` [excited] Hot Chocolate! Marshmallows are not optional.
-- `q13_intro` [curious] Question thirteen.
-- `q13_read` [curious] What word hides behind these two?
-- `q13_reveal` [excited] Gift Tag! Who is it for?
-- `q14_intro` [curious] Question fourteen.
-- `q14_read` [curious] Nearly done with level one. Two clues, go.
-- `q14_reveal` [excited] Evergreen! Stays green all winter long.
-- `q15_intro` [curious] Question fifteen.
-- `q15_read` [curious] Last one of level one. Make it count.
-- `q15_reveal` [excited] North Pole! Level one, done.
-- `score_easy` [warm] Jingle Bells done. Count your points before we move on.
-- `q16_intro` [curious] Question sixteen.
-- `q16_read` [curious] Level two starts here. Two clues, one word.
-- `q16_reveal` [excited] Reindeer! Santa's flying team.
-- `q17_intro` [curious] Question seventeen.
-- `q17_read` [curious] Now it gets trickier. What's the word?
-- `q17_reveal` [excited] Mistletoe! Hang it up and see what happens.
-- `q18_intro` [curious] Question eighteen.
-- `q18_read` [curious] Two clues. Think carefully.
-- `q18_reveal` [excited] Cranberry! Tart, red and festive.
-- `q19_intro` [curious] Question nineteen.
-- `q19_read` [curious] Blend the two pictures into one word.
-- `q19_reveal` [excited] Icicle! Pointy, shiny and freezing.
-- `q20_intro` [curious] Question twenty.
-- `q20_read` [curious] Halfway there. Don't slow down now.
-- `q20_reveal` [excited] Nutcracker! A soldier with a strong jaw.
-- `q21_intro` [curious] Question twenty-one.
-- `q21_read` [curious] Two clues, one festive word. Go!
-- `q21_reveal` [excited] Eggnog! Creamy, spiced and festive.
-- `q22_intro` [curious] Question twenty-two.
-- `q22_read` [curious] Trust your first instinct.
-- `q22_reveal` [excited] Jack Frost! Winter's sneakiest artist.
-- `q23_intro` [curious] Question twenty-three.
-- `q23_read` [curious] What word connects both clues?
-- `q23_reveal` [excited] Tinsel! Shiny strands everywhere.
-- `q24_intro` [curious] Question twenty-four.
-- `q24_read` [curious] Short on time? Say it anyway.
-- `q24_reveal` [excited] Carol! Sing it loud.
-- `q25_intro` [curious] Question twenty-five.
-- `q25_read` [curious] Past the halfway mark. Keep it up.
-- `q25_reveal` [excited] Advent! One door at a time.
-- `q26_intro` [curious] Question twenty-six.
-- `q26_read` [curious] Stay sharp. Two clues, one word.
-- `q26_reveal` [excited] Grinch! Somebody's grumpy.
-- `q27_intro` [curious] Question twenty-seven.
-- `q27_read` [curious] Look closely at both pictures.
-- `q27_reveal` [excited] Santa Claus! The big man himself.
-- `q28_intro` [curious] Question twenty-eight.
-- `q28_read` [curious] Two clues. What word do they make?
-- `q28_reveal` [excited] Stocking! Hung up and ready to fill.
-- `q29_intro` [curious] Question twenty-nine.
-- `q29_read` [curious] Almost through level two. Two clues, go.
-- `q29_reveal` [excited] Chimney! Santa's favorite entrance.
-- `q30_intro` [curious] Question thirty.
-- `q30_read` [curious] Last one of level two. Name it!
-- `q30_reveal` [excited] Shepherd! Watching the flock by night.
-- `score_medium` [warm] Snow Globe done. Two levels down, one to go.
-- `q31_intro` [curious] Question thirty-one.
-- `q31_read` [curious] Final level. The clues get sneakier.
-- `q31_reveal` [excited] Blizzard! Stay inside.
-- `q32_intro` [curious] Question thirty-two.
-- `q32_read` [curious] Two clues. Take a breath, then guess.
-- `q32_reveal` [excited] Mince Pie! A classic holiday bite.
-- `q33_intro` [curious] Question thirty-three.
-- `q33_read` [curious] What word do these two clues build?
-- `q33_reveal` [excited] Wrapping Paper! Tear it open.
-- `q34_intro` [curious] Question thirty-four.
-- `q34_read` [curious] Stay focused. Two clues, one word.
-- `q34_reveal` [excited] December! The month it all happens.
-- `q35_intro` [curious] Question thirty-five.
-- `q35_read` [curious] Think wintery. What's the word?
-- `q35_reveal` [excited] Firewood! Keep the fire going.
-- `q36_intro` [curious] Question thirty-six.
-- `q36_read` [curious] Look twice. Two clues, one word.
-- `q36_reveal` [excited] Polar Express! All aboard.
-- `q37_intro` [curious] Question thirty-seven.
-- `q37_read` [curious] Don't blink. What word is this?
-- `q37_reveal` [excited] Home Alone! A holiday movie favorite.
-- `q38_intro` [curious] Question thirty-eight.
-- `q38_read` [curious] Two clues. Quiet your mind and answer.
-- `q38_reveal` [excited] Silent Night! Quiet and peaceful.
-- `q39_intro` [curious] Question thirty-nine.
-- `q39_read` [curious] Nearly there. What's the word?
-- `q39_reveal` [excited] Santa's Workshop! Busy elves, busy hands.
-- `q40_intro` [curious] Question forty.
-- `q40_read` [curious] Five to go. Two clues, one word.
-- `q40_reveal` [excited] Elf On The Shelf! Where did he hide today?
-- `q41_intro` [curious] Question forty-one.
-- `q41_read` [curious] Four left. Keep your streak alive.
-- `q41_reveal` [excited] Mitten! Warm hands, cold day.
-- `q42_intro` [curious] Question forty-two.
-- `q42_read` [curious] Three left. Two clues, one word.
-- `q42_reveal` [excited] Frankincense! A very old gift.
-- `q43_intro` [curious] Question forty-three.
-- `q43_read` [curious] Two left. Stay focused!
-- `q43_reveal` [excited] Partridge! Don't forget the pear tree.
-- `q44_intro` [curious] Question forty-four.
-- `q44_read` [curious] Second to last. What's the word?
-- `q44_reveal` [excited] Lapland! Where many say Santa lives.
-- `q45_intro` [curious] Final question.
-- `q45_read` [curious] Two clues, one word. Make it count.
-- `q45_reveal` [excited] Marshmallow! A sweet finish.
-- `score_hard` [warm] North Pole done. That's every word!
-- `b1_intro` [excited] Bonus round! Blur Rush. The sooner you guess, the more points you earn.
-- `b1_reveal` [excited] Snowman! Did you get it before the blur cleared?
-- `b2_intro` [excited] Bonus round! Odd One Out. Three belong together. One doesn't.
-- `b2_reveal` [excited] It's Easter Bunny! That one didn't fit.
-- `b3_intro` [excited] Bonus round! Mash-Up. Two clues, two words, double the points.
-- `b3_reveal` [excited] Snow and Queen! Both right means double points.
-- `b4_intro` [excited] Bonus round! Missing Emoji. Finish the story.
-- `b4_reveal` [excited] The missing piece: Sleigh!
-- `b5_intro` [excited] Bonus round! Spin the Wheel. Wherever it lands, you guess.
-- `b5_reveal` [excited] Stocking! The wheel knew.
-- `scoreboard` [warm] Time to score yourself. Over thirty-eight: Christmas legend. Over twenty-five: Christmas pro. Under that? Watch again and practice.
-- `outro` [warm] That's all forty-five! Comment your score, and subscribe for more Christmas quizzes. Merry Christmas!
+## Opening
+
+| Clip | Tone | Line |
+|---|---|---|
+| hook | excited | Only one in ten people can guess all of these Christmas words. Can you? |
+| rules | warm | Two clues per question. Guess the word before the timer ends. Score yourself as you go. |
+
+Each question has two clips: `qNN_read`, then `qNN_reveal` after the timer.
+
+## Level 1: Jingle Bells
+
+| Clip | Line |
+|---|---|
+| level_easy | Level one. Jingle Bells. |
+
+| Q | qNN_read | qNN_reveal |
+|---|---|---|
+| 01 | Two clues, one Christmas word. Can you guess it? | It's Snowman! |
+| 02 | Put these two pictures together. What do you get? | Candy Cane! Sweet, right? |
+| 03 | Here's your next pair. What's the word? | Peppermint! Did you get it? |
+| 04 | Look closely. What are these two telling you? | That's Fruitcake. |
+| 05 | Picture one, plus picture two. Equals? | Pine Cone! Nice one if you got it. |
+| 06 | Think fast. What word do these make? | The answer is Sleigh Bell. |
+| 07 | Two pictures, one festive answer. Go! | Toy Box! Easy points. |
+| 08 | Combine them in your head. What's the word? | Gingerbread! Smells like Christmas. |
+| 09 | Here's an easy one. Or is it? | Candlelight! Did you see it? |
+| 10 | Say the clues out loud. Hear it yet? | Cookie Jar! Hands off the cookies. |
+| 11 | What Christmas word is hiding in these two? | Sugar Plum! Sweet dreams. |
+| 12 | Mix these together. What comes out? | Hot Chocolate! Warm and cozy. |
+| 13 | Two clues, one answer. You've got this. | Gift Tag! Give yourself a point. |
+| 14 | Put your thinking hat on. What's the word? | Evergreen! Just like the tree. |
+| 15 | Last one of level one. Can you get it? | North Pole! How did you do? |
+
+| Clip | Line |
+|---|---|
+| score_easy | Jingle Bells done. Count your correct answers. |
+
+## Level 2: Snow Globe
+
+| Clip | Line |
+|---|---|
+| level_medium | Level two. Snow Globe. |
+
+| Q | qNN_read | qNN_reveal |
+|---|---|---|
+| 16 | Things are getting trickier. What's this one? | Reindeer! Was that one yours? |
+| 17 | Read the pictures left to right. What's the word? | Mistletoe! Got it? |
+| 18 | Don't overthink it. What do these spell out? | Cranberry! Tart and tasty. |
+| 19 | Here's a sneaky one. Can you crack it? | Icicle! Cool answer. |
+| 20 | Two clues. One word. Your move. | Nutcracker! Crunch time. |
+| 21 | Look again. What are these two hiding? | Eggnog! Cheers if you got it. |
+| 22 | What festive word do these pictures make? | Jack Frost! Nipping at your nose. |
+| 23 | The clock is ticking. Can you work it out? | Tinsel! Nice and shiny. |
+| 24 | This one trips a lot of people up. What is it? | Carol! As in a Christmas carol. |
+| 25 | Join the clues together. What's the answer? | Advent! Counting down the days. |
+| 26 | Halfway through level two. What's this one? | The Grinch! Did he steal your point? |
+| 27 | Sound it out. What Christmas word is it? | Santa Claus! Ho ho ho! |
+| 28 | Picture puzzle time. Name that word! | Stocking! Hang it up. |
+| 29 | Think outside the box. What do these make? | Chimney! Santa's front door. |
+| 30 | Final question of level two. Make it count! | It was Shepherd! |
+
+| Clip | Line |
+|---|---|
+| score_medium | Snow Globe done. Count your correct answers. |
+
+## Level 3: North Pole
+
+| Clip | Line |
+|---|---|
+| level_hard | Level three. North Pole. |
+
+| Q | qNN_read | qNN_reveal |
+|---|---|---|
+| 31 | Welcome to the hard level. What's this one? | Blizzard! That one was a storm. |
+| 32 | Only the experts get this. Do you? | Mince Pie! Tasty one. |
+| 33 | Take your time, but not too much. What's the word? | Wrapping Paper! Well done if you got it. |
+| 34 | These two don't look related, but they are. What is it? | December! The best month of the year. |
+| 35 | Tough one. Can you see it? | Firewood! Keep that fire going. |
+| 36 | Check every detail. What's the answer? | The Polar Express! All aboard! |
+| 37 | This one's a real head-scratcher. Any ideas? | Home Alone! A true classic. |
+| 38 | Put on your Christmas thinking cap. What's the word? | Silent Night! Beautiful. |
+| 39 | Big one coming. What do these pictures make? | Santa's Workshop! That was a big one. |
+| 40 | Can you crack this before the timer runs out? | Elf On The Shelf! He's watching. |
+| 41 | Short and sweet. What's the word? | Mitten! Keep those hands warm. |
+| 42 | Here's a classic with a twist. What is it? | Frankincense! That was a hard one. |
+| 43 | Only three left. Can you get this one? | Partridge! In a pear tree. |
+| 44 | Second to last. What Christmas word is this? | Lapland! Snowy and magical. |
+| 45 | The final question! Can you finish strong? | Marshmallow! And that's the final answer. |
+
+| Clip | Line |
+|---|---|
+| score_hard | North Pole done. Count your correct answers. |
+
+## Bonus rounds
+
+Each bonus has `bN_intro` then `bN_reveal`. They play after whichever question is set in `afterQuestion`.
+
+| ID | Round | bN_intro | bN_reveal |
+|---|---|---|---|
+| b1 | Blur Rush | Bonus round! Blur Rush. The faster you guess, the more points. | Snowman! |
+| b2 | Odd One Out | Bonus round! Odd One Out. Which one doesn't belong? | Easter Bunny! That's the odd one out. |
+| b3 | Mash-Up | Bonus round! Mash-Up. Name both words for double points. | Snow and Queen. |
+| b4 | Missing Emoji | Bonus round! Missing Emoji. What completes the story? | The missing piece is Sleigh. |
+| b5 | Spin the Wheel | Bonus round! Spin the Wheel. Spin it, then guess it. | Stocking! |
+
+## Ending
+
+| Clip | Tone | Line |
+|---|---|---|
+| scoreboard | warm | Score yourself. Over 38, you're a Christmas legend. Over 25, you're a Christmas pro. Below that, keep practicing. |
+| outro | warm | Comment your score below, and subscribe for more Christmas quizzes. Merry Christmas! |
+
+## Fix before recording
+
+- **Unique lines:** every question now has its own read and reveal line. The reveals mention the answer, so if questions are reordered, move the reveal lines with their answers.
+- **Repeated answers:** b1 reveals "Snowman", which is also Q1. b4 reveals "Sleigh", which is close to Q6 "Sleigh Bell". b5 reveals "Stocking", which is also Q28.
+- **Level 3 name:** the level is called "North Pole", which is also the answer to Q15. Rename it (for example "Frozen Peak") and update `level_hard` and `score_hard`.
+- **Order mismatch:** this script follows `manifest.csv` (Q2 is Candy Cane), but the current episode has Q2 as Reindeer. Rebuild the episode from the manifest so the clips line up.
