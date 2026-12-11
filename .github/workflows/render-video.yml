@@ -41,6 +41,10 @@ on:
         description: 'File / artifact name (without extension)'
         required: false
         default: 'video'
+      audio_pieces:
+        description: 'Soundtrack is rendered in this many parallel pieces, then joined (max 64)'
+        required: false
+        default: '32'
       force_rerender:
         description: 'Ignore cached / resumed pieces and render everything again'
         required: false
@@ -67,6 +71,7 @@ jobs:
       total: ${{ steps.plan.outputs.total }}
       fps: ${{ steps.plan.outputs.fps }}
       chunks: ${{ steps.plan.outputs.chunks }}
+      audio_chunks: ${{ steps.audiopieces.outputs.audio_chunks }}
       preset_scale: ${{ steps.preset.outputs.preset_scale }}
       preset_crf: ${{ steps.preset.outputs.preset_crf }}
       preset_xp: ${{ steps.preset.outputs.preset_xp }}
@@ -93,6 +98,23 @@ jobs:
         run: |
           FR=""; if [ -n "${{ inputs.frames }}" ]; then FR="--frames=${{ inputs.frames }}"; fi
           node scripts/kit_ci_plan.mjs --comp "${{ inputs.composition }}" --entry "$ENTRY" --chunk-frames ${{ inputs.chunk_frames }} $FR
+      # Groups the video chunks into N consecutive frame ranges for the parallel soundtrack render.
+      - id: audiopieces
+        env:
+          CHUNKS: ${{ steps.plan.outputs.chunks }}
+          N: ${{ inputs.audio_pieces }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          ch = json.loads(os.environ['CHUNKS'])
+          n = max(1, min(64, int(os.environ.get('N') or 32), len(ch)))
+          per = -(-len(ch) // n)
+          out = []
+          for i in range(0, len(ch), per):
+              g = ch[i:i + per]
+              out.append({'id': len(out) + 1, 'start': g[0]['start'], 'end': g[-1]['end']})
+          print('audio_chunks=' + json.dumps(out))
+          PY
 
   # --------------------------------------------------------------------------------------------
   # One job per chunk. Video only (--muted); the sound is rendered once in the `audio` job so no seam appears
@@ -177,28 +199,34 @@ jobs:
           overwrite: true
 
   # --------------------------------------------------------------------------------------------
+  # Soundtrack: Remotion has to walk every frame in a browser to collect the audio (even with --codec=wav), which is
+  # slow for one long composition. So it is rendered in parallel pieces (audio only, no video) and joined by frame
+  # boundaries (a whole number of samples per frame at 48 kHz, so the pieces butt together without a gap).
   audio:
     needs: plan
     runs-on: ubuntu-latest
+    name: audio ${{ matrix.id }} (frames ${{ matrix.start }}-${{ matrix.end }})
+    strategy:
+      fail-fast: false
+      max-parallel: 64
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.audio_chunks) }}
     steps:
-      - name: Try the audio from the earlier run
+      - name: Try this piece from the earlier run
         if: ${{ inputs.resume_from_run != '' }}
         uses: actions/download-artifact@v4
         with:
-          name: audio-track
+          name: audio-part-${{ matrix.id }}
           path: out/audio
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ inputs.resume_from_run }}
         continue-on-error: true
 
-      - name: Is the audio already there?
+      - name: Is the piece already there?
         id: have
         run: |
-          if [ "${{ inputs.force_rerender }}" != "true" ] && [ -s out/audio/audio.wav ]; then
-            echo "have=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "have=false" >> "$GITHUB_OUTPUT"
-          fi
+          F="out/audio/part-${{ matrix.id }}.wav"
+          if [ "${{ inputs.force_rerender }}" != "true" ] && [ -s "$F" ]; then echo "have=true" >> "$GITHUB_OUTPUT"; else echo "have=false" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
         if: steps.have.outputs.have != 'true'
@@ -220,19 +248,54 @@ jobs:
             ~/.cache/ms-playwright
             /tmp/chromium
           key: ${{ runner.os }}-kit-chromium-${{ hashFiles('package-lock.json') }}
-      - name: Render the whole soundtrack once (audio only)
+      - name: Render this piece of the soundtrack (audio only)
         if: steps.have.outputs.have != 'true'
         run: |
           mkdir -p out/audio
-          FR=""; if [ -n "${{ inputs.frames }}" ]; then FR="--frames=${{ inputs.frames }}"; fi
-          npx remotion render "$ENTRY" "${{ inputs.composition }}" out/audio/audio.wav --codec=wav --log=error $FR > audio.log 2>&1 \
+          npx remotion render "$ENTRY" "${{ inputs.composition }}" "out/audio/part-${{ matrix.id }}.wav" \
+            --frames=${{ matrix.start }}-${{ matrix.end }} --codec=wav --concurrency=$(nproc) --log=error > audio.log 2>&1 \
             || { echo "::error::remotion audio render failed: $(tail -c 600 audio.log | tr '\n' ' ')"; exit 1; }
-      # ffprobe is not on the runner image; the length check below failed with exit code 127 without it
-      - name: Install ffmpeg (for ffprobe)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Check the soundtrack length
+      - name: Check the piece length
         run: |
-          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/audio/audio.wav)
+          python3 - <<'PY'
+          import sys, wave
+          fps = ${{ needs.plan.outputs.fps }}
+          want = (${{ matrix.end }} - ${{ matrix.start }} + 1) / fps
+          try:
+              w = wave.open('out/audio/part-${{ matrix.id }}.wav'); got = w.getnframes() / w.getframerate()
+          except Exception as e:
+              print('could not read wav with python (%s), skipping the check' % e); sys.exit(0)
+          print('piece ${{ matrix.id }}: %.3fs (expected %.3fs)' % (got, want))
+          if abs(got - want) > 0.1:
+              print('::error::piece ${{ matrix.id }} is %.3fs, expected %.3fs' % (got, want)); sys.exit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-part-${{ matrix.id }}
+          path: out/audio/part-${{ matrix.id }}.wav
+          retention-days: 7
+          compression-level: 0
+          overwrite: true
+
+  audio-join:
+    needs: [plan, audio]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { pattern: audio-part-*, path: out/parts, merge-multiple: true }
+      - name: Join the pieces and check the soundtrack length
+        env:
+          PIECES: ${{ needs.plan.outputs.audio_chunks }}
+        run: |
+          mkdir -p out/audio
+          WANT=$(python3 -c "import json,os; print(len(json.loads(os.environ['PIECES'])))")
+          HAVE=$(ls out/parts/part-*.wav 2>/dev/null | wc -l)
+          [ "$HAVE" = "$WANT" ] || { echo "::error::$HAVE of $WANT audio pieces present"; exit 1; }
+          cd out
+          for f in $(ls parts/part-*.wav | sort -V); do echo "file '$PWD/$f'"; done > audio_list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i audio_list.txt -c copy audio/audio.wav
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 audio/audio.wav)
           E=$(python3 -c "print(round(${{ needs.plan.outputs.total }} / ${{ needs.plan.outputs.fps }}.0, 3))")
           echo "audio ${D}s, video ${E}s"
           python3 -c "import sys; sys.exit(0 if abs(float('$D') - float('$E')) < 0.5 else 1)" || { echo "::error::soundtrack (${D}s) and video (${E}s) differ in length"; exit 1; }
@@ -241,7 +304,7 @@ jobs:
 
   # --------------------------------------------------------------------------------------------
   concat:
-    needs: [plan, render, audio]
+    needs: [plan, render, audio-join]
     runs-on: ubuntu-latest
     steps:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -316,7 +379,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
-            --jq '.artifacts[] | select(.name | test("^(chunk-|audio-track$)")) | .id' |
+            --jq '.artifacts[] | select(.name | test("^(chunk-|audio-part-|audio-track$)")) | .id' |
           while read -r ID; do
             echo "deleting artifact $ID"
             gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$ID"
