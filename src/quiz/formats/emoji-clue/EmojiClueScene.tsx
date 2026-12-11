@@ -44,7 +44,7 @@ export const EMOJI_CLUE_TIMING = {
 const STAGE = {tileCy: 345, pillCy: 568, picturePillCy: 650, joinGap: 20} as const;
 
 /** Enlarges the interface so it stays readable when the 16:9 video is watched on a phone held upright. */
-const PHONE = {hud: 1.45, score: 0.85, pill: 1.4, caption: 1.4} as const;
+const PHONE = {hud: 1.45, score: 0.85, pill: 1.4, caption: 1.6} as const;
 
 const CaptionStar: React.FC<{size: number; color: string}> = ({size, color}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{display: 'block', flexShrink: 0}}>
@@ -229,7 +229,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
           }}
         >
           {data.featured ? <CaptionStar size={px(26)} color={gold} /> : null}
-          <span style={{...textStyle(theme, 'label', {scale: PHONE.caption}), color: theme.quiz.color.text.primary, letterSpacing: px(3), textTransform: 'uppercase', textAlign: 'center'}}>{data.caption}</span>
+          <span style={{...textStyle(theme, 'label', {scale: PHONE.caption}), fontFamily: '"Inter", system-ui, sans-serif', fontWeight: 700, color: theme.quiz.color.text.primary, letterSpacing: px(3), textTransform: 'uppercase', textAlign: 'center'}}>{data.caption}</span>
           {data.featured ? <CaptionStar size={px(26)} color={gold} /> : null}
         </div>
 
