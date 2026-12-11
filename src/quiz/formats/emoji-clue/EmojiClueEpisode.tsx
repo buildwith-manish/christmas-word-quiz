@@ -10,6 +10,7 @@ import {VoiceTrack} from '../../sound/VoiceTrack';
 import {QuizMatrixBadge} from '../../components/hud';
 import {layoutOf, ref} from '../../theme';
 import {EmojiClueScene} from './EmojiClueScene';
+import {ChristmasHook} from './ChristmasHook';
 import manifestJson from './format.json';
 
 export const EMOJI_CLUE_MANIFEST = manifestJson as FormatManifest;
@@ -36,6 +37,15 @@ const LocalFrame: React.FC<{render: (frame: number) => React.ReactNode}> = ({ren
   return <>{render(frame)}</>;
 };
 
+/** Clue pairs for the hook: later questions (levels 2 and 3), so the opening questions aren't spoiled. */
+const HOOK_QUESTIONS = [18, 34, 26, 41, 22, 38];
+const hookPairs = (episode: Episode): [string, string][] =>
+  HOOK_QUESTIONS.map((n) => episode.questions[n - 1])
+    .filter(Boolean)
+    .map((q) => parseEmojiClueData(q).tiles.map((x) => x.src ?? ''))
+    .filter((t) => t.length >= 2 && t[0] && t[1])
+    .map((t) => [t[0], t[1]] as [string, string]);
+
 export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => {
   const theme = createQuizTheme({variant: episode.variant, episode});
   const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST, bonusTypes: bonusRegistry()});
@@ -55,7 +65,18 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
           return (
             <Sequence key={idx} from={seg.from} durationInFrames={duration}>
               <LocalFrame
-                render={(frame) => (
+                render={(frame) =>
+                  episode.variant === 'christmas' ? (
+                    <ChristmasHook
+                      theme={theme}
+                      frame={frame}
+                      dur={durSec}
+                      pairs={hookPairs(episode)}
+                      title={episode.title}
+                      count={`${episode.questions.length} CHRISTMAS WORDS`}
+                      chips={[`${episode.questions.length} words`, `${episode.levels.length} levels`, `${episode.bonus?.length ?? 0} bonus rounds`]}
+                    />
+                  ) : (
                   <Hook
                     theme={theme}
                     frame={frame}
@@ -70,7 +91,8 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     title={episode.title}
                     subtitle={episode.subtitle ?? `${episode.questions.length} Emoji & Picture Clues`}
                   />
-                )}
+                  )
+                }
               />
             </Sequence>
           );
