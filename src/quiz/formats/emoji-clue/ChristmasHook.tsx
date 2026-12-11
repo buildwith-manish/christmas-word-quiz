@@ -114,8 +114,8 @@ export const ChristmasHook: React.FC<ChristmasHookProps> = ({theme, frame, dur, 
               <Img src={staticFile(i === 0 ? a : b)} style={{width: '94%', height: '94%', objectFit: 'contain', transform: `scale(${0.75 + 0.25 * punchIn})`}} />
             </div>
           ))}
-          <div style={{position: 'absolute', left: r(slot(1) - gap - 60), top: r(rowY), width: r(60 + gap * 2), height: r(card), display: 'flex', alignItems: 'center', justifyContent: 'center', ...textStyle(theme, 'hero', {color: C.gold, scale: 1.3}), fontWeight: 900, opacity: clamp01(cardIn(1))}}>+</div>
-          <div style={{position: 'absolute', left: r(slot(2) - gap - 60), top: r(rowY), width: r(60 + gap * 2), height: r(card), display: 'flex', alignItems: 'center', justifyContent: 'center', ...textStyle(theme, 'hero', {color: C.goldSoft, scale: 1.3}), fontWeight: 900, opacity: clamp01(cardIn(2))}}>=</div>
+          <div style={{position: 'absolute', left: r(slot(1) - gap * 2 - 60), top: r(rowY), width: r(60 + gap * 2), height: r(card), display: 'flex', alignItems: 'center', justifyContent: 'center', ...textStyle(theme, 'hero', {color: C.gold, scale: 1.3}), fontWeight: 900, opacity: clamp01(cardIn(1))}}>+</div>
+          <div style={{position: 'absolute', left: r(slot(2) - gap * 2 - 60), top: r(rowY), width: r(60 + gap * 2), height: r(card), display: 'flex', alignItems: 'center', justifyContent: 'center', ...textStyle(theme, 'hero', {color: C.goldSoft, scale: 1.3}), fontWeight: 900, opacity: clamp01(cardIn(2))}}>=</div>
           <div style={{...glass, left: r(slot(2)), top: r(rowY), background: `linear-gradient(160deg, ${C.red}, #8E0F24)`, border: `${r(3)}px solid ${C.gold}`, opacity: clamp01(cardIn(2) * 2), transform: `scale(${(0.6 + 0.4 * cardIn(2)) * qPulse})`}}>
             <span style={{...textStyle(theme, 'hero', {color: C.ink, scale: 2.2}), fontWeight: 900}}>?</span>
           </div>
