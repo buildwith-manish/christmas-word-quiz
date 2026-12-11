@@ -55,7 +55,9 @@ export const ChristmasHook: React.FC<ChristmasHookProps> = ({theme, frame, dur, 
 
   // puzzle row leaves on "Can you?"
   const away = clamp01(iosSpring(Math.max(0, t - M.punch), SPRING.SNAPPY));
-  const out = exitSpring(t, dur, 0.4);
+  // Brief exit punch only (scale/blur) -- never fades opacity to 0, so the title stays on screen right up to the cut
+  // into the next scene (no empty/black frame hand-off).
+  const out = exitSpring(t, dur, 0.3);
 
   const card = portrait ? 200 : 270;
   const gap = portrait ? 10 : 26;
@@ -72,7 +74,13 @@ export const ChristmasHook: React.FC<ChristmasHookProps> = ({theme, frame, dur, 
 
   const statP = springIn(t, M.stat, SPRING.SNAPPY);
   const countP = springIn(t, M.montage, SPRING.SNAPPY);
-  const youP = t < M.punch ? 0 : iosSpring(t - M.punch, SPRING.SNAPPY, {bounce: 0.4});
+  // "CAN YOU?" slams in centered (bounce) at the punch mark, then slides up and scales down into its spot above the
+  // title once the title arrives, so the middle of the frame is never empty during the hand-off.
+  const youAppear = t < M.punch ? 0 : iosSpring(t - M.punch, SPRING.SNAPPY, {bounce: 0.4});
+  const youMove = springIn(t, M.title, SPRING.SMOOTH);
+  const youScale = 1.4 - 0.4 * clamp01(youMove);
+  const columnTopV = H * (portrait ? 0.36 : 0.27);
+  const youOffsetV = (H / 2 - columnTopV) * (1 - clamp01(youMove));
   const titleP = springIn(t, M.title, SPRING.SMOOTH);
   const qPulse = 1 + 0.06 * Math.sin(t * 7);
 
@@ -87,6 +95,21 @@ export const ChristmasHook: React.FC<ChristmasHookProps> = ({theme, frame, dur, 
     ...chips.map((_, i): SfxEvent => ({sfx: 'tink', at: M.chips + i * 0.1, volume: 0.22, rate: 1.3 + i * 0.15})),
   ];
 
+  // Splits "Christmas" out of a title so it can be rendered in gold (same glow as the headline); falls back to
+  // plain text when the title doesn't contain the word, so any title works.
+  const goldWord = 'Christmas';
+  const titleNode: React.ReactNode = (() => {
+    const idx = title.indexOf(goldWord);
+    if (idx === -1) return title;
+    return (
+      <>
+        {title.slice(0, idx)}
+        <span style={{color: C.gold, textShadow: `0 ${r(4)}px ${r(28)}px rgba(255,140,60,0.55)`}}>{goldWord}</span>
+        {title.slice(idx + goldWord.length)}
+      </>
+    );
+  })();
+
   const heading = (text: string, p: number, show: number, y: number, size: number) => (
     <div style={{position: 'absolute', left: 0, right: 0, top: r(y), textAlign: 'center', opacity: clamp01(p * 2) * show}}>
       <span style={{...textStyle(theme, 'hero', {color: C.gold, scale: size}), fontWeight: 900, letterSpacing: r(2), display: 'inline-block', transform: `scale(${0.7 + 0.3 * p})`, textShadow: `0 ${r(4)}px ${r(28)}px rgba(255,140,60,0.55)`}}>
@@ -99,10 +122,10 @@ export const ChristmasHook: React.FC<ChristmasHookProps> = ({theme, frame, dur, 
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <SfxTrack events={sounds} fps={theme.canvas.fps} />
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 35%, ${C.top} 0%, ${C.bottom} 75%)`}} />
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% ${portrait ? 42 : 50}%, rgba(255,170,60,${0.22 + 0.15 * youP}) 0%, transparent 45%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at 50% ${portrait ? 42 : 50}%, rgba(255,170,60,${0.22 + 0.15 * youAppear}) 0%, transparent 45%)`}} />
       <AbsoluteFill><Snow w={W} h={H} t={t} /></AbsoluteFill>
 
-      <AbsoluteFill style={{opacity: 1 - out, transform: `scale(${1 + 0.05 * out})`, filter: out > 0 ? `blur(${r(8 * out)}px)` : undefined}}>
+      <AbsoluteFill style={{transform: `scale(${1 + 0.05 * out})`, filter: out > 0 ? `blur(${r(4 * out)}px)` : undefined}}>
         {/* headline: ONLY 1 IN 10, then 45 CHRISTMAS WORDS */}
         {heading(stat, statP, (1 - clamp01(countP * 2)) * clamp01(1 - away * 4), portrait ? 230 : 120, 1.2)}
         {heading(count, countP, clamp01(1 - away * 4), portrait ? 230 : 120, 1.05)}
@@ -123,11 +146,11 @@ export const ChristmasHook: React.FC<ChristmasHookProps> = ({theme, frame, dur, 
 
         {/* CAN YOU? + title + chips */}
         <div style={{position: 'absolute', left: 0, right: 0, top: r(H * (portrait ? 0.36 : 0.27)), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: r(14)}}>
-          <div style={{...textStyle(theme, 'hero', {color: '#2A0610', scale: 1.0}), fontWeight: 900, letterSpacing: r(3), background: C.gold, borderRadius: r(999), padding: `${r(6)}px ${r(30)}px`, opacity: clamp01(youP * 3), transform: `scale(${youP}) rotate(${(1 - youP) * -8}deg)`, boxShadow: `0 0 ${r(40)}px rgba(255,200,61,0.6)`}}>
+          <div style={{...textStyle(theme, 'hero', {color: '#2A0610', scale: 1.0}), fontWeight: 900, letterSpacing: r(3), background: C.gold, borderRadius: r(999), padding: `${r(6)}px ${r(30)}px`, opacity: clamp01(youAppear * 3), transform: `translateY(${r(youOffsetV)}px) scale(${youAppear * youScale}) rotate(${(1 - youAppear) * -8}deg)`, boxShadow: `0 0 ${r(40)}px rgba(255,200,61,0.6)`}}>
             CAN YOU?
           </div>
           <div style={{...textStyle(theme, 'hero', {color: C.ink, scale: portrait ? 1.1 : 1.35}), fontWeight: 800, textAlign: 'center', maxWidth: r(W * 0.9), opacity: clamp01(titleP * 1.5), transform: `translateY(${r(26 * (1 - titleP))}px)`, textShadow: `0 ${r(4)}px ${r(26)}px rgba(0,0,0,0.5)`}}>
-            {title}
+            {titleNode}
           </div>
           <div style={{display: 'flex', gap: r(12), flexWrap: 'wrap', justifyContent: 'center'}}>
             {chips.map((c, i) => {
