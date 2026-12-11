@@ -25,7 +25,8 @@
     }
   ],
   "timings": {
-    "revealSec": 4.2
+    "revealSec": 4.2,
+    "hookSec": 5.2
   },
   "questions": [
     {
@@ -177,13 +178,13 @@
         "read": [
           {
             "id": "q05_read",
-            "sec": 2.247
+            "sec": 3.082
           }
         ],
         "reveal": [
           {
             "id": "q05_reveal",
-            "sec": 3.291
+            "sec": 2.429
           }
         ]
       }
@@ -343,7 +344,7 @@
         "reveal": [
           {
             "id": "q10_reveal",
-            "sec": 1.881
+            "sec": 2.769
           }
         ]
       }
@@ -369,7 +370,7 @@
         "read": [
           {
             "id": "q11_read",
-            "sec": 3.291
+            "sec": 2.482
           }
         ],
         "reveal": [
