@@ -32,10 +32,10 @@
     {
       "id": "q1",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Snowman",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r01_a.png"
@@ -64,10 +64,10 @@
     {
       "id": "q2",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Candy Cane",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r02_a.png"
@@ -96,10 +96,10 @@
     {
       "id": "q3",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Peppermint",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r03_a.png"
@@ -128,10 +128,10 @@
     {
       "id": "q4",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Fruitcake",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r04_a.png"
@@ -160,10 +160,10 @@
     {
       "id": "q5",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Pine Cone",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r05_a.png"
@@ -192,10 +192,10 @@
     {
       "id": "q6",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Sleigh Bell",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r06_a.png"
@@ -224,10 +224,10 @@
     {
       "id": "q7",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Toy Box",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r07_a.png"
@@ -256,10 +256,10 @@
     {
       "id": "q8",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Gingerbread",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r08_a.png"
@@ -288,10 +288,10 @@
     {
       "id": "q9",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Candlelight",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r09_a.png"
@@ -320,10 +320,10 @@
     {
       "id": "q10",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Cookie Jar",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r10_a.png"
@@ -352,10 +352,10 @@
     {
       "id": "q11",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Sugar Plum",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r11_a.png"
@@ -384,10 +384,10 @@
     {
       "id": "q12",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Hot Chocolate",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r12_a.png"
@@ -416,10 +416,10 @@
     {
       "id": "q13",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Gift Tag",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r13_a.png"
@@ -448,10 +448,10 @@
     {
       "id": "q14",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Evergreen",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r14_a.png"
@@ -480,10 +480,10 @@
     {
       "id": "q15",
       "level": "easy",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "North Pole",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r15_a.png"
@@ -512,10 +512,10 @@
     {
       "id": "q16",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Reindeer",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r16_a.png"
@@ -544,10 +544,10 @@
     {
       "id": "q17",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Mistletoe",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r17_a.png"
@@ -576,10 +576,10 @@
     {
       "id": "q18",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Cranberry",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r18_a.png"
@@ -608,10 +608,10 @@
     {
       "id": "q19",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Icicle",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r19_a.png"
@@ -640,10 +640,10 @@
     {
       "id": "q20",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Nutcracker",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r20_a.png"
@@ -672,10 +672,10 @@
     {
       "id": "q21",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Eggnog",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r21_a.png"
@@ -704,10 +704,10 @@
     {
       "id": "q22",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Jack Frost",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r22_a.png"
@@ -736,10 +736,10 @@
     {
       "id": "q23",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Tinsel",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r23_a.png"
@@ -768,10 +768,10 @@
     {
       "id": "q24",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Carol",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r24_a.png"
@@ -800,10 +800,10 @@
     {
       "id": "q25",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Advent",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r25_a.png"
@@ -832,10 +832,10 @@
     {
       "id": "q26",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Grinch",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r26_a.png"
@@ -864,10 +864,10 @@
     {
       "id": "q27",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Santa Claus",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r27_a.png"
@@ -896,10 +896,10 @@
     {
       "id": "q28",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Stocking",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r28_a.png"
@@ -928,10 +928,10 @@
     {
       "id": "q29",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Chimney",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r29_a.png"
@@ -960,10 +960,10 @@
     {
       "id": "q30",
       "level": "medium",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Shepherd",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r30_a.png"
@@ -992,10 +992,10 @@
     {
       "id": "q31",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Blizzard",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r31_a.png"
@@ -1024,10 +1024,10 @@
     {
       "id": "q32",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Mince Pie",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r32_a.png"
@@ -1056,10 +1056,10 @@
     {
       "id": "q33",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Wrapping Paper",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r33_a.png"
@@ -1088,10 +1088,10 @@
     {
       "id": "q34",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "December",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r34_a.png"
@@ -1120,10 +1120,10 @@
     {
       "id": "q35",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Firewood",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r35_a.png"
@@ -1152,10 +1152,10 @@
     {
       "id": "q36",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Polar Express",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r36_a.png"
@@ -1184,10 +1184,10 @@
     {
       "id": "q37",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Home Alone",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r37_a.png"
@@ -1216,10 +1216,10 @@
     {
       "id": "q38",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Silent Night",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r38_a.png"
@@ -1248,10 +1248,10 @@
     {
       "id": "q39",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Santa's Workshop",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r39_a.png"
@@ -1280,10 +1280,10 @@
     {
       "id": "q40",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Elf On The Shelf",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r40_a.png"
@@ -1312,10 +1312,10 @@
     {
       "id": "q41",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Mitten",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r41_a.png"
@@ -1344,10 +1344,10 @@
     {
       "id": "q42",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Frankincense",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r42_a.png"
@@ -1376,10 +1376,10 @@
     {
       "id": "q43",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Partridge",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r43_a.png"
@@ -1408,10 +1408,10 @@
     {
       "id": "q44",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Lapland",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r44_a.png"
@@ -1440,10 +1440,10 @@
     {
       "id": "q45",
       "level": "hard",
-      "prompt": "Guess the Christmas word",
+      "prompt": "Guess the word",
       "answer": "Marshmallow",
       "data": {
-        "caption": "Guess the Christmas word",
+        "caption": "Guess the word",
         "tiles": [
           {
             "src": "christmas/clues/r45_a.png"

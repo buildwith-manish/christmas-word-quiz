@@ -217,7 +217,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
         <div
           style={{
             position: 'absolute',
-            top: px(130),
+            top: px(110),
             left: px(80),
             right: px(80),
             display: 'flex',
