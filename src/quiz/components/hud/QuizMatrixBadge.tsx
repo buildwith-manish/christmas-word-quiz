@@ -62,7 +62,6 @@ export const QuizMatrixBadge: React.FC<QuizMatrixBadgeProps> = ({theme, frame, s
             borderRadius: '50%',
             boxSizing: 'border-box',
             background: 'radial-gradient(circle at 30% 24%, rgba(255,255,255,0.30), rgba(255,255,255,0.11) 55%, rgba(255,255,255,0.05))',
-            border: `${r(2.5)}px solid #FFFFFF`,
             boxShadow: `inset 0 ${r(2)}px ${r(1.5)}px rgba(255,255,255,0.40), inset 0 ${-r(4)}px ${r(10)}px rgba(255,255,255,0.05)`,
           }}
         />
