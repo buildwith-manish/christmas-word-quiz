@@ -19,13 +19,12 @@
     },
     {
       "id": "hard",
-      "name": "Frozen Peak",
+      "name": "North Pole",
       "timerSec": 9,
       "accent": "#30D158"
     }
   ],
   "timings": {
-    "hookSec": 5.2,
     "revealSec": 4.2
   },
   "questions": [
@@ -1476,8 +1475,8 @@
       "type": "blur-rush",
       "afterQuestion": "q5",
       "data": {
-        "emoji": "👼",
-        "answer": "Angel"
+        "emoji": "⛄",
+        "answer": "Snowman"
       },
       "voice": {
         "intro": [
@@ -1589,8 +1588,8 @@
           "🍪",
           "🎁"
         ],
-        "landIndex": 1,
-        "answer": "Star"
+        "landIndex": 3,
+        "answer": "Stocking"
       },
       "voice": {
         "intro": [

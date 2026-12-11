@@ -67,11 +67,11 @@ Each question has two clips: `qNN_read`, then `qNN_reveal` after the timer.
 |---|---|
 | score_medium | Snow Globe done. Count your correct answers. |
 
-## Level 3: Frozen Peak
+## Level 3: North Pole
 
 | Clip | Line |
 |---|---|
-| level_hard | Level three. Frozen Peak. |
+| level_hard | Level three. North Pole. |
 
 | Q | qNN_read | qNN_reveal |
 |---|---|---|
@@ -93,7 +93,7 @@ Each question has two clips: `qNN_read`, then `qNN_reveal` after the timer.
 
 | Clip | Line |
 |---|---|
-| score_hard | Frozen Peak done. Count your correct answers. |
+| score_hard | North Pole done. Count your correct answers. |
 
 ## Bonus rounds
 
@@ -101,11 +101,11 @@ Each bonus has `bN_intro` then `bN_reveal`. They play after whichever question i
 
 | ID | Round | bN_intro | bN_reveal |
 |---|---|---|---|
-| b1 | Blur Rush | Bonus round! Blur Rush. The faster you guess, the more points. | Angel! |
+| b1 | Blur Rush | Bonus round! Blur Rush. The faster you guess, the more points. | Snowman! |
 | b2 | Odd One Out | Bonus round! Odd One Out. Which one doesn't belong? | Easter Bunny! That's the odd one out. |
 | b3 | Mash-Up | Bonus round! Mash-Up. Name both words for double points. | Snow and Queen. |
 | b4 | Missing Emoji | Bonus round! Missing Emoji. What completes the story? | The missing piece is Sleigh. |
-| b5 | Spin the Wheel | Bonus round! Spin the Wheel. Spin it, then guess it. | Star! |
+| b5 | Spin the Wheel | Bonus round! Spin the Wheel. Spin it, then guess it. | Stocking! |
 
 ## Ending
 
@@ -117,6 +117,6 @@ Each bonus has `bN_intro` then `bN_reveal`. They play after whichever question i
 ## Fix before recording
 
 - **Unique lines:** every question now has its own read and reveal line. The reveals mention the answer, so if questions are reordered, move the reveal lines with their answers.
-- **Repeated answers:** b1 now reveals "Angel" (was "Snowman", also Q1) and b5 now reveals "Star" (was "Stocking", also Q28). b4 still reveals "Sleigh", which is close to Q6 "Sleigh Bell".
-- **Level 3 name:** the level is now called "Frozen Peak" (was "North Pole", which is also the answer to Q15); `level_hard` and `score_hard` updated to match.
+- **Repeated answers:** b1 reveals "Snowman", which is also Q1. b4 reveals "Sleigh", which is close to Q6 "Sleigh Bell". b5 reveals "Stocking", which is also Q28.
+- **Level 3 name:** the level is called "North Pole", which is also the answer to Q15. Rename it (for example "Frozen Peak") and update `level_hard` and `score_hard`.
 - **Order mismatch:** this script follows `manifest.csv` (Q2 is Candy Cane), but the current episode has Q2 as Reindeer. Rebuild the episode from the manifest so the clips line up.
