@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {SPRING, iosEase, iosSpring} from '../../../kit/motion';
 import type {Question, QuestionPhases} from '../../engine';
 import {CameraRig, FAR_SNOW, NEAR_SNOW, SnowField, SparkleBurst, StringLights} from '../../components/fx';
-import {DidYouKnowCard, QuestionChip, ScoreHud} from '../../components/hud';
+import {DidYouKnowCard, ScoreHud} from '../../components/hud';
 import {DEFAULT_URGENT_SEC, GLASS_TILE, TimerPill, UrgentEdge, revealBeats} from '../../components/question';
 import {SfxTrack, type SfxEvent} from '../../sound/SfxTrack';
 import {IosBackground, glassPanel, levelStyle, mixHex, ref, textStyle, type QuizTheme} from '../../theme';
@@ -163,7 +163,7 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
   const captionOpacity = clamp01(captionIn * captionOut);
 
   const tileCount = data.tiles.length;
-  const tileSize = tileCount <= 2 ? 300 : tileCount === 3 ? 240 : 200;
+  const tileSize = (tileCount <= 2 ? 300 : tileCount === 3 ? 240 : 200) * 0.95;
   const gap = tileCount <= 2 ? 56 : 36;
 
   /* reveal: the clues slide together, light flashes at the seam, gold takes over the tiles */
@@ -328,8 +328,8 @@ export const EmojiClueScene: React.FC<EmojiClueSceneProps> = ({theme, question, 
 
       {/* HUD stays put: the camera moves the world, not the interface */}
       <AbsoluteFill style={hudOpacity < 1 ? {opacity: hudOpacity} : undefined}>
-        <QuestionChip theme={theme} frame={frame} number={question.number} total={totalQuestions} levelName={lvl.id.charAt(0).toUpperCase() + lvl.id.slice(1)} stars={lvl.index + 1} at={T.chipAtSec} scale={PHONE.hud} />
-        <ScoreHud theme={theme} frame={frame} score={question.number - 1} total={totalQuestions} scale={PHONE.score} />
+        {/* question counter (current question / total), top left; the level chip is gone */}
+        <ScoreHud theme={theme} frame={frame} score={question.number} total={totalQuestions} side="left" scale={PHONE.score} />
       </AbsoluteFill>
       <UrgentEdge theme={theme} t={t} start={timerStart} duration={timerSec} peak={0.35} />
 

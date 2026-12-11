@@ -52,7 +52,7 @@ export const RulesSheet: React.FC<RulesSheetProps> = ({theme, frame, dur, level,
   const inP = springIn(t, 0, SPRING.SMOOTH);
   const out = exitSpring(t, dur);
   const presence = clamp01(inP) * (1 - out);
-  const width = Math.min(variant === 'sheet' ? 600 : 520, L.content.w);
+  const width = Math.min(variant === 'sheet' ? 840 : 520, L.content.w);
   const slide = variant === 'sheet' ? r(420) * ((1 - clamp01(inP)) + out) : 0;
   const scale = variant === 'card' ? 0.94 + 0.06 * presence : 1;
   const place: React.CSSProperties =
@@ -73,10 +73,10 @@ export const RulesSheet: React.FC<RulesSheetProps> = ({theme, frame, dur, level,
           {rows.map((row, i) => {
             const p = springIn(t, 0.15 + staggerDelay(i, theme.motion.stagger.tight));
             return (
-              <div key={`${row.label}-${i}`} style={{display: 'flex', alignItems: 'center', gap: r(14), height: r(56), padding: `0 ${r(24)}px`, borderTop: `${r(1)}px solid ${color.hairline}`, ...riseStyle(p, r(10))}}>
+              <div key={`${row.label}-${i}`} style={{display: 'flex', alignItems: 'center', gap: r(14), minHeight: r(56), padding: `${r(10)}px ${r(24)}px`, boxSizing: 'border-box', borderTop: `${r(1)}px solid ${color.hairline}`, ...riseStyle(p, r(10))}}>
                 <Glyph theme={theme} icon={row.icon} accent={lv.accent} />
-                <span style={textStyle(theme, 'body', {color: color.text.secondary})}>{row.label}</span>
-                <span style={{...textStyle(theme, 'body'), marginLeft: 'auto', textAlign: 'right', fontWeight: 700}}>{row.value}</span>
+                <span style={{...textStyle(theme, 'body', {color: color.text.secondary}), flex: 'none', whiteSpace: 'nowrap'}}>{row.label}</span>
+                <span style={{...textStyle(theme, 'body'), flex: 1, minWidth: 0, marginLeft: 'auto', textAlign: 'right', fontWeight: 700, lineHeight: 1.25}}>{row.value}</span>
               </div>
             );
           })}

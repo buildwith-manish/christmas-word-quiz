@@ -26,7 +26,7 @@ const Watermark: React.FC<{theme: ReturnType<typeof createQuizTheme>; since: num
   const fade = Math.min(1, Math.max(0, (until - t) / 0.4));
   if (t < since || fade <= 0) return null;
   return (
-    <div style={{position: 'absolute', zIndex: 50, right: ref(theme.canvas, L.safeX), bottom: ref(theme.canvas, 28), pointerEvents: 'none', opacity: fade}}>
+    <div style={{position: 'absolute', zIndex: 50, right: ref(theme.canvas, L.safeX), top: ref(theme.canvas, L.content.top + 30), pointerEvents: 'none', opacity: fade}}>
       <QuizMatrixBadge theme={theme} frame={frame} since={since} height={45} quiz="QUIZ" matrix="MATRIX" />
     </div>
   );

@@ -97,7 +97,8 @@ export const PictureReveal: React.FC<PictureRevealProps> = ({theme, t, joinAt, s
   const s = pictureReveal(t - joinAt);
   const {gold} = theme.quiz.color;
   const n = srcs.length;
-  const size = n <= 2 ? 410 : n === 3 ? 310 : 240;
+  /* 5% smaller than the original 410 / 310 / 240 */
+  const size = (n <= 2 ? 410 : n === 3 ? 310 : 240) * 0.95;
   const gap = n <= 2 ? R.clueGap : 48;
   const cardW = R.card.w;
   const cardH = cardW / R.card.aspect;
