@@ -7,7 +7,7 @@
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run --passWithNoTests",
-    "render": "remotion render src/index.ts ChristmasWord out/christmas-word.mp4"
+    "render": "remotion render src/index.ts ChristmasDontSay out/christmas-dontsay.mp4"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

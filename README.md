@@ -1,25 +1,20 @@
 # christmas-word-quiz
 
-"Guess the Christmas Word": one emoji-clue quiz video, built with Remotion 4.0.548 (2560x1440, 60 fps).
-A lean export of [ios-quiz-kit](https://github.com/buildwith-manish/ios-quiz-kit): only the files the
-`emoji-clue` format imports, with the `christmas` look. No other formats, bonus rounds or thumbnails.
+"Don't Say The Same As Me", Christmas edition: 45 rounds + 5 bonus rounds (Remotion 4.0.548, 2560x1440, 60 fps).
 
 ## Edit the video
-Everything is in `episodes/christmas-word.json`: title, levels (timer seconds), and one entry per question
-(`answer`, and `data.tiles` for the emoji clues). Nothing is hard-coded in the components.
+Questions, answers, rules, timers and ranks: `episodes/christmas-dontsay.json`. Code: `src/dontsay/`.
 
-## Run
-```bash
-npm ci
-npm run studio        # preview the ChristmasWord composition
-npm run typecheck && npm run test:unit
-```
+## Voiceover
+`docs/dontsay-voiceover.csv` lists every line with its file name. Put recordings in `public/voiceover-dontsay/<id>.mp3`
+and their lengths in `episodes/christmas-dontsay.voice.json` (`{"q01_read": 1.8, ...}`); the timing follows them.
+Until then the video uses estimated timings with no voice.
 
 ## Music
 A looped background bed (`public/music/christmas-bed.mp3`, original, see `public/music/README.md`) plays under the whole video and ducks under the voiceover. Levels: `MUSIC_DEFAULTS` in `src/quiz/sound/MusicTrack.tsx`.
 
 ## Render
-GitHub: Actions > "Render video (chunked)" > Run workflow, composition `ChristmasWord`, preset `final-1440`
+GitHub: Actions > "Render video (chunked)" > Run workflow, composition `ChristmasDontSay`, preset `final-1440`
 (or `preview` for a quick half-size check). It renders in parallel chunks, joins them and normalises audio to -14 LUFS.
 Upload: Actions > "Upload Video to YouTube (Private)" (needs the secrets that workflow lists).
 

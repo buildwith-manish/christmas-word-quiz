@@ -1,24 +1,9 @@
 import React from 'react';
 import {Composition} from 'remotion';
-import {bonusRegistry, buildTimeline, DEFAULT_FPS, parseEpisode} from '../quiz/engine';
-import {QUIZ_CANVAS} from '../quiz/theme';
-import {EMOJI_CLUE_MANIFEST, EmojiClueEpisode} from '../quiz/formats/emoji-clue';
-import raw from '../../episodes/christmas-word.json';
+import {ChristmasDontSay} from '../dontsay/Episode';
+import {FPS, totalFrames} from '../dontsay/timeline';
 
-/** The video. Edit episodes/christmas-word.json (questions, levels, timings); nothing else needs to change. */
-const episode = parseEpisode(raw, {bonusTypes: bonusRegistry()});
-const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST, bonusTypes: bonusRegistry()});
+/** The video. Edit episodes/christmas-dontsay.json; nothing else needs to change. */
+const ChristmasDontSayRegister: React.FC = () => <Composition id="ChristmasDontSay" component={ChristmasDontSay} durationInFrames={totalFrames} fps={FPS} width={2560} height={1440} />;
 
-const ChristmasWordRegister: React.FC = () => (
-  <Composition
-    id="ChristmasWord"
-    component={EmojiClueEpisode}
-    durationInFrames={Math.max(1, timeline.totalFrames)}
-    fps={DEFAULT_FPS}
-    width={QUIZ_CANVAS.landscape.width}
-    height={QUIZ_CANVAS.landscape.height}
-    defaultProps={{episode}}
-  />
-);
-
-export default ChristmasWordRegister;
+export default ChristmasDontSayRegister;

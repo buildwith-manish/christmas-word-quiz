@@ -1,0 +1,516 @@
+{
+ "title": "Christmas Don't Say The Same As Me",
+ "hearts": 3,
+ "hook": [
+  "My answer's locked under the ink.",
+  "Match me, lose a heart.",
+  "Different from me? That's a point.",
+  "Hearts are for fun. Points are your score. Let's go — Christmas edition."
+ ],
+ "scoring": "Different from me? That's a point. Fifty points up for grabs.",
+ "teaser": {
+  "round": 45,
+  "lines": [
+   "Name a Christmas movie.",
+   "Banned: Elf. Home Alone. Die Hard. Polar Express.",
+   "Four seconds. Think you've got it?",
+   "That's the final level. Warm-up first."
+  ]
+ },
+ "levels": [
+  {
+   "id": "l1",
+   "name": "Warm-Up",
+   "timerSec": 5,
+   "accent": "#34C759",
+   "intro": "Level one. Warm-up. Three fresh hearts.",
+   "rounds": [
+    {
+     "n": 1,
+     "prompt": "Name a Christmas movie.",
+     "answer": "Elf",
+     "quip": "Buddy's whole food group is syrup."
+    },
+    {
+     "n": 2,
+     "prompt": "Name a Christmas song.",
+     "answer": "All I Want for Christmas Is You",
+     "quip": "Mariah clocks in November 1st."
+    },
+    {
+     "n": 3,
+     "prompt": "Name something on a Christmas dinner table.",
+     "answer": "Turkey",
+     "quip": "Thanksgiving's encore."
+    },
+    {
+     "n": 4,
+     "prompt": "Name a Santa word.",
+     "answer": "Sleigh",
+     "quip": "Best parking job in the world."
+    },
+    {
+     "n": 5,
+     "prompt": "Name a thing you hang on a tree.",
+     "answer": "Ornament",
+     "quip": "One drop and it's over."
+    },
+    {
+     "n": 6,
+     "prompt": "Name a Christmas candy.",
+     "answer": "Candy cane",
+     "quip": "Stripes, not flavor — that's the real fight."
+    },
+    {
+     "n": 7,
+     "prompt": "Name a winter activity.",
+     "answer": "Ice skating",
+     "quip": "Rink or regret."
+    },
+    {
+     "n": 8,
+     "prompt": "Name a holiday drink.",
+     "answer": "Hot cocoa",
+     "quip": "Marshmallows non-negotiable."
+    },
+    {
+     "n": 9,
+     "prompt": "Name a Christmas gift for kids.",
+     "answer": "Lego",
+     "quip": "Step on one and you'll never forget it."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "name": "Banned List",
+   "timerSec": 5,
+   "accent": "#FF453A",
+   "intro": "Level two. Hearts reset. Banned answers count as a match.",
+   "rounds": [
+    {
+     "n": 10,
+     "prompt": "Name a Christmas movie.",
+     "answer": "Home Alone",
+     "quip": "Kevin's still got the aftershave scream.",
+     "banned": [
+      "Elf"
+     ]
+    },
+    {
+     "n": 11,
+     "prompt": "Name a holiday dessert.",
+     "answer": "Pumpkin pie",
+     "quip": "Thanksgiving's leftovers wore a bow."
+    },
+    {
+     "n": 12,
+     "prompt": "Name a Christmas tradition in New York City.",
+     "answer": "Radio City Rockettes",
+     "quip": "Precision kicks, zero mercy.",
+     "banned": [
+      "Rockefeller tree",
+      "Macy's windows"
+     ]
+    },
+    {
+     "n": 13,
+     "prompt": "Name a reindeer.",
+     "answer": "Rudolph",
+     "quip": "Red nose, no notes."
+    },
+    {
+     "n": 14,
+     "prompt": "Name a Christmas character.",
+     "answer": "Frosty",
+     "quip": "Magic hat, short life.",
+     "banned": [
+      "Santa",
+      "Rudolph",
+      "Grinch"
+     ]
+    },
+    {
+     "n": 15,
+     "prompt": "Name a gift people regret getting.",
+     "answer": "Socks",
+     "quip": "Nobody ever said “just what I wanted.”"
+    },
+    {
+     "n": 16,
+     "prompt": "Name a Christmas carol.",
+     "answer": "Silent Night",
+     "quip": "Quietest answer, loudest chorus."
+    },
+    {
+     "n": 17,
+     "prompt": "Name a Christmas tradition.",
+     "answer": "Caroling",
+     "quip": "Door-to-door, off-key.",
+     "banned": [
+      "Christmas tree",
+      "Presents",
+      "Santa"
+     ]
+    },
+    {
+     "n": 18,
+     "prompt": "Name a Christmas drink.",
+     "answer": "Eggnog",
+     "quip": "Love it or run from it.",
+     "banned": [
+      "Hot cocoa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "name": "Filters",
+   "timerSec": 4,
+   "accent": "#FFD60A",
+   "intro": "Level three. Hearts reset. Filters, and four seconds.",
+   "rounds": [
+    {
+     "n": 19,
+     "prompt": "Name a Christmas movie.",
+     "answer": "The Polar Express",
+     "quip": "All aboard, golden ticket in hand.",
+     "rule": "Not Elf, not Home Alone"
+    },
+    {
+     "n": 20,
+     "prompt": "Name a Christmas song.",
+     "answer": "Jingle Bells",
+     "quip": "The one everyone's already humming.",
+     "rule": "Not Mariah's"
+    },
+    {
+     "n": 21,
+     "prompt": "Name something you wear at Christmas.",
+     "answer": "Ugly sweater",
+     "quip": "Itchy, loud and proud.",
+     "rule": "Not a Santa hat"
+    },
+    {
+     "n": 22,
+     "prompt": "Name a country that celebrates Christmas.",
+     "answer": "Canada",
+     "quip": "Santa's mail even has a Canadian postal code.",
+     "rule": "Not the USA"
+    },
+    {
+     "n": 23,
+     "prompt": "Name a Christmas dessert.",
+     "answer": "Cake",
+     "quip": "Plain answer, loud celebration.",
+     "rule": "Not pie, not cookies"
+    },
+    {
+     "n": 24,
+     "prompt": "Name a Christmas word.",
+     "answer": "Snow",
+     "quip": "Lowest effort, highest odds.",
+     "rule": "Four letters"
+    },
+    {
+     "n": 25,
+     "prompt": "Name a winter activity.",
+     "answer": "Sledding",
+     "quip": "Hill, not lift ticket.",
+     "rule": "Not skiing, not skating"
+    },
+    {
+     "n": 26,
+     "prompt": "Name something cold.",
+     "answer": "Winter",
+     "quip": "The whole season is the answer.",
+     "rule": "Not snow, not ice"
+    },
+    {
+     "n": 27,
+     "prompt": "Name something green at Christmas.",
+     "answer": "Wreath",
+     "quip": "A door-sized halo.",
+     "rule": "Not the tree"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "name": "Under Pressure",
+   "timerSec": 3,
+   "accent": "#FF6B35",
+   "intro": "Level four. Hearts reset. Three seconds.",
+   "rounds": [
+    {
+     "n": 28,
+     "prompt": "Name a boy's name.",
+     "answer": "Jack",
+     "quip": "Frost has entered the chat."
+    },
+    {
+     "n": 29,
+     "prompt": "Name a winter month.",
+     "answer": "December",
+     "quip": "The whole point of this video."
+    },
+    {
+     "n": 30,
+     "prompt": "Name a number, 1 to 24 — think Advent calendar.",
+     "answer": "Twelve",
+     "quip": "Halfway chocolate."
+    },
+    {
+     "n": 31,
+     "prompt": "Name a body part.",
+     "answer": "Hands",
+     "quip": "Mittens' day job."
+    },
+    {
+     "n": 32,
+     "prompt": "Name a Christmas movie network.",
+     "answer": "Hallmark",
+     "quip": "Small town, big-city exec, guaranteed."
+    },
+    {
+     "n": 33,
+     "prompt": "Name a Christmas movie actor.",
+     "answer": "Will Ferrell",
+     "quip": "Five stars for yelling “Santa!”"
+    },
+    {
+     "n": 34,
+     "prompt": "Name something you leave out for Santa.",
+     "answer": "Cookies",
+     "quip": "Milk is just the sidekick."
+    },
+    {
+     "n": 35,
+     "prompt": "Name a planet.",
+     "answer": "Mars",
+     "quip": "Sleigh's not stopping there."
+    },
+    {
+     "n": 36,
+     "prompt": "Name a girl's name.",
+     "answer": "Mary",
+     "quip": "Nativity's headliner."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "name": "Final",
+   "timerSec": 4,
+   "accent": "#FF375F",
+   "intro": "Final level. Hearts reset. Two rules at once. Rules first, then the clock.",
+   "rounds": [
+    {
+     "n": 37,
+     "prompt": "Name a Christmas cookie.",
+     "answer": "Chocolate chip",
+     "quip": "Santa's actual order.",
+     "banned": [
+      "Sugar cookie",
+      "Gingerbread",
+      "Snickerdoodle"
+     ]
+    },
+    {
+     "n": 38,
+     "prompt": "Name a winter animal.",
+     "answer": "Polar bear",
+     "quip": "The Coca-Cola commercial standby.",
+     "banned": [
+      "Reindeer",
+      "Penguin"
+     ]
+    },
+    {
+     "n": 39,
+     "prompt": "Name a country.",
+     "answer": "Greece",
+     "quip": "They decorate boats. Boats.",
+     "rule": "Starts with G, not Germany"
+    },
+    {
+     "n": 40,
+     "prompt": "Name a colour.",
+     "answer": "Blue",
+     "quip": "Winter's other colour.",
+     "banned": [
+      "Red",
+      "Green",
+      "Gold",
+      "White"
+     ]
+    },
+    {
+     "n": 41,
+     "prompt": "Name a number, 1 to 12 — think “12 Days of Christmas.”",
+     "answer": "Five (gold rings)",
+     "quip": "The only line anyone remembers."
+    },
+    {
+     "n": 42,
+     "prompt": "Name a Christmas side dish.",
+     "answer": "Stuffing",
+     "quip": "Bread's big moment.",
+     "banned": [
+      "Brussels sprouts",
+      "Green beans",
+      "Mashed potatoes"
+     ]
+    },
+    {
+     "n": 43,
+     "prompt": "Name a hot drink.",
+     "answer": "Tea",
+     "quip": "Pinky out, hearts in.",
+     "banned": [
+      "Hot cocoa",
+      "Eggnog",
+      "Apple cider",
+      "Coffee"
+     ]
+    },
+    {
+     "n": 44,
+     "prompt": "Name a store people crowd into in December.",
+     "answer": "Best Buy",
+     "quip": "Doorbuster central.",
+     "banned": [
+      "Macy's",
+      "Target",
+      "Walmart"
+     ]
+    },
+    {
+     "n": 45,
+     "prompt": "Name a Christmas movie.",
+     "answer": "The Grinch (2000)",
+     "quip": "Jim Carrey counts.",
+     "banned": [
+      "Elf",
+      "Home Alone",
+      "Die Hard",
+      "Polar Express"
+     ]
+    }
+   ]
+  }
+ ],
+ "bonus": [
+  {
+   "id": "b1",
+   "type": "mind-reader",
+   "title": "Mind Reader",
+   "afterRound": 9,
+   "prompt": "Name something Santa says.",
+   "say": "Bonus one. Mind reader. Name something Santa says. Match me.",
+   "reveal": "Ho ho ho. Same? Point for you.",
+   "answers": [
+    "Ho ho ho"
+   ],
+   "score": "same",
+   "timerSec": 5
+  },
+  {
+   "id": "b2",
+   "type": "triple-lock",
+   "title": "Triple Lock",
+   "afterRound": 18,
+   "prompt": "Name a Christmas cookie. Dodge my three.",
+   "say": "Bonus two. Triple lock. Name a Christmas cookie. Dodge my three.",
+   "reveal": "Sugar cookie. Gingerbread. Snickerdoodle. Different from all three? Point for you.",
+   "answers": [
+    "Sugar cookie",
+    "Gingerbread",
+    "Snickerdoodle"
+   ],
+   "score": "different",
+   "timerSec": 5
+  },
+  {
+   "id": "b3",
+   "type": "chain-reaction",
+   "title": "Chain Reaction",
+   "afterRound": 27,
+   "prompt": "Name something Christmas. Starts with S.",
+   "say": "Bonus three. Chain reaction. Next one starts with S. Name something Christmas.",
+   "reveal": "Santa. Different? Point for you.",
+   "answers": [
+    "Santa"
+   ],
+   "score": "different",
+   "timerSec": 4
+  },
+  {
+   "id": "b4",
+   "type": "opposite-day",
+   "title": "Opposite Day",
+   "afterRound": 36,
+   "prompt": "Opposite of naughty.",
+   "say": "Bonus four. Opposite day. Opposite of naughty. Match me.",
+   "reveal": "Nice. Same? Point for you.",
+   "answers": [
+    "Nice"
+   ],
+   "score": "same",
+   "timerSec": 3
+  },
+  {
+   "id": "b5",
+   "type": "voice-only",
+   "title": "Voice Only",
+   "afterRound": 45,
+   "prompt": "Name a Christmas instrument.",
+   "say": "Final bonus. Voice only. Say it out loud. Name a Christmas instrument. Match me.",
+   "reveal": "Bells. Same? Point for you.",
+   "answers": [
+    "Bells"
+   ],
+   "score": "same",
+   "timerSec": 2
+  }
+ ],
+ "resultLines": [
+  "Said it? Lose a heart.",
+  "Different? You're safe.",
+  "Matched me? That's one.",
+  "Something else? Safe."
+ ],
+ "checkIn": {
+  "afterRound": 23,
+  "line": "Hearts check. Last one? Careful."
+ },
+ "ranksIntro": "That was all fifty. Add up your points.",
+ "ranks": [
+  [
+   0,
+   24,
+   "Lump of Coal"
+  ],
+  [
+   25,
+   34,
+   "Stocking Stuffer"
+  ],
+  [
+   35,
+   42,
+   "Secret Santa"
+  ],
+  [
+   43,
+   47,
+   "Naughty-or-Nice Champion"
+  ],
+  [
+   48,
+   50,
+   "North Pole Legend"
+  ]
+ ]
+}
