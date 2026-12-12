@@ -1506,7 +1506,8 @@
           "christmas/bonus/bunny.png"
         ],
         "odd": 3,
-        "answer": "Easter Bunny"
+        "answer": "Easter Bunny",
+        "answerSrc": "christmas/bonus/answers/bunny.png"
       },
       "voice": {
         "intro": [
@@ -1531,7 +1532,8 @@
         "left": "christmas/bonus/snowflake.png",
         "right": "christmas/bonus/queen.png",
         "answerLeft": "Snow",
-        "answerRight": "Queen"
+        "answerRight": "Queen",
+        "answerSrc": "christmas/bonus/answers/snow-queen.png"
       },
       "voice": {
         "intro": [
@@ -1559,7 +1561,8 @@
           "?"
         ],
         "missing": "christmas/clues/r06_a.png",
-        "answer": "Sleigh"
+        "answer": "Sleigh",
+        "answerSrc": "christmas/bonus/answers/sleigh.png"
       },
       "voice": {
         "intro": [
@@ -1590,7 +1593,8 @@
           "christmas/clues/r13_a.png"
         ],
         "landIndex": 3,
-        "answer": "Stocking"
+        "answer": "Stocking",
+        "answerSrc": "christmas/bonus/answers/stocking.png"
       },
       "voice": {
         "intro": [

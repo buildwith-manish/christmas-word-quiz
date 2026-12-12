@@ -44,6 +44,11 @@ export const BonusRound: React.FC<BonusRoundProps> = ({theme, frame, dur, level,
   const tile = (e: string, size: number, extra: React.CSSProperties = {}) => (
     <div style={{...glassPanel(theme, radius.xl, {accent: lv.accent, depth: 0.6}), width: r(size), height: r(size), display: 'flex', alignItems: 'center', justifyContent: 'center', ...extra}}>{glyph(e, size * 0.66)}</div>
   );
+  /** Optional landscape answer picture: after the reveal the round's stage steps aside and this card takes its place. */
+  const answerSrc = str(d.answerSrc);
+  const hasAnswerPic = isPicture(answerSrc) && type !== 'blur-rush';
+  const stageFade = hasAnswerPic ? 1 - clamp01(rv * 1.8) : 1;
+  const cardIn = hasAnswerPic ? springIn(t, reveal.from + 0.22, SPRING.GENTLE) : 0;
   let stage: React.ReactNode = null;
   let answer = str(d.answer);
 
@@ -166,7 +171,14 @@ export const BonusRound: React.FC<BonusRoundProps> = ({theme, frame, dur, level,
           <div style={{...glassPanel(theme, radius.pill, {accent: lv.accent, depth: 0.5}), padding: `${r(8)}px ${r(22)}px`}}><span style={textStyle(theme, 'label', {color: lv.accent})}>★ BONUS · {BADGE[type] ?? type}</span></div>
           <div style={textStyle(theme, 'body', {color: color.text.secondary, scale: 1.1})}>{bonus.title ?? CAPTION[type] ?? ''}</div>
         </div>
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{stage}</div>
+        <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: hasAnswerPic ? r(347) : undefined}}>
+          <div style={{opacity: stageFade, transform: `scale(${1 - 0.06 * (1 - stageFade)})`}}>{stage}</div>
+          {hasAnswerPic && cardIn > 0 ? (
+            <div style={{position: 'absolute', left: '50%', top: '50%', width: r(520), height: r(347), marginLeft: -r(260), marginTop: -r(173.5), borderRadius: r(radius.xl), overflow: 'hidden', boxShadow: `0 ${r(24)}px ${r(60)}px rgba(0,0,0,0.45), 0 0 ${r(50)}px ${lv.accent}55`, opacity: clamp01(cardIn * 1.4), transform: `scale(${0.86 + 0.14 * cardIn})`}}>
+              <Img src={staticFile(answerSrc)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.1 - 0.1 * easeOut((t - reveal.from) / 2.5)})`}} />
+            </div>
+          ) : null}
+        </div>
         <div style={{height: r(110), display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: showTimer ? clamp01((t - play.from + 0.2) * 4) : 0}}>
           <TimerPill theme={theme} t={t} start={play.from} duration={play.to - play.from} segments={8} accent={lv.accent} title={answer} morphAt={reveal.from} />
         </div>
