@@ -50,7 +50,7 @@ on:
         required: false
         default: '40'
       tabs:
-        description: 'Browser tabs (Remotion --concurrency) inside each piece; empty = all cores of the runner'
+        description: 'Browser tabs (Remotion --concurrency) inside each piece; capped at the runner cores (2 on private repos, 4 on public)'
         required: false
         default: '4'
       force_rerender:
@@ -186,11 +186,12 @@ jobs:
         run: |
           mkdir -p out/clips
           SCALE='${{ needs.plan.outputs.preset_scale }}'; SCALE=${SCALE:-1}
+          TABS='${{ inputs.tabs }}'; CORES=$(nproc); if [ -z "$TABS" ] || [ "$TABS" -gt "$CORES" ]; then TABS=$CORES; fi; echo "tabs: $TABS (runner has $CORES cores)"
           CRF='${{ needs.plan.outputs.preset_crf }}'; CRF=${CRF:-16}
           XP='${{ needs.plan.outputs.preset_xp }}'; XP=${XP:-slow}
           npx remotion render "$ENTRY" "${{ inputs.composition }}" "out/clips/chunk-${{ matrix.id }}.mp4" \
             --frames=${{ matrix.start }}-${{ matrix.end }} --muted --codec=h264 --crf=$CRF --x264-preset=$XP \
-            --color-space=bt709 --scale=$SCALE --concurrency=${{ inputs.tabs || '$(nproc)' }} --log=error > render.log 2>&1 \
+            --color-space=bt709 --scale=$SCALE --concurrency=$TABS --log=error > render.log 2>&1 \
             || { echo "::error::remotion render failed: $(tail -c 600 render.log | tr '\n' ' ')"; exit 1; }
           FRAMES=$(( ${{ matrix.end }} - ${{ matrix.start }} + 1 ))
           ACTUAL_FRAMES=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "out/clips/chunk-${{ matrix.id }}.mp4")
@@ -260,8 +261,9 @@ jobs:
         if: steps.have.outputs.have != 'true'
         run: |
           mkdir -p out/audio
+          TABS='${{ inputs.tabs }}'; CORES=$(nproc); if [ -z "$TABS" ] || [ "$TABS" -gt "$CORES" ]; then TABS=$CORES; fi; echo "tabs: $TABS (runner has $CORES cores)"
           npx remotion render "$ENTRY" "${{ inputs.composition }}" "out/audio/part-${{ matrix.id }}.wav" \
-            --frames=${{ matrix.start }}-${{ matrix.end }} --codec=wav --concurrency=${{ inputs.tabs || '$(nproc)' }} --log=error > audio.log 2>&1 \
+            --frames=${{ matrix.start }}-${{ matrix.end }} --codec=wav --concurrency=$TABS --log=error > audio.log 2>&1 \
             || { echo "::error::remotion audio render failed: $(tail -c 600 audio.log | tr '\n' ' ')"; exit 1; }
       - name: Check the piece length
         run: |
