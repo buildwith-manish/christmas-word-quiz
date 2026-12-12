@@ -170,7 +170,7 @@ export const TeaserScene: React.FC<{s: Of<'teaser'>; t: number}> = ({s, t}) => {
       <Ring {...CARD} left={left} total={s.timerSec!} />
       <Box {...CARD}>
         <Ink t={t}>
-          <Locked left={left} total={s.timerSec!} counting={t >= s.timerAt!} />
+          <Locked left={left} total={s.timerSec!} counting={t >= s.timerAt! && left > 0} />
         </Ink>
       </Box>
       {t >= outro.at && <Box x={240} y={600} w={800} h={60} style={{...glass(30), ...enterStyle(t, outro.at), fontSize: 30, fontWeight: 700}}>{outro.text}</Box>}
