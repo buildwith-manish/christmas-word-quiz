@@ -37,6 +37,17 @@ const LocalFrame: React.FC<{render: (frame: number) => React.ReactNode}> = ({ren
   return <>{render(frame)}</>;
 };
 
+/** Rank tiers used when the episode gives none: top tier is a perfect-ish score, then thirds of the rest. */
+const DEFAULT_RANKS = (n: number) => {
+  const hi = Math.ceil(n * 0.9);
+  const mid = Math.ceil(n * 0.55);
+  return [
+    {name: 'Emoji Master', range: `${hi}–${n}`},
+    {name: 'Sharp Eye', range: `${mid}–${hi - 1}`},
+    {name: 'Clue Rookie', range: `0–${mid - 1}`},
+  ];
+};
+
 /** Clue pairs for the hook: later questions (levels 2 and 3), so the opening questions aren't spoiled. */
 const HOOK_QUESTIONS = [18, 34, 26, 41, 22, 38];
 const hookPairs = (episode: Episode): [string, string][] =>
@@ -50,7 +61,8 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
   const theme = createQuizTheme({variant: episode.variant, episode});
   const timeline = buildTimeline(episode, {format: EMOJI_CLUE_MANIFEST, bonusTypes: bonusRegistry()});
   const firstLevel = episode.levels[0]?.id ?? 0;
-  const hookCopy = (episode as ParsedEpisode).copy?.hook;
+  const copy = (episode as ParsedEpisode).copy;
+  const hookCopy = copy?.hook;
   const hookTiles = (episode.questions[0] ? parseEmojiClueData(episode.questions[0]).tiles : []).map((x) => x.emoji ?? '').filter(Boolean).slice(0, 4);
 
   return (
@@ -207,12 +219,8 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     frame={frame}
                     dur={durSec}
                     level={firstLevel}
-                    heading="Final Rank"
-                    ranks={[
-                      {name: 'Emoji Master', range: `${episode.questions.length}`},
-                      {name: 'Sharp Eye', range: `${Math.max(1, episode.questions.length - 1)}`},
-                      {name: 'Clue Rookie', range: '0–1'},
-                    ]}
+                    heading={copy?.scoreboard?.heading ?? 'Final Rank'}
+                    ranks={copy?.scoreboard?.ranks ?? DEFAULT_RANKS(episode.questions.length)}
                   />
                 )}
               />
@@ -229,8 +237,10 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     frame={frame}
                     dur={durSec}
                     level={firstLevel}
-                    headline={episode.title}
-                    lines={[{text: 'Thanks for playing! Drop your score below.', at: 0.4, icon: 'comment'}]}
+                    variant="headline"
+                    eyebrow={copy?.outro?.eyebrow}
+                    headline={copy?.outro?.headline ?? episode.title}
+                    lines={(copy?.outro?.lines ?? [{text: 'Thanks for playing! Drop your score below.'}]).map((ln, i) => ({text: ln.text, at: ln.at ?? 0.4 + i * 1.2, ...(ln.icon && {icon: ln.icon})}))}
                   />
                 )}
               />

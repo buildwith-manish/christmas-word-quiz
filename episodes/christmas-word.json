@@ -1673,5 +1673,40 @@
         "sec": 9.012
       }
     ]
+  },
+  "copy": {
+    "scoreboard": {
+      "heading": "Final Rank",
+      "ranks": [
+        {
+          "name": "Emoji Master",
+          "range": "40–45"
+        },
+        {
+          "name": "Sharp Eye",
+          "range": "25–39"
+        },
+        {
+          "name": "Clue Rookie",
+          "range": "0–24"
+        }
+      ]
+    },
+    "outro": {
+      "eyebrow": "Thanks for playing",
+      "headline": "Merry Christmas!",
+      "lines": [
+        {
+          "text": "Comment your score below",
+          "at": 0.2,
+          "icon": "comment"
+        },
+        {
+          "text": "Subscribe for more Christmas quizzes",
+          "at": 1.8,
+          "icon": "bell"
+        }
+      ]
+    }
   }
 }
