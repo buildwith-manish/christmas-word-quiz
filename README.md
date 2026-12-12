@@ -15,6 +15,9 @@ npm run studio        # preview the ChristmasWord composition
 npm run typecheck && npm run test:unit
 ```
 
+## Music
+A looped background bed (`public/music/christmas-bed.mp3`, original, see `public/music/README.md`) plays under the whole video and ducks under the voiceover. Levels: `MUSIC_DEFAULTS` in `src/quiz/sound/MusicTrack.tsx`.
+
 ## Render
 GitHub: Actions > "Render video (chunked)" > Run workflow, composition `ChristmasWord`, preset `final-1440`
 (or `preview` for a quick half-size check). It renders in parallel chunks, joins them and normalises audio to -14 LUFS.

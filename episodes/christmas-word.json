@@ -1698,12 +1698,12 @@
       "lines": [
         {
           "text": "Comment your score below",
-          "at": 0.2,
+          "at": 0.1,
           "icon": "comment"
         },
         {
           "text": "Subscribe for more Christmas quizzes",
-          "at": 1.8,
+          "at": 1.5,
           "icon": "bell"
         }
       ]

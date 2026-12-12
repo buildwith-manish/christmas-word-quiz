@@ -7,6 +7,7 @@ import type {ParsedEpisode} from '../../engine/schema';
 import {parseEmojiClueData} from './types';
 import {BonusRound} from '../../bonus';
 import {VoiceTrack} from '../../sound/VoiceTrack';
+import {MusicTrack} from '../../sound/MusicTrack';
 import {QuizMatrixBadge} from '../../components/hud';
 import {layoutOf, ref} from '../../theme';
 import {EmojiClueScene} from './EmojiClueScene';
@@ -67,6 +68,7 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
 
   return (
     <AbsoluteFill>
+      <MusicTrack cues={timeline.voice} totalFrames={timeline.totalFrames} />
       <VoiceTrack cues={timeline.voice} />
       <Watermark theme={theme} since={(timeline.segments.find((s) => s.kind === 'question')?.from ?? 0) / DEFAULT_FPS} until={(timeline.segments.find((s) => s.kind === 'scoreboard' || s.kind === 'outro')?.from ?? timeline.totalFrames) / DEFAULT_FPS} />
       {timeline.segments.map((seg, idx) => {
@@ -238,6 +240,7 @@ export const EmojiClueEpisode: React.FC<EmojiClueEpisodeProps> = ({episode}) => 
                     dur={durSec}
                     level={firstLevel}
                     variant="headline"
+                    slots={false}
                     eyebrow={copy?.outro?.eyebrow}
                     headline={copy?.outro?.headline ?? episode.title}
                     lines={(copy?.outro?.lines ?? [{text: 'Thanks for playing! Drop your score below.'}]).map((ln, i) => ({text: ln.text, at: ln.at ?? 0.4 + i * 1.2, ...(ln.icon && {icon: ln.icon})}))}
