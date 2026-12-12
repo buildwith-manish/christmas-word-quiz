@@ -1476,7 +1476,7 @@
       "type": "blur-rush",
       "afterQuestion": "q5",
       "data": {
-        "emoji": "⛄",
+        "emoji": "christmas/answers/r01.png",
         "answer": "Snowman"
       },
       "voice": {
@@ -1500,10 +1500,10 @@
       "afterQuestion": "q12",
       "data": {
         "emojis": [
-          "🎅",
-          "🦌",
-          "🎁",
-          "🐰"
+          "christmas/clues/r39_a.png",
+          "christmas/clues/r16_b.png",
+          "christmas/clues/r13_a.png",
+          "christmas/bonus/bunny.png"
         ],
         "odd": 3,
         "answer": "Easter Bunny"
@@ -1528,8 +1528,8 @@
       "type": "mash-up",
       "afterQuestion": "q20",
       "data": {
-        "left": "❄️",
-        "right": "👸",
+        "left": "christmas/bonus/snowflake.png",
+        "right": "christmas/bonus/queen.png",
         "answerLeft": "Snow",
         "answerRight": "Queen"
       },
@@ -1554,11 +1554,11 @@
       "afterQuestion": "q27",
       "data": {
         "sequence": [
-          "🎅",
-          "🦌",
+          "christmas/clues/r39_a.png",
+          "christmas/clues/r16_b.png",
           "?"
         ],
-        "missing": "🛷",
+        "missing": "christmas/clues/r06_a.png",
         "answer": "Sleigh"
       },
       "voice": {
@@ -1582,12 +1582,12 @@
       "afterQuestion": "q37",
       "data": {
         "wheel": [
-          "🎄",
-          "⭐",
-          "🔔",
-          "🧦",
-          "🍪",
-          "🎁"
+          "christmas/clues/r05_a.png",
+          "christmas/bonus/star.png",
+          "christmas/clues/r06_b.png",
+          "christmas/bonus/stocking.png",
+          "christmas/clues/r10_a.png",
+          "christmas/clues/r13_a.png"
         ],
         "landIndex": 3,
         "answer": "Stocking"

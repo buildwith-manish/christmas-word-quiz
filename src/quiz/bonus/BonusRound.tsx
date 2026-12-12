@@ -1,4 +1,5 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {SPRING, iosSpring, staggerDelay} from '../../kit/motion';
 import {TimerPill} from '../components/question';
 import type {BonusRound as BonusData} from '../engine';
@@ -12,6 +13,8 @@ export type BonusRoundProps = {theme: QuizTheme; frame: number; dur: number; lev
 
 const str = (v: unknown, d = ''): string => (typeof v === 'string' ? v : d);
 const list = (v: unknown): string[] => (Array.isArray(v) ? v.map((x) => String(x)) : []);
+/** A bonus value is a picture when it is a path to an image under public/, otherwise it is plain text (such as the "?" slot). */
+const isPicture = (v: string): boolean => /\.(png|jpe?g|webp|svg)$/i.test(v);
 const easeOut = (p: number) => 1 - Math.pow(1 - clamp01(p), 3);
 
 const BADGE: Record<string, string> = {'blur-rush': 'Blur Rush', 'mash-up': 'Mash-Up', 'odd-one-out': 'Odd One Out', 'missing-emoji': 'Missing Emoji', 'spin-wheel': 'Spin the Wheel'};
@@ -31,19 +34,29 @@ export const BonusRound: React.FC<BonusRoundProps> = ({theme, frame, dur, level,
   const rv = springIn(t, reveal.from, SPRING.GENTLE);
   const playP = clamp01((t - play.from) / Math.max(0.01, play.to - play.from));
   const type = bonus.type;
+  /** One picture (or the plain text of a slot such as "?") fitted into a square of `size` reference px. */
+  const glyph = (v: string, size: number, extra: React.CSSProperties = {}) =>
+    isPicture(v) ? (
+      <Img src={staticFile(v)} style={{width: r(size), height: r(size), objectFit: 'contain', filter: `drop-shadow(0 ${r(size * 0.04)}px ${r(size * 0.07)}px rgba(0,0,0,0.35))`, ...extra}} />
+    ) : (
+      <span style={{fontSize: r(size * 0.8), lineHeight: 1, fontWeight: 700, color: color.text.primary, ...extra}}>{v}</span>
+    );
   const tile = (e: string, size: number, extra: React.CSSProperties = {}) => (
-    <div style={{...glassPanel(theme, radius.xl, {accent: lv.accent, depth: 0.6}), width: r(size), height: r(size), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: r(size * 0.55), ...extra}}>{e}</div>
+    <div style={{...glassPanel(theme, radius.xl, {accent: lv.accent, depth: 0.6}), width: r(size), height: r(size), display: 'flex', alignItems: 'center', justifyContent: 'center', ...extra}}>{glyph(e, size * 0.66)}</div>
   );
   let stage: React.ReactNode = null;
   let answer = str(d.answer);
 
   if (type === 'blur-rush') {
+    const blurSrc = str(d.image) || str(d.emoji);
     const blur = r(70) * (1 - easeOut(playP)) * (1 - rv);
     const pts = playP < 0.34 ? 3 : playP < 0.67 ? 2 : 1;
     const pop = t < play.from ? 0 : iosSpring((t - play.from) % ((play.to - play.from) / 3), SPRING.SNAPPY);
     stage = (
       <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: r(28)}}>
-        <div style={{fontSize: r(300), lineHeight: 1, filter: `blur(${blur}px)`, transform: `scale(${0.85 + 0.15 * easeOut(Math.max(intro, playP))})`, opacity: clamp01(intro)}}>{str(d.emoji)}</div>
+        <div style={{width: r(520), height: r(347), borderRadius: r(radius.xl), overflow: 'hidden', background: 'rgba(255,255,255,0.08)', boxShadow: `0 ${r(24)}px ${r(60)}px rgba(0,0,0,0.4)`, transform: `scale(${0.88 + 0.12 * easeOut(Math.max(intro, playP))})`, opacity: clamp01(intro)}}>
+          {isPicture(blurSrc) ? <Img src={staticFile(blurSrc)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: `blur(${blur}px)`, transform: 'scale(1.18)'}} /> : null}
+        </div>
         {t >= play.from && t < reveal.from ? (
           <div style={{...glassPanel(theme, radius.pill, {accent: lv.accent, depth: 0.5}), padding: `${r(8)}px ${r(26)}px`, transform: `scale(${1 + 0.12 * (1 - clamp01(pop))})`}}>
             <span style={textStyle(theme, 'label')}>+{pts} {pts === 1 ? 'POINT' : 'POINTS'}</span>
@@ -106,10 +119,10 @@ export const BonusRound: React.FC<BonusRoundProps> = ({theme, frame, dur, level,
         <div style={{...glassPanel(theme, radius.pill, {accent: lv.accent, depth: 0.5}), position: 'absolute', left: r(20), top: r(20), width: r(R * 2), height: r(R * 2), borderRadius: '50%', opacity: clamp01(intro), transform: `rotate(${rot}deg) scale(${settled ? 0.9 : 1})`, transition: 'none'}}>
           {wheel.map((e, i) => {
             const a = (i * 360) / n;
-            return <div key={i} style={{position: 'absolute', left: '50%', top: '50%', fontSize: r(84), transform: `rotate(${a}deg) translateY(${-r(R - 70)}px) rotate(${-a}deg) translate(-50%,-50%)`, transformOrigin: '0 0', opacity: settled && i !== land ? 0.25 : 1}}>{e}</div>;
+            return <div key={i} style={{position: 'absolute', left: '50%', top: '50%', lineHeight: 0, transform: `rotate(${a}deg) translateY(${-r(R - 70)}px) rotate(${-a}deg) translate(-50%,-50%)`, transformOrigin: '0 0', opacity: settled && i !== land ? 0.25 : 1}}>{glyph(e, 92)}</div>;
           })}
         </div>
-        {settled ? <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: r(250), transform: `scale(${iosSpring(t - spin.to, SPRING.GENTLE)})`, filter: `drop-shadow(0 0 ${r(40)}px ${lv.accent})`}}>{wheel[land]}</div> : null}
+        {settled ? <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${iosSpring(t - spin.to, SPRING.GENTLE)})`, filter: `drop-shadow(0 0 ${r(40)}px ${lv.accent})`}}>{glyph(wheel[land] ?? '', 250)}</div> : null}
       </div>
     );
   }
