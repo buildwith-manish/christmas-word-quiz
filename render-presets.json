@@ -4,9 +4,9 @@
     "preview": {
       "profile": "draft",
       "scale": 0.5,
-      "crf": 28,
-      "x264Preset": "veryfast",
-      "audioBitrate": "160k"
+      "crf": 25,
+      "x264Preset": "medium",
+      "audioBitrate": "128k"
     },
     "final-1440": {
       "profile": "final",

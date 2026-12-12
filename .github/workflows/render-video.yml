@@ -42,9 +42,17 @@ on:
         required: false
         default: 'video'
       audio_pieces:
-        description: 'Soundtrack is rendered in this many parallel pieces, then joined (max 64)'
+        description: 'Soundtrack is rendered in this many parallel pieces, then joined (max 120)'
         required: false
         default: '32'
+      jobs_parallel:
+        description: 'Pieces rendered at the same time (a job each, max 256)'
+        required: false
+        default: '40'
+      tabs:
+        description: 'Browser tabs (Remotion --concurrency) inside each piece; empty = all cores of the runner'
+        required: false
+        default: '4'
       force_rerender:
         description: 'Ignore cached / resumed pieces and render everything again'
         required: false
@@ -107,7 +115,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           ch = json.loads(os.environ['CHUNKS'])
-          n = max(1, min(64, int(os.environ.get('N') or 32), len(ch)))
+          n = max(1, min(120, int(os.environ.get('N') or 32), len(ch)))
           per = -(-len(ch) // n)
           out = []
           for i in range(0, len(ch), per):
@@ -125,7 +133,7 @@ jobs:
     name: render ${{ matrix.id }} (frames ${{ matrix.start }}-${{ matrix.end }})
     strategy:
       fail-fast: false
-      max-parallel: 39
+      max-parallel: ${{ fromJSON(inputs.jobs_parallel || '40') }}
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.chunks) }}
     steps:
@@ -182,7 +190,7 @@ jobs:
           XP='${{ needs.plan.outputs.preset_xp }}'; XP=${XP:-slow}
           npx remotion render "$ENTRY" "${{ inputs.composition }}" "out/clips/chunk-${{ matrix.id }}.mp4" \
             --frames=${{ matrix.start }}-${{ matrix.end }} --muted --codec=h264 --crf=$CRF --x264-preset=$XP \
-            --color-space=bt709 --scale=$SCALE --concurrency=$(nproc) --log=error > render.log 2>&1 \
+            --color-space=bt709 --scale=$SCALE --concurrency=${{ inputs.tabs || '$(nproc)' }} --log=error > render.log 2>&1 \
             || { echo "::error::remotion render failed: $(tail -c 600 render.log | tr '\n' ' ')"; exit 1; }
           FRAMES=$(( ${{ matrix.end }} - ${{ matrix.start }} + 1 ))
           ACTUAL_FRAMES=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "out/clips/chunk-${{ matrix.id }}.mp4")
@@ -208,7 +216,7 @@ jobs:
     name: audio ${{ matrix.id }} (frames ${{ matrix.start }}-${{ matrix.end }})
     strategy:
       fail-fast: false
-      max-parallel: 64
+      max-parallel: ${{ fromJSON(inputs.jobs_parallel || '40') }}
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.audio_chunks) }}
     steps:
@@ -253,7 +261,7 @@ jobs:
         run: |
           mkdir -p out/audio
           npx remotion render "$ENTRY" "${{ inputs.composition }}" "out/audio/part-${{ matrix.id }}.wav" \
-            --frames=${{ matrix.start }}-${{ matrix.end }} --codec=wav --concurrency=$(nproc) --log=error > audio.log 2>&1 \
+            --frames=${{ matrix.start }}-${{ matrix.end }} --codec=wav --concurrency=${{ inputs.tabs || '$(nproc)' }} --log=error > audio.log 2>&1 \
             || { echo "::error::remotion audio render failed: $(tail -c 600 audio.log | tr '\n' ' ')"; exit 1; }
       - name: Check the piece length
         run: |
