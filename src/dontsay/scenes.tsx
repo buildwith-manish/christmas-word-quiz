@@ -161,7 +161,7 @@ export const BonusScene: React.FC<{s: Of<'bonus'>; t: number}> = ({s, t}) => {
 
 export const TeaserScene: React.FC<{s: Of<'teaser'>; t: number}> = ({s, t}) => {
   const left = s.timerSec! - Math.max(0, t - s.timerAt!);
-  const [prompt, banned, , outro] = s.lines;
+  const [prompt, banned, outro] = s.lines;
   return (
     <>
       <TopBar t={t} level={s.level} count="PEEK" />

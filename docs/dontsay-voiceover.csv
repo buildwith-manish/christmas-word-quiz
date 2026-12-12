@@ -1,139 +1,138 @@
 id,text
-hook_1,"My answer's locked under the ink."
+hook_1,My answer's locked.
 hook_2,"Match me, lose a heart."
-hook_3,"Different from me? That's a point."
-hook_4,"Hearts are for fun. Points are your score. Let's go — Christmas edition."
-hook_5,"Different from me? That's a point. Fifty points up for grabs."
-teaser_1,"Name a Christmas movie."
-teaser_2,"Banned: Elf. Home Alone. Die Hard. Polar Express."
-teaser_3,"Four seconds. Think you've got it?"
-teaser_4,"That's the final level. Warm-up first."
-l1_intro,"Level one. Warm-up. Three fresh hearts."
-q01_read,"Name a Christmas movie."
-q01_reveal,"Elf. Buddy's whole food group is syrup."
-q02_read,"Name a Christmas song."
-q02_reveal,"All I Want for Christmas Is You. Mariah clocks in November 1st."
-q03_read,"Name something on a Christmas dinner table."
-q03_reveal,"Turkey. Thanksgiving's encore."
-q04_read,"Name a Santa word."
-q04_reveal,"Sleigh. Best parking job in the world."
-q05_read,"Name a thing you hang on a tree."
-q05_reveal,"Ornament. One drop and it's over."
-q06_read,"Name a Christmas candy."
-q06_reveal,"Candy cane. Stripes, not flavor — that's the real fight."
-q07_read,"Name a winter activity."
-q07_reveal,"Ice skating. Rink or regret."
-q08_read,"Name a holiday drink."
-q08_reveal,"Hot cocoa. Marshmallows non-negotiable."
-q09_read,"Name a Christmas gift for kids."
-q09_reveal,"Lego. Step on one and you'll never forget it."
-b1_intro,"Bonus one. Mind reader. Name something Santa says. Match me."
-b1_reveal,"Ho ho ho. Same? Point for you."
-l2_intro,"Level two. Hearts reset. Banned answers count as a match."
-q10_read,"Name a Christmas movie."
-q10_rule,"Banned: Elf."
-q10_reveal,"Home Alone. Kevin's still got the aftershave scream."
-q11_read,"Name a holiday dessert."
-q11_reveal,"Pumpkin pie. Thanksgiving's leftovers wore a bow."
-q12_read,"Name a Christmas tradition in New York City."
-q12_rule,"Banned: Rockefeller tree, Macy's windows."
-q12_reveal,"Radio City Rockettes. Precision kicks, zero mercy."
-q13_read,"Name a reindeer."
-q13_reveal,"Rudolph. Red nose, no notes."
-q14_read,"Name a Christmas character."
-q14_rule,"Banned: Santa, Rudolph, Grinch."
-q14_reveal,"Frosty. Magic hat, short life."
-q15_read,"Name a gift people regret getting."
-q15_reveal,"Socks. Nobody ever said “just what I wanted.”"
-q16_read,"Name a Christmas carol."
-q16_reveal,"Silent Night. Quietest answer, loudest chorus."
-q17_read,"Name a Christmas tradition."
-q17_rule,"Banned: Christmas tree, Presents, Santa."
-q17_reveal,"Caroling. Door-to-door, off-key."
-q18_read,"Name a Christmas drink."
-q18_rule,"Banned: Hot cocoa."
-q18_reveal,"Eggnog. Love it or run from it."
-b2_intro,"Bonus two. Triple lock. Name a Christmas cookie. Dodge my three."
-b2_reveal,"Sugar cookie. Gingerbread. Snickerdoodle. Different from all three? Point for you."
-l3_intro,"Level three. Hearts reset. Filters, and four seconds."
-q19_read,"Name a Christmas movie."
-q19_rule,"Not Elf, not Home Alone."
-q19_reveal,"The Polar Express. All aboard, golden ticket in hand."
-q20_read,"Name a Christmas song."
-q20_rule,"Not Mariah's."
-q20_reveal,"Jingle Bells. The one everyone's already humming."
-q21_read,"Name something you wear at Christmas."
-q21_rule,"Not a Santa hat."
-q21_reveal,"Ugly sweater. Itchy, loud and proud."
-q22_read,"Name a country that celebrates Christmas."
-q22_rule,"Not the USA."
-q22_reveal,"Canada. Santa's mail even has a Canadian postal code."
-q23_read,"Name a Christmas dessert."
-q23_rule,"Not pie, not cookies."
-q23_reveal,"Cake. Plain answer, loud celebration."
-checkin,"Hearts check. Last one? Careful."
-q24_read,"Name a Christmas word."
-q24_rule,"Four letters."
-q24_reveal,"Snow. Lowest effort, highest odds."
-q25_read,"Name a winter activity."
-q25_rule,"Not skiing, not skating."
-q25_reveal,"Sledding. Hill, not lift ticket."
-q26_read,"Name something cold."
-q26_rule,"Not snow, not ice."
-q26_reveal,"Winter. The whole season is the answer."
-q27_read,"Name something green at Christmas."
-q27_rule,"Not the tree."
-q27_reveal,"Wreath. A door-sized halo."
-b3_intro,"Bonus three. Chain reaction. Next one starts with S. Name something Christmas."
-b3_reveal,"Santa. Different? Point for you."
-l4_intro,"Level four. Hearts reset. Three seconds."
-q28_read,"Name a boy's name."
-q28_reveal,"Jack. Frost has entered the chat."
-q29_read,"Name a winter month."
-q29_reveal,"December. The whole point of this video."
+hook_3,"Be different, score a point."
+hook_4,Hearts are just for fun.
+hook_5,Fifty points. Let's go!
+teaser_1,Name a Christmas movie.
+teaser_2,"But Elf, Home Alone, Die Hard and Polar Express? Locked in the attic."
+teaser_3,"Relax, that's the final level. Warm up that brain first."
+l1_intro,Level one. The warm-up. Three fresh hearts. Try not to drop them.
+q01_read,Name a Christmas movie.
+q01_reveal,Elf! Syrup lover.
+q02_read,Name a Christmas song.
+q02_reveal,All I Want for Christmas Is You! She's back.
+q03_read,Name something on a Christmas dinner table.
+q03_reveal,Turkey! Poor bird.
+q04_read,Name a Santa word.
+q04_reveal,Sleigh! Roof parking.
+q05_read,Name a thing you hang on a tree.
+q05_reveal,Ornament! Cat bait.
+q06_read,Name a Christmas candy.
+q06_reveal,Candy cane! Tasty weapon.
+q07_read,Name a winter activity.
+q07_reveal,Ice skating! Pro falling.
+q08_read,Name a holiday drink.
+q08_reveal,Hot cocoa! Extra marshmallows.
+q09_read,Name a Christmas gift for kids.
+q09_reveal,Lego! Foot trap.
+b1_intro,Bonus one. Mind reader. Name something Santa says. Get inside my head.
+b1_reveal,Ho ho ho! Great minds!
+l2_intro,"Level two. Hearts reset. Say a forbidden answer, and it counts as a match."
+q10_read,Name a Christmas movie.
+q10_rule,Elf has had enough syrup. Leave him out.
+q10_reveal,Home Alone! Forgot Kevin!
+q11_read,Name a holiday dessert.
+q11_reveal,Pumpkin pie! Encore slice.
+q12_read,Name a Christmas tradition in New York City.
+q12_rule,"Rockefeller tree and Macy's windows? Too touristy, darling."
+q12_reveal,Radio City Rockettes! Sky-high kicks.
+q13_read,Name a reindeer.
+q13_reveal,Rudolph! Got promoted.
+q14_read,Name a Christmas character.
+q14_rule,"Santa, Rudolph and Grinch are on their coffee break."
+q14_reveal,Frosty! Melting soon.
+q15_read,Name a gift people regret getting.
+q15_reveal,Socks! Thanks... wow.
+q16_read,Name a Christmas carol.
+q16_reveal,Silent Night! Sung loudly.
+q17_read,Name a Christmas tradition.
+q17_rule,"I'm confiscating the Christmas tree, presents and Santa."
+q17_reveal,Caroling! No escape.
+q18_read,Name a Christmas drink.
+q18_rule,Put that hot cocoa down. Slowly.
+q18_reveal,Eggnog! Brave sip.
+b2_intro,Bonus two. Triple lock. Name a Christmas cookie. Dodge all three of mine.
+b2_reveal,Sugar cookie. Gingerbread. Snickerdoodle. Dodged them?
+l3_intro,"Level three. Hearts reset. Sneaky filters, and only four seconds."
+q19_read,Name a Christmas movie.
+q19_rule,Elf and Home Alone already had their moment.
+q19_reveal,The Polar Express! All aboard!
+q20_read,Name a Christmas song.
+q20_rule,Anything but Mariah's. She can hear us.
+q20_reveal,Jingle Bells! One verse.
+q21_read,Name something you wear at Christmas.
+q21_rule,Take off the Santa hat. You're not fooling anyone.
+q21_reveal,Ugly sweater! So itchy.
+q22_read,Name a country that celebrates Christmas.
+q22_rule,The USA sits this one out.
+q22_reveal,Canada! Santa's mail.
+q23_read,Name a Christmas dessert.
+q23_rule,I already ate the pie and cookies.
+q23_reveal,Cake! Any excuse.
+checkin,Hearts check. Still alive? Adorable.
+q24_read,Name a Christmas word.
+q24_rule,Four letters. Count carefully.
+q24_reveal,Snow! Easy win.
+q25_read,Name a winter activity.
+q25_rule,Skiing and skating? Your knees said no.
+q25_reveal,Sledding! No brakes.
+q26_read,Name something cold.
+q26_rule,Snow and ice are too easy.
+q26_reveal,Winter! Sue me.
+q27_read,Name something green at Christmas.
+q27_rule,And the tree? Don't even look at it.
+q27_reveal,Wreath! Door salad.
+b3_intro,Bonus three. Chain reaction. Starts with S. Name something Christmas.
+b3_reveal,Santa! Different? Rebel!
+l4_intro,Level four. Hearts reset. Three seconds. Panic now.
+q28_read,Name a boy's name.
+q28_reveal,Jack! Frost approves.
+q29_read,Name a winter month.
+q29_reveal,"December! Shocking, right?"
 q30_read,"Name a number, 1 to 24 — think Advent calendar."
-q30_reveal,"Twelve. Halfway chocolate."
-q31_read,"Name a body part."
-q31_reveal,"Hands. Mittens' day job."
-q32_read,"Name a Christmas movie network."
-q32_reveal,"Hallmark. Small town, big-city exec, guaranteed."
-q33_read,"Name a Christmas movie actor."
-q33_reveal,"Will Ferrell. Five stars for yelling “Santa!”"
-q34_read,"Name something you leave out for Santa."
-q34_reveal,"Cookies. Milk is just the sidekick."
-q35_read,"Name a planet."
-q35_reveal,"Mars. Sleigh's not stopping there."
-q36_read,"Name a girl's name."
-q36_reveal,"Mary. Nativity's headliner."
-b4_intro,"Bonus four. Opposite day. Opposite of naughty. Match me."
-b4_reveal,"Nice. Same? Point for you."
-l5_intro,"Final level. Hearts reset. Two rules at once. Rules first, then the clock."
-q37_read,"Name a Christmas cookie."
-q37_rule,"Banned: Sugar cookie, Gingerbread, Snickerdoodle."
-q37_reveal,"Chocolate chip. Santa's actual order."
-q38_read,"Name a winter animal."
-q38_rule,"Banned: Reindeer, Penguin."
-q38_reveal,"Polar bear. The Coca-Cola commercial standby."
-q39_read,"Name a country."
-q39_rule,"Starts with G, not Germany."
-q39_reveal,"Greece. They decorate boats. Boats."
-q40_read,"Name a colour."
-q40_rule,"Banned: Red, Green, Gold, White."
-q40_reveal,"Blue. Winter's other colour."
+q30_reveal,Twelve! Halfway chocolate.
+q31_read,Name a body part.
+q31_reveal,Hands! Mitten time.
+q32_read,Name a Christmas movie network.
+q32_reveal,Hallmark! Romance guaranteed.
+q33_read,Name a Christmas movie actor.
+q33_reveal,Will Ferrell! Santa fan.
+q34_read,Name something you leave out for Santa.
+q34_reveal,Cookies! Dad's snack.
+q35_read,Name a planet.
+q35_reveal,Mars! No chimneys.
+q36_read,Name a girl's name.
+q36_reveal,Mary! Leading lady.
+b4_intro,Bonus four. Opposite day. Opposite of naughty. Match me.
+b4_reveal,Nice! Good angel.
+l5_intro,"Final level. Hearts reset. Two rules at once. Rules first, then the clock. No crying."
+q37_read,Name a Christmas cookie.
+q37_rule,"Sugar cookie, gingerbread and snickerdoodle are so last bonus round."
+q37_reveal,Chocolate chip! Santa's pick.
+q38_read,Name a winter animal.
+q38_rule,Reindeer and penguin have left the building.
+q38_reveal,Polar bear! Soda star.
+q39_read,Name a country.
+q39_rule,Starts with G. And Germany stays home.
+q39_reveal,Greece! Fancy boats.
+q40_read,Name a colour.
+q40_rule,"Red, green, gold and white are all sold out."
+q40_reveal,Blue! Holiday's over.
 q41_read,"Name a number, 1 to 12 — think “12 Days of Christmas.”"
-q41_reveal,"Five (gold rings). The only line anyone remembers."
-q42_read,"Name a Christmas side dish."
-q42_rule,"Banned: Brussels sprouts, Green beans, Mashed potatoes."
-q42_reveal,"Stuffing. Bread's big moment."
-q43_read,"Name a hot drink."
-q43_rule,"Banned: Hot cocoa, Eggnog, Apple cider, Coffee."
-q43_reveal,"Tea. Pinky out, hearts in."
-q44_read,"Name a store people crowd into in December."
-q44_rule,"Banned: Macy's, Target, Walmart."
-q44_reveal,"Best Buy. Doorbuster central."
-q45_read,"Name a Christmas movie."
-q45_rule,"Banned: Elf, Home Alone, Die Hard, Polar Express."
-q45_reveal,"The Grinch (2000). Jim Carrey counts."
-b5_intro,"Final bonus. Voice only. Say it out loud. Name a Christmas instrument. Match me."
-b5_reveal,"Bells. Same? Point for you."
-ranks,"That was all fifty. Add up your points."
+q41_reveal,Five gold rings! Sing it!
+q42_read,Name a Christmas side dish.
+q42_rule,"Brussels sprouts, green beans, mashed potatoes. Fed to the dog."
+q42_reveal,Stuffing! Bread's comeback.
+q43_read,Name a hot drink.
+q43_rule,"Hot cocoa, eggnog, apple cider, coffee? The bar just closed on all four."
+q43_reveal,Tea! Pinky out.
+q44_read,Name a store people crowd into in December.
+q44_rule,"Macy's, Target and Walmart are way too packed. Skip them."
+q44_reveal,Best Buy! TV frenzy.
+q45_read,Name a Christmas movie.
+q45_rule,"Elf, Home Alone, Die Hard, Polar Express... go to your rooms."
+q45_reveal,The Grinch! Still invited.
+b5_intro,Final bonus. Voice only. Say it out loud. Name a Christmas instrument. Match me.
+b5_reveal,Bells! Last point!
+ranks,You survived all fifty! Add up your points. No cheating. Santa's watching.

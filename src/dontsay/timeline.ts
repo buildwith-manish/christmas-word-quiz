@@ -62,10 +62,9 @@ export const buildScenes = (): Scene[] => {
   const last = levels[4];
   const tl = raw.teaser.lines.map((text, i) => ({id: `teaser_${i + 1}`, text}));
   const t1 = chain(tl.slice(0, 2), 0.2);
-  const t2 = chain(tl.slice(2, 3), t1.end);
-  const t3 = chain(tl.slice(3), t2.end + 0.8);
+  const t3 = chain(tl.slice(2), t1.end + last.timerSec + 0.2);
   push(
-    {kind: 'teaser', level: 4, round: last.rounds[last.rounds.length - 1], lines: [...t1.placed, ...t2.placed, ...t3.placed], timerAt: t1.end, timerSec: last.timerSec},
+    {kind: 'teaser', level: 4, round: last.rounds[last.rounds.length - 1], lines: [...t1.placed, ...t3.placed], timerAt: t1.end, timerSec: last.timerSec},
     t3.end + 0.3,
   );
 
