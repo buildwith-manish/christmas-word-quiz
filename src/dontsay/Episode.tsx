@@ -3,10 +3,10 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConf
 import {useKitFonts} from '../kit/tokens';
 import {QuizMatrixBadge} from '../quiz/components/hud';
 import {createQuizTheme} from '../quiz/theme';
-import {MusicTrack} from '../quiz/sound/MusicTrack';
+import {Music} from './Music';
 import {SfxTrack, type SfxEvent} from '../quiz/sound/SfxTrack';
 import {BonusScene, HookScene, LevelScene, RanksScene, RoundScene, TeaserScene} from './scenes';
-import {FPS, hasVoice, levels, lineSec, scenes, totalFrames, type Scene} from './timeline';
+import {FPS, hasVoice, levels, lineSec, scenes, type Scene} from './timeline';
 import {Background, FONT, GOLD, Lights, pop} from './ui';
 
 const theme = createQuizTheme({variant: 'christmas'});
@@ -78,7 +78,7 @@ export const ChristmasDontSay: React.FC = () => {
           <Audio src={staticFile(c.src)} />
         </Sequence>
       ))}
-      <MusicTrack cues={voiceCues as unknown as React.ComponentProps<typeof MusicTrack>['cues']} totalFrames={totalFrames} />
+      <Music cues={voiceCues} />
     </AbsoluteFill>
   );
 };
