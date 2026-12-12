@@ -1,11 +1,18 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useKitFonts} from '../kit/tokens';
+import {QuizMatrixBadge} from '../quiz/components/hud';
+import {createQuizTheme} from '../quiz/theme';
 import {MusicTrack} from '../quiz/sound/MusicTrack';
 import {SfxTrack, type SfxEvent} from '../quiz/sound/SfxTrack';
 import {BonusScene, HookScene, LevelScene, RanksScene, RoundScene, TeaserScene} from './scenes';
 import {FPS, hasVoice, levels, lineSec, scenes, totalFrames, type Scene} from './timeline';
 import {Background, FONT, GOLD, Lights, pop} from './ui';
+
+const theme = createQuizTheme({variant: 'christmas'});
+/** Same watermark as main: from the first question until the ranks screen. */
+const markFrom = scenes.find((s) => s.kind === 'round')!.from;
+const markTo = scenes.find((s) => s.kind === 'ranks')!.from;
 
 const sfxFor = (s: Scene): SfxEvent[] => {
   const out: SfxEvent[] = [{sfx: 'swoosh-soft', at: 0, volume: 0.5}];
@@ -56,6 +63,11 @@ export const ChristmasDontSay: React.FC = () => {
           <View s={scene} t={t} />
         </div>
       </div>
+      {frame >= markFrom && frame < markTo && (
+        <div style={{position: 'absolute', right: 112, top: 103, opacity: Math.min(1, (markTo - frame) / (0.4 * FPS))}}>
+          <QuizMatrixBadge theme={theme} frame={frame} since={markFrom / FPS} height={45} quiz="QUIZ" matrix="MATRIX" />
+        </div>
+      )}
       {scenes.map((s) => (
         <Sequence key={s.from} from={s.from} durationInFrames={s.frames} layout="none">
           <SfxTrack events={sfxFor(s)} fps={FPS} />

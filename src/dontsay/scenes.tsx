@@ -25,7 +25,7 @@ const TopBar: React.FC<{t: number; level: number; count: string}> = ({t, level, 
     <Box x={440} y={50} w={400} h={48} style={{...glass(24), fontSize: 23, fontWeight: 700}}>
       <span style={{color: levels[level].accent, marginRight: 10}}>Level {level + 1}</span> {levels[level].name}
     </Box>
-    <Box x={1074} y={50} w={150} h={48} style={{...glass(24), fontSize: 24, fontWeight: 700, fontVariantNumeric: 'tabular-nums'}}>{count}</Box>
+    <Box x={222} y={50} w={150} h={48} style={{...glass(24), fontSize: 24, fontWeight: 700, fontVariantNumeric: 'tabular-nums'}}>{count}</Box>
   </>
 );
 
