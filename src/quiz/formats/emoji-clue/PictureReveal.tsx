@@ -20,8 +20,8 @@ export const PICTURE_REVEAL = {
   mergeSec: 0.4,
   /** The gold flash where the pictures meet; the landscape card grows out of it. */
   flashAt: 0.46,
-  /** Extra hold before the timer bar morphs into the word, so the word lands as the card settles. */
-  morphDelaySec: 0.7,
+  /** Extra hold before the timer bar morphs into the word. Short, so the bar is gone and the word is in as the card lands instead of sitting under it. */
+  morphDelaySec: 0.32,
   /** The answer card, reference units on the 1280 x 720 frame. */
   card: {w: 780, aspect: 3 / 2, cy: 330},
   clueCy: 355,
