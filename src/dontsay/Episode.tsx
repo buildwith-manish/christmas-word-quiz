@@ -19,7 +19,7 @@ const sfxFor = (s: Scene): SfxEvent[] => {
   if (s.timerAt !== undefined) {
     for (let left = Math.min(3, s.timerSec!); left >= 1; left--) out.push({sfx: left === 1 ? 'tick-urgent' : 'tick', at: s.timerAt + s.timerSec! - left, volume: 0.6});
   }
-  if (s.revealAt !== undefined) out.push({sfx: 'reveal-soft', at: s.revealAt}, {sfx: 'notif', at: s.revealAt + 0.45, volume: 0.45});
+  if (s.revealAt !== undefined) out.push({sfx: 'reveal-soft', at: s.revealAt});
   return out;
 };
 

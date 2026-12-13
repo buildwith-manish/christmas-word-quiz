@@ -67,7 +67,6 @@ export const RoundScene: React.FC<{s: Of<'round'>; t: number}> = ({s, t}) => {
   const revealed = t >= revealAt;
   const k = clamp01((t - revealAt) / 0.35);
   const ruleAt = s.lines.find((l) => l.id.endsWith('_rule'))?.at ?? 0.5;
-  const banner = pop(t, revealAt + 0.45, 0.55, 0.12);
   return (
     <>
       <TopBar t={t} level={s.level} count={`${round.n} / 45`} />
@@ -84,17 +83,8 @@ export const RoundScene: React.FC<{s: Of<'round'>; t: number}> = ({s, t}) => {
           </div>
         )}
       </Box>
-      {revealed && (
-        <Box x={140} y={594} w={1000} h={48} style={{...enterStyle(t, revealAt + 0.5), fontSize: 30, fontWeight: 600, color: '#FFE9B0'}}>{round.quip}</Box>
-      )}
       {s.checkIn && t >= revealAt + lineSec(s.lines[s.lines.length - 2]) && (
         <Box x={390} y={650} w={500} h={46} style={{...glass(23, '255,214,10'), ...enterStyle(t, s.lines[s.lines.length - 1].at), fontSize: 23, fontWeight: 700}}>{s.checkIn}</Box>
-      )}
-      {revealed && (
-        <Box x={360} y={40} w={560} h={68} style={{borderRadius: 26, background: 'rgba(245,247,250,0.96)', color: '#111', justifyContent: 'flex-start', gap: 16, padding: '0 20px', transform: `translateY(${(banner - 1) * 130}px)`, boxShadow: '0 16px 40px rgba(0,0,0,0.45)'}}>
-          <Hearts t={t} at={revealAt + 0.45} size={20} />
-          <span style={{fontSize: 27, fontWeight: 700}}>{episode.resultLines[(round.n - 1) % episode.resultLines.length]}</span>
-        </Box>
       )}
     </>
   );
