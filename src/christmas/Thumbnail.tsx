@@ -43,7 +43,7 @@ const useAnton = (): void => {
 const Clue: React.FC<{src: string; tilt: number}> = ({src, tilt}) => (
   <Img
     src={staticFile(src)}
-    style={{width: 500, height: 500, objectFit: 'contain', transform: `rotate(${tilt}deg)`, filter: 'drop-shadow(0 0 3px rgba(0,0,0,0.55)) drop-shadow(0 16px 20px rgba(0,0,0,0.6))'}}
+    style={{width: 540, height: 540, objectFit: 'contain', transform: `rotate(${tilt}deg)`, filter: 'drop-shadow(0 0 3px rgba(0,0,0,0.55)) drop-shadow(0 16px 20px rgba(0,0,0,0.6))'}}
   />
 );
 
@@ -78,7 +78,7 @@ export const Thumbnail: React.FC<Partial<ThumbnailProps>> = (props) => {
         ))}
       </div>
 
-      <div style={{position: 'absolute', left: 0, right: 0, top: 190, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 172, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6}}>
         <Clue src={p.clueA} tilt={-2} />
         <svg width={92} height={92} viewBox="0 0 92 92" style={{margin: '0 -4px', filter: 'drop-shadow(0 6px 8px rgba(0,0,0,0.6))'}}>
           <path d="M34 6h24v28h28v24H58v28H34V58H6V34h28z" fill={CYAN} stroke="#000" strokeWidth={7} strokeLinejoin="round" paintOrder="stroke" />

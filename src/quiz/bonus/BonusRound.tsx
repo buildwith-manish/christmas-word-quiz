@@ -42,7 +42,7 @@ export const BonusRound: React.FC<BonusRoundProps> = ({theme, frame, dur, level,
       <span style={{fontSize: r(size * 0.8), lineHeight: 1, fontWeight: 700, color: color.text.primary, ...extra}}>{v}</span>
     );
   const tile = (e: string, size: number, extra: React.CSSProperties = {}) => (
-    <div style={{...glassPanel(theme, radius.xl, {accent: lv.accent, depth: 0.6}), width: r(size), height: r(size), display: 'flex', alignItems: 'center', justifyContent: 'center', ...extra}}>{glyph(e, size * 0.66)}</div>
+    <div style={{...glassPanel(theme, radius.xl, {accent: lv.accent, depth: 0.6}), width: r(size), height: r(size), display: 'flex', alignItems: 'center', justifyContent: 'center', ...extra}}>{glyph(e, size * 0.74)}</div>
   );
   /** Optional landscape answer picture: after the reveal the round's stage steps aside and this card takes its place. */
   const answerSrc = str(d.answerSrc);
