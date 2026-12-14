@@ -4,7 +4,7 @@ Every choice gets one PNG in `public/wyr/`, named `<questionId>_<letter>.png` (a
 
 ## Specs
 
-- Two-choice cards: 4:3 landscape, 1600x1200 px. The 3-choice round (b1): 1:1, 1200x1200 px. Keep the subject in the middle 70% because the card crops to fill.
+- The picture is the main part of the card and is shown wide. Two-choice cards: 16:9 landscape, 1920x1080 px. The 3-choice round (b1): 6:5, 1200x1000 px. Keep the subject in the middle 60% because the card crops to fill.
 - Full background, no transparency: the picture sits in a rounded glass frame.
 - No text inside the image. The label is shown under it.
 
@@ -17,10 +17,10 @@ soft 3D clay-render illustration, glossy rounded shapes, gentle subsurface glow,
 ## Prompt template
 
 ```
-[SUBJECT], single hero object, [STYLE BLOCK], 4:3 landscape
+[SUBJECT], single hero object, [STYLE BLOCK], 16:9 landscape
 ```
 
-Use the subject for each file below. For b1_a, b1_b, b1_c use 1:1 instead of 4:3.
+Use the subject for each file below. For b1_a, b1_b, b1_c use 6:5 instead of 16:9.
 
 ## Level: Cozy Picks
 

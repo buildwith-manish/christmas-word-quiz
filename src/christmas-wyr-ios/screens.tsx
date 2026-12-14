@@ -171,7 +171,7 @@ const TimerDial: React.FC<{remaining: number; elapsed: number; thinkSec: number;
   const C = 2 * Math.PI * R;
   const hot = remaining <= 1.5;
   return (
-    <div style={{position: 'absolute', left: W / 2 - 150, top: 1105, width: 300, height: 300, borderRadius: '50%', opacity, transform: `scale(${scale * (1 + tick)})`, ...darkGlass, background: 'rgba(8,14,32,0.62)'}}>
+    <div style={{position: 'absolute', left: W / 2 - 150, top: 1168, width: 300, height: 300, borderRadius: '50%', opacity, transform: `scale(${scale * (1 + tick)})`, ...darkGlass, background: 'rgba(8,14,32,0.62)'}}>
       <svg width={300} height={300} viewBox="0 0 300 300" style={{position: 'absolute', inset: 0}}>
         <circle cx={150} cy={150} r={R} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth={18} />
         <circle cx={150} cy={150} r={R} fill="none" stroke={hot ? P.cran : P.gold} strokeWidth={18} strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (elapsed / thinkSec)} transform="rotate(-90 150 150)" />
@@ -257,10 +257,10 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
             <Lights x0={70} x1={wCard - 70} y={IMG.inset + 14} sag={22} count={n === 3 ? 5 : 8} t={t} phase={i * 2} scale={0.8} />
             <SnowCap width={wCard} seed={i + 3 + Math.round(n * 7)} />
             <div style={{position: 'absolute', left: IMG.inset + 14, top: IMG.inset + 80}}>
-              <BaubleBadge letter={String.fromCharCode(65 + i)} tint={tints[i]} size={n === 3 ? 124 : 150} swing={swing} />
+              <BaubleBadge letter={String.fromCharCode(65 + i)} tint={tints[i]} size={n === 3 ? 112 : 136} swing={swing} />
             </div>
             {/* text band */}
-            <div style={{position: 'absolute', left: 75, right: 75, top: BAND.top, bottom: BAND.pad, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            <div style={{position: 'absolute', left: 40, right: 40, top: BAND.top, bottom: BAND.pad, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <CardLabel text={opt} n={n} />
             </div>
           </div>
@@ -288,7 +288,7 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
         </div>
       </div>
 
-      <TimerDial remaining={remaining} elapsed={elapsed} thinkSec={thinkSec} scale={(0.6 + 0.4 * spring(t, 0.3, 0.6, 0.2)) * (1 - 0.3 * pickIn)} opacity={1 - pickIn} tick={tick} />
+      <TimerDial remaining={remaining} elapsed={elapsed} thinkSec={thinkSec} scale={0.62 * (0.6 + 0.4 * spring(t, 0.3, 0.6, 0.2)) * (1 - 0.3 * pickIn)} opacity={1 - pickIn} tick={tick} />
     </div>
   );
 };

@@ -24,9 +24,9 @@ describe('label sizing', () => {
     }
   });
 
-  it('keeps labels readable on a 1440p frame (at least 80px)', () => {
+  it('keeps labels readable on a 1440p frame (at least 52px)', () => {
     for (const q of parseWyrEpisode(raw).questions) {
-      for (const opt of q.options) expect(labelSize(opt, q.options.length)).toBeGreaterThanOrEqual(80);
+      for (const opt of q.options) expect(labelSize(opt, q.options.length)).toBeGreaterThanOrEqual(52);
     }
   });
 });

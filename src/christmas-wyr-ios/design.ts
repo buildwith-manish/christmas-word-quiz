@@ -37,15 +37,15 @@ export const TINTS: Record<number, ReadonlyArray<readonly [string, string]>> = {
 };
 
 /** Card layout. */
-export const CARD = {top: 350, height: 810, margin: 90, gap: 56, radius: 128} as const;
+export const CARD = {top: 372, height: 820, margin: 90, gap: 56, radius: 120} as const;
 
 export const cardWidth = (n: number): number => (W - 2 * CARD.margin - (n - 1) * CARD.gap) / n;
 export const cardLeft = (i: number, n: number): number => CARD.margin + i * (cardWidth(n) + CARD.gap);
 
 /** Inside a card: the picture sits in the upper part, the text band below it. */
-export const IMG = {inset: 30, height: 440, radius: 100} as const;
+export const IMG = {inset: 22, height: 616, radius: 100} as const;
 /** Top of the text band and its height, px (card is CARD.height tall). */
-export const BAND = {top: IMG.inset + IMG.height + 14, pad: 36} as const;
+export const BAND = {top: IMG.inset + IMG.height + 8, pad: 22} as const;
 export const bandHeight = (): number => CARD.height - BAND.top - BAND.pad;
 
 /** Usable text width inside a card, px. */
@@ -57,10 +57,10 @@ export const GLYPH_EM = 0.6;
 /** Font size for a choice label: big for short text, and never so big that its longest word is wider than the card. */
 export const labelSize = (text: string, n: number): number => {
   const len = text.length;
-  const base = len <= 8 ? 150 : len <= 14 ? 132 : len <= 22 ? 112 : len <= 30 ? 98 : 88;
+  const base = len <= 8 ? 88 : len <= 14 ? 80 : len <= 22 ? 72 : len <= 30 ? 64 : 58;
   const longestWord = Math.max(...text.split(/\s+/).map((w) => w.length));
   const fit = textWidth(n) / (longestWord * GLYPH_EM);
-  return Math.floor(Math.min(n === 3 ? base * 0.8 : base, fit));
+  return Math.floor(Math.min(n === 3 ? base * 0.9 : base, fit));
 };
 
 
