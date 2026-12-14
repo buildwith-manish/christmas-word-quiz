@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run --passWithNoTests",
     "render": "remotion render src/index.ts ChristmasWord out/christmas-word.mp4",
-    "render:wyr": "remotion render src/index.ts ChristmasWYR out/christmas-wyr.mp4"
+    "render:wyr": "remotion render src/index.ts ChristmasWYR out/christmas-wyr.mp4",
+    "render:ios": "remotion render src/index.ts ChristmasWYRiOS out/christmas-wyr-ios.mp4"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

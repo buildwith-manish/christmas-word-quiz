@@ -47,3 +47,16 @@ The code is in `src/christmas-wyr/` and registers itself, so nothing else needs 
 - **Sound:** the original `christmas-bed.mp3` looped under everything, plus the existing `public/sfx` whoosh, tick and chime.
 - **Preview:** `npm run studio`, pick `ChristmasWYR`. Tests: `npm run test:unit`.
 - **Render:** Actions > "Render video (chunked)", composition `ChristmasWYR`, preset `preview` first, then `final-1440`. Local: `npm run render:wyr`.
+
+## Christmas Would You Rather, iOS edition (`ChristmasWYRiOS`)
+
+Same episode data and timing as `ChristmasWYR` (`episodes/christmas-wyr.json`), a different look: a Christmas-dressed phone interface. Code is in `src/christmas-wyr-ios/`; the original look is untouched.
+
+| Screen | iOS idea |
+|---|---|
+| Hook | Lock screen: date line, glass-filled clock-style title, a notification, swipe-up unlock into question 1 |
+| Level card | Bottom sheet with grabber, app-icon level badge, page dots |
+| Question | Frosted-glass cards with snowy rims, string lights and hanging glass-bauble A/B/C badges; the Dynamic Island carries the question number and prompt, then turns into "Comment your pick"; the home indicator at the bottom is the episode progress bar |
+| End | Alert dialog ("Comment" / "Subscribe") |
+
+`npx remotion studio src/index.ts` then pick `ChristmasWYRiOS`, or `npm run render:ios`. In GitHub Actions use composition `ChristmasWYRiOS`. Fonts are the bundled Inter and Inter Display; no Apple logos, SF fonts or emoji.
