@@ -266,3 +266,94 @@ export const Watermark: React.FC<{t: number; height?: number}> = ({t, height = 1
     </div>
   );
 };
+
+/** ---------- Bauble pop ---------- */
+/** How long (s) the bauble itself swells before it bursts. */
+export const POP_SWELL = 0.09;
+/** How long (s) the particles live. Shorter than the pick phase (1.4 s) so everything has settled before the next question. */
+export const POP_LIFE = 1.3;
+
+/** Scale of a bauble `t` seconds after its pop was triggered: a quick swell, then gone (null = hidden). */
+export const baubleScale = (t: number): number | null => (t <= 0 ? 1 : t < POP_SWELL ? 1 + (t / POP_SWELL) * 0.32 : null);
+
+interface Particle {
+  vx: number;
+  vy: number;
+  size: number;
+  spin: number;
+  rot: number;
+  shape: 0 | 1 | 2;
+  color: number;
+}
+
+/**
+ * The burst that follows a bauble's pop: a shock ring, then small shards, glitter and sparkles that fly out, slow down
+ * and fall. Deterministic per `seed`. Draw it in an unclipped layer, centered on the bauble. `t` is seconds since the pop.
+ */
+export const BaublePop: React.FC<{t: number; seed: number; tint: readonly [string, string]; size: number}> = ({t, seed, tint, size}) => {
+  const parts = React.useMemo<Particle[]>(() => {
+    const rnd = mulberry32(seed * 977 + 31);
+    return Array.from({length: 76}, () => {
+      const ang = rnd() * Math.PI * 2;
+      const speed = 320 + rnd() * 1000;
+      const r = rnd();
+      return {
+        vx: Math.cos(ang) * speed,
+        vy: Math.sin(ang) * speed - 180,
+        size: 10 + rnd() * 20,
+        spin: (rnd() - 0.5) * 900,
+        rot: rnd() * 360,
+        shape: (r < 0.45 ? 0 : r < 0.8 ? 1 : 2) as 0 | 1 | 2,
+        color: Math.floor(rnd() * 5),
+      };
+    });
+  }, [seed]);
+  if (t <= 0 || t > POP_LIFE + 0.1) return null;
+  const colors = [tint[0], tint[1], P.gold, '#FFFFFF', '#FFE9A8'];
+  const ring = clamp01(t / 0.32);
+  const ringR = size * (0.5 + ring * 1.6);
+  const flash = clamp01(1 - t / 0.22);
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: 0, height: 0, pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', left: -size * 1.1, top: -size * 1.1, width: size * 2.2, height: size * 2.2, borderRadius: '50%', opacity: flash, background: `radial-gradient(circle, rgba(255,255,255,0.95), ${tint[0]}88 45%, transparent 70%)`}} />
+      <div
+        style={{
+          position: 'absolute',
+          left: -ringR,
+          top: -ringR,
+          width: ringR * 2,
+          height: ringR * 2,
+          borderRadius: '50%',
+          border: `${Math.max(1, 10 * (1 - ring))}px solid rgba(255,255,255,${0.85 * (1 - ring)})`,
+          boxShadow: `0 0 ${40 * (1 - ring)}px ${tint[0]}`,
+        }}
+      />
+      {parts.map((p, k) => {
+        const drag = (1 - Math.exp(-3 * t)) / 3;
+        const x = p.vx * drag;
+        const y = p.vy * drag + 0.5 * 1500 * t * t;
+        const a = clamp01((POP_LIFE - t) / 0.45);
+        const w = p.shape === 1 ? p.size * 1.9 : p.size;
+        const h = p.shape === 1 ? p.size * 0.7 : p.size;
+        return (
+          <div
+            key={k}
+            style={{
+              position: 'absolute',
+              left: x - w / 2,
+              top: y - h / 2,
+              width: w,
+              height: h,
+              opacity: a,
+              background: colors[p.color],
+              borderRadius: p.shape === 0 ? '50%' : p.shape === 1 ? 3 : 0,
+              clipPath: p.shape === 2 ? 'polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%)' : undefined,
+              transform: `rotate(${p.rot + p.spin * t}deg)`,
+              boxShadow: p.shape === 0 ? `0 0 ${p.size}px ${colors[p.color]}` : undefined,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};

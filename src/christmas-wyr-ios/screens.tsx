@@ -4,7 +4,10 @@ import {clamp01, lerp} from '../quiz/components/fx/rand';
 import {BAND, CARD, cardLeft, cardWidth, FONT_DISPLAY, FONT_TEXT, H, IMG, labelSize, P, TINTS, W} from './design';
 import type {WyrLevel, WyrSegment} from '../christmas-wyr/timeline';
 import {choiceImagePath} from './images';
-import {BaubleBadge, darkGlass, FlakePaper, glassBase, Lights, SnowCap, spring, Watermark} from './ui';
+import {BaubleBadge, darkGlass, FlakePaper, glassBase, baubleScale, BaublePop, Lights, SnowCap, spring, Watermark} from './ui';
+
+/** Seconds between one bauble popping and the next. */
+const POP_STAGGER = 0.06;
 
 type QuestionSeg = Extract<WyrSegment, {kind: 'question'}>;
 
@@ -206,6 +209,7 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
       <Sfx file="swoosh-soft.wav" from={0} frames={40} volume={0.4} />
       {[0, 1, 2].slice(0, n).map((i) => <Sfx key={i} file="pop.wav" from={Math.round((0.2 + i * 0.07) * fps)} frames={20} volume={0.25} />)}
       {thinkSec >= 3 && [3, 2, 1].map((k) => <Sfx key={k} file="tink.wav" from={Math.round(enterFrames + (thinkSec - k) * fps)} frames={14} volume={0.45} />)}
+      {q.options.map((_, i) => <Sfx key={`bp${i}`} file="pop.wav" from={enterFrames + thinkFrames + Math.round(i * POP_STAGGER * fps)} frames={20} volume={0.55} />)}
       <Sfx file="notif.wav" from={enterFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.5} />
 
       <Watermark t={t} />
@@ -256,13 +260,25 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
             </div>
             <Lights x0={70} x1={wCard - 70} y={IMG.inset + 14} sag={22} count={n === 3 ? 5 : 8} t={t} phase={i * 2} scale={0.8} />
             <SnowCap width={wCard} seed={i + 3 + Math.round(n * 7)} />
-            <div style={{position: 'absolute', left: IMG.inset + 14, top: IMG.inset + 80}}>
-              <BaubleBadge letter={String.fromCharCode(65 + i)} tint={tints[i]} size={n === 3 ? 112 : 136} swing={swing} />
-            </div>
+            {baubleScale(pickT - i * POP_STAGGER) !== null && (
+              <div style={{position: 'absolute', left: IMG.inset + 14, top: IMG.inset + 80, transform: `scale(${baubleScale(pickT - i * POP_STAGGER)})`}}>
+                <BaubleBadge letter={String.fromCharCode(65 + i)} tint={tints[i]} size={n === 3 ? 112 : 136} swing={swing} />
+              </div>
+            )}
             {/* text band */}
             <div style={{position: 'absolute', left: 40, right: 40, top: BAND.top, bottom: BAND.pad, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <CardLabel text={opt} n={n} />
             </div>
+          </div>
+        );
+      })}
+
+      {/* the baubles pop at the reveal: ring, then shards and glitter falling */}
+      {q.options.map((_, i) => {
+        const size = n === 3 ? 112 : 136;
+        return (
+          <div key={i} style={{position: 'absolute', left: cardLeft(i, n) + IMG.inset + 14 + size / 2, top: CARD.top + IMG.inset + 80 + size / 2, zIndex: 40}}>
+            <BaublePop t={pickT - i * POP_STAGGER} seed={i + 1} tint={tints[i]} size={size} />
           </div>
         );
       })}

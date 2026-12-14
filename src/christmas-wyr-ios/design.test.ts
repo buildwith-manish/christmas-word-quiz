@@ -42,3 +42,16 @@ describe('image + text card', () => {
     }
   });
 });
+
+import {baubleScale, POP_LIFE, POP_SWELL} from './ui';
+
+describe('bauble pop', () => {
+  it('is whole before the reveal, swells briefly, then disappears', () => {
+    expect(baubleScale(-1)).toBe(1);
+    expect(baubleScale(POP_SWELL / 2)).toBeGreaterThan(1);
+    expect(baubleScale(POP_SWELL + 0.01)).toBeNull();
+  });
+  it('lets the particles finish inside the pick phase (1.4 s)', () => {
+    expect(POP_LIFE).toBeLessThanOrEqual(1.4);
+  });
+});
