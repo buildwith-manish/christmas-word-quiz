@@ -1,0 +1,459 @@
+{
+  "schema": 1,
+  "title": "Christmas Would You Rather",
+  "subtitle": "50 impossible choices",
+  "levels": [
+    {
+      "id": "cozy",
+      "name": "Cozy Picks",
+      "tagline": "Easy ones. Or are they?",
+      "thinkSec": 3.5,
+      "accent": "#F6C453"
+    },
+    {
+      "id": "snow",
+      "name": "Snow Day and Family Fights",
+      "tagline": "Now it gets personal",
+      "thinkSec": 3.5,
+      "accent": "#7FD1FF"
+    },
+    {
+      "id": "impossible",
+      "name": "Impossible Choices",
+      "tagline": "No right answer. Pick anyway.",
+      "thinkSec": 4,
+      "accent": "#FF5C6C"
+    }
+  ],
+  "timings": {
+    "hookSec": 4.5,
+    "levelCardSec": 2.8,
+    "enterSec": 0.7,
+    "pickSec": 1.4,
+    "bonusThinkSec": 4.5,
+    "endSec": 6
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "level": "cozy",
+      "options": [
+        "Real tree",
+        "Fake tree"
+      ]
+    },
+    {
+      "id": "q2",
+      "level": "cozy",
+      "prompt": "Which Christmas movie?",
+      "options": [
+        "Home Alone",
+        "Elf"
+      ]
+    },
+    {
+      "id": "q3",
+      "level": "cozy",
+      "options": [
+        "Hot cocoa",
+        "Eggnog"
+      ]
+    },
+    {
+      "id": "q4",
+      "level": "cozy",
+      "prompt": "Christmas music before Thanksgiving?",
+      "options": [
+        "Okay",
+        "Never"
+      ]
+    },
+    {
+      "id": "q5",
+      "level": "cozy",
+      "options": [
+        "White lights",
+        "Colored lights"
+      ]
+    },
+    {
+      "id": "q6",
+      "level": "cozy",
+      "options": [
+        "Turkey",
+        "Ham"
+      ]
+    },
+    {
+      "id": "q7",
+      "level": "cozy",
+      "options": [
+        "Sugar cookies",
+        "Chocolate chip"
+      ]
+    },
+    {
+      "id": "q8",
+      "level": "cozy",
+      "prompt": "When do you open gifts?",
+      "options": [
+        "Christmas Eve",
+        "Christmas morning"
+      ]
+    },
+    {
+      "id": "b1",
+      "level": "cozy",
+      "bonus": true,
+      "prompt": "Pick your gift",
+      "options": [
+        "Stocking",
+        "Gift box",
+        "Gift bag"
+      ]
+    },
+    {
+      "id": "q9",
+      "level": "cozy",
+      "options": [
+        "Gingerbread",
+        "Candy canes"
+      ]
+    },
+    {
+      "id": "q10",
+      "level": "cozy",
+      "options": [
+        "Fireplace",
+        "Fuzzy blanket"
+      ]
+    },
+    {
+      "id": "q11",
+      "level": "cozy",
+      "options": [
+        "Pumpkin pie",
+        "Apple pie"
+      ]
+    },
+    {
+      "id": "q12",
+      "level": "cozy",
+      "prompt": "Your house lights?",
+      "options": [
+        "Go all out",
+        "Keep it simple"
+      ]
+    },
+    {
+      "id": "q13",
+      "level": "cozy",
+      "options": [
+        "Christmas morning chaos",
+        "Christmas night calm"
+      ]
+    },
+    {
+      "id": "q14",
+      "level": "cozy",
+      "options": [
+        "Open 1 gift now",
+        "Wait for 2 on Christmas morning"
+      ]
+    },
+    {
+      "id": "q15",
+      "level": "cozy",
+      "options": [
+        "Socks",
+        "A gift card"
+      ]
+    },
+    {
+      "id": "b2",
+      "level": "cozy",
+      "bonus": true,
+      "prompt": "What would Santa hate finding?",
+      "options": [
+        "Sour milk",
+        "Burnt cookies"
+      ]
+    },
+    {
+      "id": "q16",
+      "level": "snow",
+      "options": [
+        "Snowball fight",
+        "Building a snowman"
+      ]
+    },
+    {
+      "id": "q17",
+      "level": "snow",
+      "options": [
+        "Sledding",
+        "Ice skating"
+      ]
+    },
+    {
+      "id": "q18",
+      "level": "snow",
+      "options": [
+        "White Christmas",
+        "75° and sunny"
+      ]
+    },
+    {
+      "id": "q19",
+      "level": "snow",
+      "options": [
+        "Shoveling snow",
+        "Scraping ice off the car"
+      ]
+    },
+    {
+      "id": "q20",
+      "level": "snow",
+      "options": [
+        "Snow day off",
+        "Extra week of vacation"
+      ]
+    },
+    {
+      "id": "q21",
+      "level": "snow",
+      "prompt": "Snowball hit?",
+      "options": [
+        "In the face",
+        "Down your back"
+      ]
+    },
+    {
+      "id": "q22",
+      "level": "snow",
+      "prompt": "Elf on the Shelf?",
+      "options": [
+        "Fun",
+        "Creepy"
+      ]
+    },
+    {
+      "id": "q23",
+      "level": "snow",
+      "options": [
+        "Travel for Christmas",
+        "Stay home"
+      ]
+    },
+    {
+      "id": "b3",
+      "level": "snow",
+      "bonus": true,
+      "prompt": "Speed round",
+      "options": [
+        "Elf",
+        "Reindeer"
+      ]
+    },
+    {
+      "id": "q24",
+      "level": "snow",
+      "options": [
+        "Matching family pajamas",
+        "Ugly sweaters"
+      ]
+    },
+    {
+      "id": "q25",
+      "level": "snow",
+      "options": [
+        "Dunk cookies in milk",
+        "Eat them plain"
+      ]
+    },
+    {
+      "id": "q26",
+      "level": "snow",
+      "options": [
+        "Christmas movie marathon",
+        "Board games"
+      ]
+    },
+    {
+      "id": "q27",
+      "level": "snow",
+      "prompt": "Decorate when?",
+      "options": [
+        "Day after Thanksgiving",
+        "Wait until December"
+      ]
+    },
+    {
+      "id": "q28",
+      "level": "snow",
+      "options": [
+        "Shop in stores",
+        "Shop online"
+      ]
+    },
+    {
+      "id": "q29",
+      "level": "snow",
+      "options": [
+        "Host the party",
+        "Be a guest"
+      ]
+    },
+    {
+      "id": "q30",
+      "level": "snow",
+      "options": [
+        "Open gifts slowly",
+        "Rip the paper"
+      ]
+    },
+    {
+      "id": "b4",
+      "level": "snow",
+      "bonus": true,
+      "prompt": "What would Santa never give up?",
+      "options": [
+        "His beard",
+        "His red suit"
+      ]
+    },
+    {
+      "id": "q31",
+      "level": "impossible",
+      "options": [
+        "No presents",
+        "No Christmas dinner"
+      ]
+    },
+    {
+      "id": "q32",
+      "level": "impossible",
+      "options": [
+        "No tree",
+        "No lights"
+      ]
+    },
+    {
+      "id": "q33",
+      "level": "impossible",
+      "options": [
+        "Wrap 1,000 gifts",
+        "Bake 1,000 cookies"
+      ]
+    },
+    {
+      "id": "q34",
+      "level": "impossible",
+      "options": [
+        "Snow all year",
+        "Christmas lights all year"
+      ]
+    },
+    {
+      "id": "q35",
+      "level": "impossible",
+      "options": [
+        "One huge gift",
+        "Ten small ones"
+      ]
+    },
+    {
+      "id": "q36",
+      "level": "impossible",
+      "options": [
+        "Wrap gifts all night",
+        "Ship everything late"
+      ]
+    },
+    {
+      "id": "q37",
+      "level": "impossible",
+      "options": [
+        "Christmas monthly",
+        "Mega Christmas every 5 years"
+      ]
+    },
+    {
+      "id": "q38",
+      "level": "impossible",
+      "options": [
+        "See all your gifts early",
+        "Wait until New Year's"
+      ]
+    },
+    {
+      "id": "q39",
+      "level": "impossible",
+      "prompt": "Christmas leftovers?",
+      "options": [
+        "Leftovers for a week",
+        "Never again"
+      ]
+    },
+    {
+      "id": "q40",
+      "level": "impossible",
+      "prompt": "Christmas with...",
+      "options": [
+        "No phone",
+        "No dessert"
+      ]
+    },
+    {
+      "id": "q41",
+      "level": "impossible",
+      "options": [
+        "No Christmas music",
+        "No Christmas movies"
+      ]
+    },
+    {
+      "id": "q42",
+      "level": "impossible",
+      "prompt": "Christmas food?",
+      "options": [
+        "All sweet",
+        "All savory"
+      ]
+    },
+    {
+      "id": "q43",
+      "level": "impossible",
+      "options": [
+        "Relatives stay a week",
+        "Spend Christmas alone"
+      ]
+    },
+    {
+      "id": "q44",
+      "level": "impossible",
+      "options": [
+        "Never get another gift",
+        "Never give another gift"
+      ]
+    },
+    {
+      "id": "q45",
+      "level": "impossible",
+      "options": [
+        "Snowed-in cabin",
+        "Crowded airport"
+      ]
+    },
+    {
+      "id": "b5",
+      "level": "impossible",
+      "bonus": true,
+      "prompt": "Which list?",
+      "options": [
+        "Naughty list with gifts",
+        "Nice list without them"
+      ]
+    }
+  ]
+}
