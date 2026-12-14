@@ -35,3 +35,15 @@ Never write tokens into the repo or the git remote URL.
 ## Thumbnail
 
 `npx remotion still src/index.ts ChristmasThumbnail thumbnails/christmas-word-thumbnail.jpg --scale=1.5 --image-format=jpeg --jpeg-quality=95` renders the 1920x1080 YouTube thumbnail (under YouTube's 2 MB limit). Edit `src/christmas/Thumbnail.tsx` (`THUMB_DEFAULTS`: heading and the two clue pictures). To use another question, make the two sticker pictures with `python3 scripts/make_thumb_stickers.py public/christmas/clues/rNN_a.png public/christmas/thumb/rNN_a_sticker.png`. The heading font is Anton (SIL OFL, `public/fonts/Anton-OFL.txt`).
+
+## Christmas Would You Rather (branch `christmas-wyr`)
+
+A second video in this repo: composition `ChristmasWYR`, 2560x1440 at 60 fps, about 5 minutes. 45 questions in three levels plus 5 bonus rounds.
+All the content is in `episodes/christmas-wyr.json` (levels, timer seconds, timings, and one entry per question with 2 or 3 `options`).
+The code is in `src/christmas-wyr/` and registers itself, so nothing else needs editing.
+
+- **Look:** a diagonal candy-cane split screen (red vs pine, a third blue panel for 3-way bonuses), gold ribbon seams with an OR chip, a ring timer bauble, swinging ornaments, a light string and snow. No emoji, no photos, no third-party art.
+- **Flow:** hook, then per level a ribbon level card and its questions (slide in, timer, "COMMENT YOUR PICK"), then the end screen.
+- **Sound:** the original `christmas-bed.mp3` looped under everything, plus the existing `public/sfx` whoosh, tick and chime.
+- **Preview:** `npm run studio`, pick `ChristmasWYR`. Tests: `npm run test:unit`.
+- **Render:** Actions > "Render video (chunked)", composition `ChristmasWYR`, preset `preview` first, then `final-1440`. Local: `npm run render:wyr`.
