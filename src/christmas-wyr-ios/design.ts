@@ -1,8 +1,7 @@
 /**
  * Design tokens for "Christmas Would You Rather, iOS edition".
- * The idea: the whole video is a phone-style interface dressed for Christmas. Glass cards, a Dynamic Island that
- * carries the prompt, a lock-screen hook, a bottom-sheet level card, an alert-dialog end card, and a home indicator
- * that doubles as the progress bar. Canvas is 2560x1440.
+ * The idea: iOS glass and spring motion, dressed for Christmas. Frosted cards, glass baubles, soft springs.
+ * Canvas is 2560x1440. No phone chrome (no status bar, island or home indicator): only the look and the motion.
  */
 export const W = 2560;
 export const H = 1440;
@@ -38,7 +37,7 @@ export const TINTS: Record<number, ReadonlyArray<readonly [string, string]>> = {
 };
 
 /** Card layout. */
-export const CARD = {top: 290, height: 850, margin: 90, gap: 56, radius: 128} as const;
+export const CARD = {top: 350, height: 810, margin: 90, gap: 56, radius: 128} as const;
 
 export const cardWidth = (n: number): number => (W - 2 * CARD.margin - (n - 1) * CARD.gap) / n;
 export const cardLeft = (i: number, n: number): number => CARD.margin + i * (cardWidth(n) + CARD.gap);
@@ -58,6 +57,3 @@ export const labelSize = (text: string, n: number): number => {
   return Math.floor(Math.min(n === 3 ? base * 0.74 : base, fit));
 };
 
-/** The lock-screen date line: Christmas Day 2026 is a Friday. */
-export const LOCK_DATE = 'Friday, December 25';
-export const LOCK_TIME = '12:25';

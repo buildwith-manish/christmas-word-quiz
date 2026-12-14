@@ -117,49 +117,6 @@ export const Lights: React.FC<{x0: number; x1: number; y: number; sag?: number; 
   );
 };
 
-/** ---------- Status bar ---------- */
-const StatusIcons: React.FC<{color?: string}> = ({color = '#fff'}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
-    <svg width={56} height={36} viewBox="0 0 56 36">
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x={i * 14} y={26 - i * 8} width={9} height={10 + i * 8} rx={3} fill={color} opacity={i === 3 ? 0.4 : 1} />
-      ))}
-    </svg>
-    <svg width={50} height={38} viewBox="0 0 50 38" fill="none" stroke={color} strokeWidth={5} strokeLinecap="round">
-      <path d="M4 14 C16 2 34 2 46 14" />
-      <path d="M12 22 C20 14 30 14 38 22" />
-      <circle cx={25} cy={31} r={3.2} fill={color} stroke="none" />
-    </svg>
-    <svg width={86} height={40} viewBox="0 0 86 40">
-      <rect x={2} y={3} width={72} height={34} rx={11} fill="none" stroke={color} strokeWidth={3} opacity={0.5} />
-      <rect x={7} y={8} width={54} height={24} rx={7} fill={P.pine} />
-      <rect x={77} y={14} width={5} height={12} rx={2.5} fill={color} opacity={0.5} />
-    </svg>
-  </div>
-);
-
-/** Clock and signal on the left, level name and battery on the right. The Dynamic Island sits between them. */
-export const StatusBar: React.FC<{levelName?: string; accent?: string; time?: string}> = ({levelName, accent = P.gold, time = '12:25'}) => (
-  <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 150, pointerEvents: 'none', fontFamily: FONT_TEXT, color: '#fff'}}>
-    <div style={{position: 'absolute', left: 96, top: 44, display: 'flex', alignItems: 'center', gap: 28, fontWeight: 700, fontSize: 50, letterSpacing: -0.5}}>
-      <span style={{fontVariantNumeric: 'tabular-nums'}}>{time}</span>
-      <span style={{fontSize: 34, fontWeight: 600, opacity: 0.7, letterSpacing: 0.4}}>North Pole</span>
-    </div>
-    <div style={{position: 'absolute', right: 96, top: 44, display: 'flex', alignItems: 'center', gap: 34}}>
-      {levelName && <span style={{fontWeight: 700, fontSize: 38, color: accent, letterSpacing: 0.2}}>{levelName}</span>}
-      <StatusIcons />
-    </div>
-  </div>
-);
-
-/** ---------- Home indicator ---------- */
-/** The bar at the bottom of the screen. Its fill is the progress through the episode (0..1). */
-export const HomeIndicator: React.FC<{progress: number}> = ({progress}) => (
-  <div style={{position: 'absolute', left: W / 2 - 330, bottom: 34, width: 660, height: 16, borderRadius: 8, background: 'rgba(255,255,255,0.28)', overflow: 'hidden'}}>
-    <div style={{width: `${Math.max(0, Math.min(1, progress)) * 100}%`, height: '100%', borderRadius: 8, background: '#fff'}} />
-  </div>
-);
-
 /** ---------- Glass ---------- */
 /** Large glass surfaces skip backdrop-filter: the wallpaper behind them is already soft, and a full-size blur doubles render time. */
 export const glassBase = (tint: string, alpha: number): React.CSSProperties => ({
@@ -203,44 +160,6 @@ export const BaubleBadge: React.FC<{letter: string; tint: readonly [string, stri
     <div style={{position: 'absolute', left: size * 0.2, top: size * 0.12, width: size * 0.3, height: size * 0.14, borderRadius: '50%', background: 'rgba(255,255,255,0.65)', transform: 'rotate(-35deg)', filter: 'blur(2px)'}} />
   </div>
 );
-
-/** ---------- Dynamic Island ---------- */
-export interface IslandProps {
-  /** 0 = compact pill, 1 = expanded. Springs overshoot a little, like the real one. */
-  open: number;
-  width: number;
-  height: number;
-  children?: React.ReactNode;
-}
-
-/** The black pill at the top. Its size is driven by `open`; children fade in once it is mostly open. */
-export const Island: React.FC<IslandProps> = ({open, width, height, children}) => {
-  const compactW = 360;
-  const compactH = 104;
-  const w = lerp(compactW, width, open);
-  const h = lerp(compactH, height, open);
-  const r = Math.min(h / 2, lerp(52, 84, open));
-  const content = Math.max(0, Math.min(1, (open - 0.55) / 0.4));
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: W / 2 - w / 2,
-        top: 36,
-        width: w,
-        height: h,
-        borderRadius: r,
-        background: '#000',
-        boxShadow: '0 24px 60px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,255,255,0.08)',
-        overflow: 'hidden',
-      }}
-    >
-      <div style={{position: 'absolute', inset: 0, opacity: content, filter: `blur(${(1 - content) * 10}px)`}}>{children}</div>
-      {/* the camera lens */}
-      <div style={{position: 'absolute', right: 34, top: compactH / 2 - 18, width: 36, height: 36, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #2a3a66, #070b18 70%)', opacity: 1 - content}} />
-    </div>
-  );
-};
 
 /** Springs a 0..1 value for entrance, with a gentle default. */
 export const spring = (t: number, at: number, response = 0.6, bounce = 0.08): number => iosSpring(t - at, response, {bounce});
@@ -297,7 +216,7 @@ export const FlakePaper: React.FC<{width: number; height: number; shift: number}
 
 /** A small pill pinned to the bottom-left corner: the level (or bonus) the question belongs to. */
 export const LevelChip: React.FC<{name: string; accent: string}> = ({name, accent}) => (
-  <div style={{position: 'absolute', left: 96, bottom: 70, height: 84, padding: '0 38px 0 30px', borderRadius: 42, display: 'flex', alignItems: 'center', gap: 20, fontFamily: FONT_TEXT, fontWeight: 700, fontSize: 40, color: '#fff', ...darkGlass}}>
+  <div style={{position: 'absolute', right: 96, top: 66, height: 84, padding: '0 38px 0 30px', borderRadius: 42, display: 'flex', alignItems: 'center', gap: 20, fontFamily: FONT_TEXT, fontWeight: 700, fontSize: 40, color: '#fff', ...darkGlass}}>
     <div style={{width: 22, height: 22, borderRadius: 11, background: accent, boxShadow: `0 0 18px ${accent}`}} />
     {name}
   </div>

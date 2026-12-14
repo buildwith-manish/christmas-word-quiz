@@ -94,9 +94,9 @@ export const WyrIosEpisodeVideo: React.FC<{episode: WyrEpisode}> = ({episode}) =
         <Sequence key={i} from={seg.from} durationInFrames={seg.frames} name={seg.kind === 'question' ? seg.q.id : seg.kind}>
           {seg.kind === 'hook' && <HookScreen title={episode.title} subtitle={episode.subtitle} frames={seg.frames} />}
           {seg.kind === 'level' && (
-            <LevelScreen level={seg.level} levelNumber={seg.levelNumber} levelCount={episode.levels.length} count={seg.count} frames={seg.frames} thinkSec={seg.level.thinkSec} />
+            <LevelScreen level={seg.level} levelNumber={seg.levelNumber} count={seg.count} frames={seg.frames} thinkSec={seg.level.thinkSec} />
           )}
-          {seg.kind === 'question' && <QuestionScreen seg={seg} progress={(indexOf.get(seg.q.id) ?? 0) / questionTotal} />}
+          {seg.kind === 'question' && <QuestionScreen seg={seg} num={indexOf.get(seg.q.id) ?? 0} total={questionTotal} />}
           {seg.kind === 'end' && <EndScreen frames={seg.frames} />}
         </Sequence>
       ))}
