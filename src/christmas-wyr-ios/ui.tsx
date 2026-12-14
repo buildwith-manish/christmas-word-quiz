@@ -1,5 +1,6 @@
 import React from 'react';
-import {lerp, mulberry32} from '../quiz/components/fx/rand';
+import {Img, staticFile} from 'remotion';
+import {clamp01, lerp, mulberry32} from '../quiz/components/fx/rand';
 import {iosSpring} from '../kit/motion';
 import {FONT_DISPLAY, FONT_TEXT, H, P, W} from './design';
 
@@ -214,10 +215,54 @@ export const FlakePaper: React.FC<{width: number; height: number; shift: number}
   </svg>
 );
 
-/** A small pill pinned to the bottom-left corner: the level (or bonus) the question belongs to. */
-export const LevelChip: React.FC<{name: string; accent: string}> = ({name, accent}) => (
-  <div style={{position: 'absolute', right: 96, top: 66, height: 84, padding: '0 38px 0 30px', borderRadius: 42, display: 'flex', alignItems: 'center', gap: 20, fontFamily: FONT_TEXT, fontWeight: 700, fontSize: 40, color: '#fff', ...darkGlass}}>
-    <div style={{width: 22, height: 22, borderRadius: 11, background: accent, boxShadow: `0 0 18px ${accent}`}} />
-    {name}
-  </div>
-);
+/**
+ * Channel watermark, same design as the main-branch QuizMatrixBadge: the still bulb on a frosted disc with
+ * "QUIZ" / "MATRIX" stacked on its right. The bulb pops in first, then each word slides out of it.
+ * Pinned top-right.
+ */
+export const Watermark: React.FC<{t: number; height?: number}> = ({t, height = 110}) => {
+  const size = height * 1.1;
+  const logoIn = spring(t, 0.1, 0.6, 0.2);
+  const word = (text: string, i: number, weight: 600 | 500, color: string) => {
+    const p = spring(t, 0.45 + i * 0.15, 0.6, 0.1);
+    return <span style={{display: 'block', fontWeight: weight, color, opacity: clamp01(p * 1.6), transform: `translateX(${-(1 - clamp01(p)) * 40}px)`}}>{text}</span>;
+  };
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        right: 96,
+        top: 52,
+        height,
+        display: 'flex',
+        alignItems: 'center',
+        gap: height * 0.14,
+        opacity: 0.92,
+        fontFamily: FONT_TEXT,
+        fontSize: height * 0.32,
+        lineHeight: 1.12,
+        letterSpacing: '0.18em',
+        whiteSpace: 'pre',
+        pointerEvents: 'none',
+        zIndex: 50,
+      }}
+    >
+      <div style={{position: 'relative', width: size, height: size, margin: `${-size * 0.14}px 0`, flex: 'none', opacity: clamp01(logoIn * 1.6), transform: `scale(${0.7 + 0.3 * logoIn})`}}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: ((1 - 0.94) / 2) * size,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 30% 24%, rgba(255,255,255,0.30), rgba(255,255,255,0.11) 55%, rgba(255,255,255,0.05))',
+            boxShadow: 'inset 0 5px 4px rgba(255,255,255,0.40), inset 0 -10px 25px rgba(255,255,255,0.05)',
+          }}
+        />
+        <Img src={staticFile('brand/quiz-matrix-bulb.png')} style={{position: 'absolute', inset: 0, width: size, height: size}} />
+      </div>
+      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+        {word('QUIZ', 0, 600, '#FFFFFF')}
+        {word('MATRIX', 1, 500, 'rgba(255,255,255,0.72)')}
+      </div>
+    </div>
+  );
+};

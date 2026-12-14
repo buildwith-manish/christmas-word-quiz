@@ -4,7 +4,7 @@ import {clamp01, lerp} from '../quiz/components/fx/rand';
 import {BAND, CARD, cardLeft, cardWidth, FONT_DISPLAY, FONT_TEXT, H, IMG, labelSize, P, TINTS, W} from './design';
 import type {WyrLevel, WyrSegment} from '../christmas-wyr/timeline';
 import {choiceImagePath} from './images';
-import {BaubleBadge, darkGlass, FlakePaper, glassBase, LevelChip, Lights, SnowCap, spring} from './ui';
+import {BaubleBadge, darkGlass, FlakePaper, glassBase, Lights, SnowCap, spring, Watermark} from './ui';
 
 type QuestionSeg = Extract<WyrSegment, {kind: 'question'}>;
 
@@ -208,7 +208,7 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
       {thinkSec >= 3 && [3, 2, 1].map((k) => <Sfx key={k} file="tink.wav" from={Math.round(enterFrames + (thinkSec - k) * fps)} frames={14} volume={0.45} />)}
       <Sfx file="notif.wav" from={enterFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.5} />
 
-      <LevelChip name={level.name} accent={accent} />
+      <Watermark t={t} />
 
       {/* cards */}
       {q.options.map((opt, i) => {
@@ -282,9 +282,9 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
       <div style={{position: 'absolute', left: 96, top: 66, height: 84, padding: '0 38px', borderRadius: 42, display: 'flex', alignItems: 'center', fontFamily: FONT_TEXT, fontWeight: 700, fontSize: 44, color: '#fff', fontVariantNumeric: 'tabular-nums', ...darkGlass, ...rise(t, 0.1, 30)}}>
         {num} / {total}
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 258, display: 'flex', justifyContent: 'center', fontFamily: FONT_TEXT}}>
-        <div style={{position: 'relative', height: 92, borderRadius: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 56px', whiteSpace: 'nowrap', fontWeight: 700, color: '#fff', ...darkGlass, ...(pickT > 0 ? {background: `linear-gradient(180deg, ${P.gold}, ${P.goldDeep})`, color: '#3a1b00', transform: `scale(${0.94 + 0.06 * pickIn})`} : rise(t, 0.2, 30))}}>
-          <span style={{fontSize: pickT > 0 ? 54 : prompt.length > 26 ? 46 : 52, letterSpacing: -0.5}}>{pickT > 0 ? 'Comment your pick' : prompt}</span>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 244, display: 'flex', justifyContent: 'center', fontFamily: FONT_TEXT}}>
+        <div style={{position: 'relative', height: 118, borderRadius: 59, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 72px', whiteSpace: 'nowrap', fontWeight: 700, color: '#fff', ...darkGlass, ...(pickT > 0 ? {background: `linear-gradient(180deg, ${P.gold}, ${P.goldDeep})`, color: '#3a1b00', transform: `scale(${0.94 + 0.06 * pickIn})`} : rise(t, 0.2, 30))}}>
+          <span style={{fontSize: pickT > 0 ? 68 : prompt.length > 26 ? 58 : 66, letterSpacing: -0.5}}>{pickT > 0 ? 'Comment your pick' : prompt}</span>
         </div>
       </div>
 
