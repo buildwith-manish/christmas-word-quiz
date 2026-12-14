@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 import {buildWyrTimeline, WYR_FPS, type WyrEpisode} from '../christmas-wyr/timeline';
 import {EndScreen, HookScreen, LevelScreen, QuestionScreen} from './screens';
-import {P} from './design';
+import {commentCallIds, P} from './design';
 import {Wallpaper} from './ui';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
@@ -77,6 +77,7 @@ export const WyrIosEpisodeVideo: React.FC<{episode: WyrEpisode}> = ({episode}) =
     episode.questions.forEach((q, i) => m.set(q.id, i + 1));
     return m;
   }, [episode]);
+  const askComment = React.useMemo(() => commentCallIds(episode.questions), [episode]);
   const dimAt = React.useCallback(
     (frame: number): number => {
       const seg = timeline.segments.find((s) => frame >= s.from && frame < s.from + s.frames);
@@ -96,7 +97,7 @@ export const WyrIosEpisodeVideo: React.FC<{episode: WyrEpisode}> = ({episode}) =
           {seg.kind === 'level' && (
             <LevelScreen level={seg.level} levelNumber={seg.levelNumber} count={seg.count} frames={seg.frames} thinkSec={seg.level.thinkSec} />
           )}
-          {seg.kind === 'question' && <QuestionScreen seg={seg} num={indexOf.get(seg.q.id) ?? 0} total={questionTotal} />}
+          {seg.kind === 'question' && <QuestionScreen seg={seg} num={indexOf.get(seg.q.id) ?? 0} total={questionTotal} askComment={askComment.has(seg.q.id)} />}
           {seg.kind === 'end' && <EndScreen frames={seg.frames} />}
         </Sequence>
       ))}

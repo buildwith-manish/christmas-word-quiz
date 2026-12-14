@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import raw from '../../episodes/christmas-wyr.json';
 import {parseWyrEpisode} from '../christmas-wyr/timeline';
-import {bandHeight, CARD, cardLeft, cardWidth, GLYPH_EM, labelLines, labelSize, textWidth, W} from './design';
+import {commentCallIds, bandHeight, CARD, cardLeft, cardWidth, GLYPH_EM, labelLines, labelSize, textWidth, W} from './design';
 
 describe('card layout', () => {
   it('fills the canvas width exactly, margin to margin, for two and three cards', () => {
@@ -53,5 +53,17 @@ describe('bauble pop', () => {
   });
   it('lets the particles finish inside the pick phase (1.4 s)', () => {
     expect(POP_LIFE).toBeLessThanOrEqual(1.4);
+  });
+});
+
+describe('comment call', () => {
+  it('is kept to the first question of each level and the last question', () => {
+    const qs = parseWyrEpisode(raw).questions;
+    const ids = commentCallIds(qs);
+    const levels = new Set(qs.map((q) => q.level));
+    expect(ids.size).toBeLessThanOrEqual(levels.size + 1);
+    expect(ids.has(qs[0].id)).toBe(true);
+    expect(ids.has(qs[qs.length - 1].id)).toBe(true);
+    expect(ids.size).toBeLessThan(qs.length / 4);
   });
 });

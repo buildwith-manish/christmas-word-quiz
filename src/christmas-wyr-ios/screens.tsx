@@ -186,7 +186,7 @@ const TimerDial: React.FC<{remaining: number; elapsed: number; thinkSec: number;
   );
 };
 
-export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: number}> = ({seg, num, total}) => {
+export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: number; askComment: boolean}> = ({seg, num, total, askComment}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -299,8 +299,8 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
         {num} / {total}
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 244, display: 'flex', justifyContent: 'center', fontFamily: FONT_TEXT}}>
-        <div style={{position: 'relative', height: 118, borderRadius: 59, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 72px', whiteSpace: 'nowrap', fontWeight: 700, color: '#fff', ...darkGlass, ...(pickT > 0 ? {background: `linear-gradient(180deg, ${P.gold}, ${P.goldDeep})`, color: '#3a1b00', transform: `scale(${0.94 + 0.06 * pickIn})`} : rise(t, 0.2, 30))}}>
-          <span style={{fontSize: pickT > 0 ? 68 : prompt.length > 26 ? 58 : 66, letterSpacing: -0.5}}>{pickT > 0 ? 'Comment your pick' : prompt}</span>
+        <div style={{position: 'relative', height: 118, borderRadius: 59, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 72px', whiteSpace: 'nowrap', fontWeight: 700, color: '#fff', ...darkGlass, ...(pickT > 0 && askComment ? {background: `linear-gradient(180deg, ${P.gold}, ${P.goldDeep})`, color: '#3a1b00', transform: `scale(${0.94 + 0.06 * pickIn})`} : rise(t, 0.2, 30))}}>
+          <span style={{fontSize: pickT > 0 && askComment ? 68 : prompt.length > 26 ? 58 : 66, letterSpacing: -0.5}}>{pickT > 0 && askComment ? 'Comment your pick' : prompt}</span>
         </div>
       </div>
 

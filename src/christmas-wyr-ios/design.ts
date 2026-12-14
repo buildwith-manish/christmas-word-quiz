@@ -79,3 +79,20 @@ export const labelLines = (text: string, n: number): number => {
   }
   return lines;
 };
+
+/**
+ * Which questions end with the "Comment your pick" call: the first question of each level, and the last question.
+ * Showing it on all 50 would turn it into wallpaper, so it is kept to a few moments.
+ */
+export const commentCallIds = (questions: ReadonlyArray<{id: string; level: string}>): Set<string> => {
+  const ids = new Set<string>();
+  const seen = new Set<string>();
+  for (const q of questions) {
+    if (!seen.has(q.level)) {
+      seen.add(q.level);
+      ids.add(q.id);
+    }
+  }
+  if (questions.length > 0) ids.add(questions[questions.length - 1].id);
+  return ids;
+};
