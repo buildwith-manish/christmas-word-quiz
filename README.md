@@ -57,3 +57,7 @@ Only the iOS look and motion: frosted-glass cards, spring animations, glass-baub
 The top of every question screen has a centered picture slot (up to 1000x220 px). Put images in `public/` and list them in `src/christmas-wyr-ios/images.ts` (`DEFAULT_TOP_IMAGE` for all questions, `QUESTION_IMAGES` per question id).
 
 `npx remotion studio src/index.ts` then pick `ChristmasWYRiOS`, or `npm run render:ios`. In GitHub Actions use composition `ChristmasWYRiOS`. Fonts are the bundled Inter and Inter Display; no Apple logos, SF fonts or emoji.
+
+### Music
+
+`public/music/midday-december.mp3` ("Midday, December" — supplied by the channel owner; confirm it allows commercial / YouTube use) loops under the whole video and fades in/out at each loop boundary, same as the other formats' beds. Trimmed to 10778 frames (179.63s at 60 fps) and gain-matched to about -19 LUFS. `BED_FRAMES` and `MUSIC_BASE` in `src/christmas-wyr-ios/Episode.tsx` control the loop length and volume.

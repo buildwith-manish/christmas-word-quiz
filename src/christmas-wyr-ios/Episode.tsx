@@ -29,13 +29,13 @@ const useFonts = (): void => {
   }, [handle]);
 };
 
-const BED_SEC = 240;
+const BED_FRAMES = 10778; // midday-december.mp3, trimmed to a whole frame count at 60 fps (179.6333s)
 const MUSIC_BASE = 0.26;
 const smooth = (v: number): number => v * v * (3 - 2 * v);
 
-/** The original 4:00 music bed looped back to back, faded in and out. Volume is computed from the absolute frame. */
+/** The music bed looped back to back, faded in and out at each loop boundary. Volume is computed from the absolute frame. */
 const Music: React.FC<{totalFrames: number}> = ({totalFrames}) => {
-  const bed = BED_SEC * WYR_FPS;
+  const bed = BED_FRAMES;
   const loops = Math.max(1, Math.ceil(totalFrames / bed));
   return (
     <>
@@ -46,7 +46,7 @@ const Music: React.FC<{totalFrames: number}> = ({totalFrames}) => {
         return (
           <Sequence key={k} from={from} durationInFrames={dur} layout="none">
             <Audio
-              src={staticFile('music/christmas-bed.mp3')}
+              src={staticFile('music/midday-december.mp3')}
               volume={(f) => {
                 const abs = from + f;
                 const fin = Math.min(1, abs / (2 * WYR_FPS));
