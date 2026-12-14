@@ -1,10 +1,12 @@
 /**
- * The picture slot at the top of every question screen (centered, up to 1000x220 px, shown contained).
- * Put image files in public/ and list them here. `DEFAULT_TOP_IMAGE` shows on every question;
- * `QUESTION_IMAGES` overrides it per question id (e.g. q1: 'wyr/q1.png'). With neither set the slot stays empty.
+ * One picture per choice, shown inside its card above the text.
+ * Files live in public/wyr/ and are named <questionId>_<letter>.png (a, b, and c on the three-choice round):
+ * q1_a.png, q1_b.png, ... b1_a.png, b1_b.png, b1_c.png.
+ * There is no fallback: every choice needs its file before a render. Run `npm run check:images` to list what is missing.
  */
-export const DEFAULT_TOP_IMAGE: string | null = null;
+export const IMAGE_DIR = 'wyr';
 
-export const QUESTION_IMAGES: Record<string, string> = {};
+export const choiceImageFile = (questionId: string, index: number): string => `${questionId}_${String.fromCharCode(97 + index)}.png`;
 
-export const topImageFor = (questionId: string): string | null => QUESTION_IMAGES[questionId] ?? DEFAULT_TOP_IMAGE;
+/** Path relative to public/, ready for staticFile(). */
+export const choiceImagePath = (questionId: string, index: number): string => `${IMAGE_DIR}/${choiceImageFile(questionId, index)}`;

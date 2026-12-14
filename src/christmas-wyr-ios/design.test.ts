@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import raw from '../../episodes/christmas-wyr.json';
 import {parseWyrEpisode} from '../christmas-wyr/timeline';
-import {CARD, cardLeft, cardWidth, GLYPH_EM, labelSize, textWidth, W} from './design';
+import {bandHeight, CARD, cardLeft, cardWidth, GLYPH_EM, labelLines, labelSize, textWidth, W} from './design';
 
 describe('card layout', () => {
   it('fills the canvas width exactly, margin to margin, for two and three cards', () => {
@@ -27,6 +27,18 @@ describe('label sizing', () => {
   it('keeps labels readable on a 1440p frame (at least 80px)', () => {
     for (const q of parseWyrEpisode(raw).questions) {
       for (const opt of q.options) expect(labelSize(opt, q.options.length)).toBeGreaterThanOrEqual(80);
+    }
+  });
+});
+
+describe('image + text card', () => {
+  it('fits every label in the text band under the picture (at most two lines)', () => {
+    for (const q of parseWyrEpisode(raw).questions) {
+      for (const opt of q.options) {
+        const lines = labelLines(opt, q.options.length);
+        expect(lines, `${q.id}: "${opt}"`).toBeLessThanOrEqual(2);
+        expect(lines * labelSize(opt, q.options.length) * 1.04, `${q.id}: "${opt}"`).toBeLessThanOrEqual(bandHeight());
+      }
     }
   });
 });

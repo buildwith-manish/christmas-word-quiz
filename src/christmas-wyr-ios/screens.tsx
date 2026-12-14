@@ -1,9 +1,9 @@
 import React from 'react';
 import {Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp01, lerp} from '../quiz/components/fx/rand';
-import {CARD, cardLeft, cardWidth, FONT_DISPLAY, FONT_TEXT, H, labelSize, P, TINTS, W} from './design';
+import {BAND, CARD, cardLeft, cardWidth, FONT_DISPLAY, FONT_TEXT, H, IMG, labelSize, P, TINTS, W} from './design';
 import type {WyrLevel, WyrSegment} from '../christmas-wyr/timeline';
-import {topImageFor} from './images';
+import {choiceImagePath} from './images';
 import {BaubleBadge, darkGlass, FlakePaper, glassBase, LevelChip, Lights, SnowCap, spring} from './ui';
 
 type QuestionSeg = Extract<WyrSegment, {kind: 'question'}>;
@@ -200,7 +200,6 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
   const tickFrac = elapsed - Math.floor(elapsed);
   const tick = t > enterEnd && pickT === 0 ? Math.exp(-tickFrac * 10) * 0.07 : 0;
   const prompt = q.prompt ?? 'Would you rather';
-  const topImage = topImageFor(q.id);
 
   return (
     <div style={{position: 'absolute', inset: 0}}>
@@ -238,12 +237,30 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
             <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: '46%', background: 'linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0))'}} />
             <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: '40%', background: `radial-gradient(ellipse at 50% 120%, ${tints[i][0]}99, transparent 70%)`}} />
             <FlakePaper width={wCard} height={CARD.height} shift={t * 14} />
-            <Lights x0={70} x1={wCard - 70} y={44} sag={22} count={n === 3 ? 5 : 8} t={t} phase={i * 2} scale={0.8} />
-            <SnowCap width={wCard} seed={i + 3 + Math.round(n * 7)} />
-            <div style={{position: 'absolute', left: 0, right: 0, top: 190, display: 'flex', justifyContent: 'center'}}>
-              <BaubleBadge letter={String.fromCharCode(65 + i)} tint={tints[i]} size={n === 3 ? 140 : 170} swing={swing} />
+            {/* picture */}
+            <div
+              style={{
+                position: 'absolute',
+                left: IMG.inset,
+                right: IMG.inset,
+                top: IMG.inset,
+                height: IMG.height,
+                borderRadius: IMG.radius,
+                overflow: 'hidden',
+                boxShadow: `0 18px 40px rgba(0,0,0,0.35), inset 0 0 0 3px rgba(255,255,255,0.4)`,
+                background: 'rgba(5,10,23,0.5)',
+              }}
+            >
+              <Img src={staticFile(choiceImagePath(q.id, i))} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
+              <div style={{position: 'absolute', inset: 0, borderRadius: IMG.radius, boxShadow: 'inset 0 0 0 3px rgba(255,255,255,0.45), inset 0 -60px 80px -40px rgba(0,0,0,0.25)'}} />
             </div>
-            <div style={{position: 'absolute', left: 75, right: 75, top: 390, bottom: 60, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            <Lights x0={70} x1={wCard - 70} y={IMG.inset + 14} sag={22} count={n === 3 ? 5 : 8} t={t} phase={i * 2} scale={0.8} />
+            <SnowCap width={wCard} seed={i + 3 + Math.round(n * 7)} />
+            <div style={{position: 'absolute', left: IMG.inset + 14, top: IMG.inset + 80}}>
+              <BaubleBadge letter={String.fromCharCode(65 + i)} tint={tints[i]} size={n === 3 ? 124 : 150} swing={swing} />
+            </div>
+            {/* text band */}
+            <div style={{position: 'absolute', left: 75, right: 75, top: BAND.top, bottom: BAND.pad, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <CardLabel text={opt} n={n} />
             </div>
           </div>
@@ -261,15 +278,10 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
         );
       })}
 
-      {/* top band: counter, level, your image, then the prompt that turns into the comment call */}
+      {/* top band: counter, level, then the prompt that turns into the comment call */}
       <div style={{position: 'absolute', left: 96, top: 66, height: 84, padding: '0 38px', borderRadius: 42, display: 'flex', alignItems: 'center', fontFamily: FONT_TEXT, fontWeight: 700, fontSize: 44, color: '#fff', fontVariantNumeric: 'tabular-nums', ...darkGlass, ...rise(t, 0.1, 30)}}>
         {num} / {total}
       </div>
-      {topImage && (
-        <div style={{position: 'absolute', left: W / 2 - 500, top: 24, width: 1000, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', ...rise(t, 0.15, 40)}}>
-          <Img src={staticFile(topImage)} style={{maxWidth: '100%', maxHeight: '100%', objectFit: 'contain'}} />
-        </div>
-      )}
       <div style={{position: 'absolute', left: 0, right: 0, top: 258, display: 'flex', justifyContent: 'center', fontFamily: FONT_TEXT}}>
         <div style={{position: 'relative', height: 92, borderRadius: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 56px', whiteSpace: 'nowrap', fontWeight: 700, color: '#fff', ...darkGlass, ...(pickT > 0 ? {background: `linear-gradient(180deg, ${P.gold}, ${P.goldDeep})`, color: '#3a1b00', transform: `scale(${0.94 + 0.06 * pickIn})`} : rise(t, 0.2, 30))}}>
           <span style={{fontSize: pickT > 0 ? 54 : prompt.length > 26 ? 46 : 52, letterSpacing: -0.5}}>{pickT > 0 ? 'Comment your pick' : prompt}</span>
