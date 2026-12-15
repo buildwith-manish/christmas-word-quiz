@@ -18,8 +18,8 @@ export interface ThumbnailProps {
 
 export const THUMB_DEFAULTS: ThumbnailProps = {
   heading: 'GUESS THE WORD',
-  clueA: 'christmas/thumb/r06_a_sticker.png',
-  clueB: 'christmas/thumb/r06_b_sticker.png',
+  clueA: 'christmas/thumb/r35_a_sticker.png',
+  clueB: 'christmas/thumb/r35_b_sticker.png',
 };
 
 const CYAN = '#2BDCFF';
