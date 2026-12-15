@@ -4,14 +4,10 @@ import {clamp01, lerp} from '../quiz/components/fx/rand';
 import {BAND, CARD, cardLeft, cardWidth, FONT_DISPLAY, FONT_TEXT, H, IMG, labelSize, P, TINTS, W} from './design';
 import type {WyrLevel, WyrSegment} from '../christmas-wyr/timeline';
 import {choiceImagePath} from './images';
-import {cardPose, crackerLean} from './cracker';
-import {bangCenter, CrackerBang, CrackerRibbons} from './cracker-fx';
 import {BaubleBadge, darkGlass, FlakePaper, glassBase, baubleScale, BaublePop, Lights, SnowCap, spring, Watermark} from './ui';
 
 /** Seconds between one bauble popping and the next. */
 const POP_STAGGER = 0.06;
-/** Length of the ribbon-strain sound (cracker-strain.wav), seconds. It rises to its peak at the very end. */
-const STRAIN_SEC = 3.4;
 
 type QuestionSeg = Extract<WyrSegment, {kind: 'question'}>;
 
@@ -207,19 +203,14 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
   const tickFrac = elapsed - Math.floor(elapsed);
   const tick = t > enterEnd && pickT === 0 ? Math.exp(-tickFrac * 10) * 0.07 : 0;
   const prompt = q.prompt ?? 'Would you rather';
-  /** Strain on the ribbon: builds with the timer, released by the bang. */
-  const lean = crackerLean(elapsed, thinkSec, pickT);
-  const strainFrames = Math.min(Math.round(STRAIN_SEC * fps), thinkFrames);
 
   return (
     <div style={{position: 'absolute', inset: 0}}>
       <Sfx file="swoosh-soft.wav" from={0} frames={40} volume={0.4} />
       {[0, 1, 2].slice(0, n).map((i) => <Sfx key={i} file="pop.wav" from={Math.round((0.2 + i * 0.07) * fps)} frames={20} volume={0.25} />)}
       {thinkSec >= 3 && [3, 2, 1].map((k) => <Sfx key={k} file="tink.wav" from={Math.round(enterFrames + (thinkSec - k) * fps)} frames={14} volume={0.45} />)}
-      <Sfx file="cracker-strain.wav" from={enterFrames + thinkFrames - strainFrames} frames={strainFrames} volume={0.2} />
-      <Sfx file="cracker-bang.wav" from={enterFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.85} />
-      {q.options.map((_, i) => <Sfx key={`bp${i}`} file="pop.wav" from={enterFrames + thinkFrames + Math.round(i * POP_STAGGER * fps)} frames={20} volume={0.4} />)}
-      <Sfx file="notif.wav" from={enterFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.35} />
+      {q.options.map((_, i) => <Sfx key={`bp${i}`} file="pop.wav" from={enterFrames + thinkFrames + Math.round(i * POP_STAGGER * fps)} frames={20} volume={0.55} />)}
+      <Sfx file="notif.wav" from={enterFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.5} />
 
       <Watermark t={t} />
 
@@ -228,10 +219,8 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
         const enter = spring(t, i * 0.07, 0.7, 0.1);
         const left = cardLeft(i, n);
         const wCard = cardWidth(n);
-        // the ribbon pulls the cards apart as the timer runs; tilt is about the bottom center, so the tops move apart
-        const pose = cardPose(i, n, lean);
-        const tremble = pickT <= 0 ? Math.sin(t * 46 + i * 2.1) * 0.14 * lean * lean : 0;
-        const pivot = CARD.height / 2;
+        const float = enter >= 1 ? Math.sin(t * 1.5 + i * 1.7) * 7 : 0;
+        const press = pickT > 0 ? 1 - 0.018 * Math.sin(Math.min(pickT, 0.5) * Math.PI) : 1;
         const swing = Math.sin(t * 1.6 + i * 1.3) * 5;
         return (
           <div
@@ -243,7 +232,7 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
               width: wCard,
               height: CARD.height,
               borderRadius: CARD.radius,
-              transform: `translateX(${pose.dx}px) translateY(${(1 - enter) * 420}px) translateY(${pivot}px) rotate(${pose.deg + tremble}deg) translateY(${-pivot}px) scale(${0.9 + 0.1 * clamp01(enter)})`,
+              transform: `translateY(${(1 - enter) * 420 + float}px) scale(${(0.9 + 0.1 * clamp01(enter)) * press})`,
               opacity: clamp01(enter * 2.2),
               ...glassBase(`linear-gradient(170deg, ${tints[i][0]}C4, ${tints[i][1]}9C)`, 0.45),
               overflow: 'hidden',
@@ -283,10 +272,6 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
           </div>
         );
       })}
-
-      {/* the cracker: a ribbon joins the cards and tightens with the timer, then snaps at the reveal */}
-      <CrackerRibbons n={n} t={t} enterEnd={enterEnd} lean={lean} pickT={pickT} />
-      <CrackerBang centers={Array.from({length: n - 1}, (_, j) => bangCenter(j, n))} pickT={pickT} />
 
       {/* the baubles pop at the reveal: ring, then shards and glitter falling */}
       {q.options.map((_, i) => {

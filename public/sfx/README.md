@@ -8,4 +8,3 @@
 The scene currently uses only the Kenney files. The synthesized set is kept as an alternative.
 
 | notif, tink, taptic, swoosh-soft, success | Synthesized by `scripts/synth_ios_sfx.py` (iOS-style glass notes, picker tick, haptic thud, sent sweep, pay-style ding) | Original |
-| cracker-bang, cracker-strain | Synthesized by `scripts/synth_cracker_sfx.py` (Christmas-cracker snap and rising ribbon strain, used by the Would You Rather question screen) | Original |
