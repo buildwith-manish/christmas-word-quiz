@@ -21,6 +21,21 @@
       "crf": 17,
       "x264Preset": "slow",
       "audioBitrate": "320k"
+    },
+    "rebus-preview": {
+      "profile": "draft",
+      "scale": 0.3334,
+      "crf": 30,
+      "x264Preset": "veryfast",
+      "audioBitrate": "96k"
+    },
+    "rebus-final-1440": {
+      "profile": "final",
+      "scale": 1.3334,
+      "crf": 16,
+      "x264Preset": "slow",
+      "audioBitrate": "320k"
     }
-  }
+  },
+  "rebus_note": "ChristmasRebus compositions are authored at 1920x1080 (Shorts 1080x1920). rebus-preview (scale 0.3334) = 640x360 on ChristmasRebusPreview (30 fps); rebus-final-1440 (scale 1.3334) = 2560x1440 on ChristmasRebus (60 fps)."
 }

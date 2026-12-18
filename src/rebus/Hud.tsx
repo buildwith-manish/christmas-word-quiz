@@ -4,7 +4,7 @@ import {Ornament} from './Ornament';
 import {layoutFor} from './layout';
 import {lerp, textSpring} from './motion';
 import {RB, UI} from './theme';
-import {SEGMENTS, segmentIndexAt} from './timeline';
+import {segmentIndexAt, type Segment} from './timeline';
 import {REBUS} from '../data/rebus';
 
 const TOTAL_Q = REBUS.length;
@@ -13,19 +13,19 @@ const TOTAL_Q = REBUS.length;
  * Persistent top bar: level badge (left) and the "7 / 45" counter pill with a thin progress ring (right).
  * Lives at the root so it carries across questions instead of re-entering every time.
  */
-export const Hud: React.FC = () => {
+export const Hud: React.FC<{segments: readonly Segment[]}> = ({segments}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const L = layoutFor(width, height);
-  const segs = SEGMENTS.segments;
-  const i = segmentIndexAt(frame, segs);
+  const segs = segments;
+  const i = segmentIndexAt(frame / fps, segs);
   const seg = segs[i];
   if (seg.kind !== 'question') return null;
-  const t = (frame - seg.from) / fps;
+  const t = frame / fps - seg.from;
   const prev = segs[i - 1];
   const next = segs[i + 1];
   const vIn = prev && prev.kind === 'question' ? 1 : textSpring(t, 0.05, 0.5);
-  const vOut = next && next.kind === 'question' ? 0 : textSpring(t, seg.dur / fps - 0.8, 0.5);
+  const vOut = next && next.kind === 'question' ? 0 : textSpring(t, seg.dur - 0.8, 0.5);
   const vis = vIn * (1 - vOut);
   const id = seg.q.id;
   const ringP = lerp((id - 1) / TOTAL_Q, id / TOTAL_Q, textSpring(t, 0.2, 0.75));

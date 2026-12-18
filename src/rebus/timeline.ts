@@ -22,34 +22,45 @@ export const COUNT_END = Q.countStart + Q.countSec;
 
 export type LevelDef = (typeof LEVELS)[number];
 
+/** All times are in seconds, so the same timeline serves the 60 fps video and the 30 fps preview. */
 export type Segment =
   | {kind: 'intro'; from: number; dur: number}
   | {kind: 'outro'; from: number; dur: number}
   | {kind: 'level'; from: number; dur: number; level: LevelDef}
   | {kind: 'question'; from: number; dur: number; q: RebusQuestion; level: LevelDef};
 
-export const buildSegments = (fps: number = REBUS_FPS): {segments: Segment[]; total: number} => {
+export interface TimelineOptions {
+  /** First and last question id to include (default all 45). */
+  first?: number;
+  last?: number;
+  intro?: boolean;
+  outro?: boolean;
+}
+
+export const buildSegments = (opts: TimelineOptions = {}): {segments: Segment[]; total: number} => {
+  const {first = 1, last = REBUS.length, intro = true, outro = true} = opts;
   const segments: Segment[] = [];
   let at = 0;
-  const push = (seg: {kind: Segment['kind']} & Record<string, unknown>, sec: number) => {
-    const dur = Math.round(sec * fps);
+  const push = (seg: {kind: Segment['kind']} & Record<string, unknown>, dur: number) => {
     segments.push({...seg, from: at, dur} as Segment);
     at += dur;
   };
-  push({kind: 'intro'}, TIMING.intro);
+  if (intro) push({kind: 'intro'}, TIMING.intro);
   for (const level of LEVELS) {
+    const qs = REBUS.filter((r) => r.level === level.key && r.id >= first && r.id <= last);
+    if (!qs.length) continue;
     push({kind: 'level', level}, TIMING.level);
-    for (const q of REBUS.filter((r) => r.level === level.key)) push({kind: 'question', q, level}, TIMING.question);
+    for (const q of qs) push({kind: 'question', q, level}, TIMING.question);
   }
-  push({kind: 'outro'}, TIMING.outro);
+  if (outro) push({kind: 'outro'}, TIMING.outro);
   return {segments, total: at};
 };
 
-export const SEGMENTS = buildSegments();
-export const TOTAL_FRAMES = SEGMENTS.total;
+export const FULL = buildSegments();
+export const TOTAL_SEC = FULL.total;
 
-/** Index of the segment containing `frame`. */
-export const segmentIndexAt = (frame: number, segments: readonly Segment[] = SEGMENTS.segments): number => {
-  for (let i = segments.length - 1; i >= 0; i--) if (frame >= segments[i].from) return i;
+/** Index of the segment containing second `t`. */
+export const segmentIndexAt = (t: number, segments: readonly Segment[]): number => {
+  for (let i = segments.length - 1; i >= 0; i--) if (t >= segments[i].from - 1e-6) return i;
   return 0;
 };
