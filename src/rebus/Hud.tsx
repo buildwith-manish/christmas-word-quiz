@@ -1,0 +1,68 @@
+import React from 'react';
+import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {Ornament} from './Ornament';
+import {layoutFor} from './layout';
+import {lerp, textSpring} from './motion';
+import {RB, UI} from './theme';
+import {SEGMENTS, segmentIndexAt} from './timeline';
+import {REBUS} from '../data/rebus';
+
+const TOTAL_Q = REBUS.length;
+
+/**
+ * Persistent top bar: level badge (left) and the "7 / 45" counter pill with a thin progress ring (right).
+ * Lives at the root so it carries across questions instead of re-entering every time.
+ */
+export const Hud: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps, width, height} = useVideoConfig();
+  const L = layoutFor(width, height);
+  const segs = SEGMENTS.segments;
+  const i = segmentIndexAt(frame, segs);
+  const seg = segs[i];
+  if (seg.kind !== 'question') return null;
+  const t = (frame - seg.from) / fps;
+  const prev = segs[i - 1];
+  const next = segs[i + 1];
+  const vIn = prev && prev.kind === 'question' ? 1 : textSpring(t, 0.05, 0.5);
+  const vOut = next && next.kind === 'question' ? 0 : textSpring(t, seg.dur / fps - 0.8, 0.5);
+  const vis = vIn * (1 - vOut);
+  const id = seg.q.id;
+  const ringP = lerp((id - 1) / TOTAL_Q, id / TOTAL_Q, textSpring(t, 0.2, 0.75));
+  const numP = textSpring(t, 0.12, 0.45);
+  const k = L.portrait ? 0.92 : 1;
+  const R = 26;
+  const C = 2 * Math.PI * R;
+  const pill: React.CSSProperties = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 16,
+    height: 84 * k,
+    padding: `0 ${28 * k}px 0 ${14 * k}px`,
+    borderRadius: 42 * k,
+    background: 'rgba(7,31,25,0.62)',
+    boxShadow: 'inset 0 0 0 2px rgba(242,195,90,0.55), 0 14px 34px rgba(0,0,0,0.3)',
+    backdropFilter: 'blur(14px)',
+    fontFamily: UI,
+    color: RB.cream,
+  };
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width, height, opacity: vis, transform: `translateY(${(1 - vis) * -22}px)`}}>
+      <div style={{position: 'absolute', left: L.hudPad, top: L.hudTop, ...pill, paddingLeft: 18 * k}}>
+        <Ornament kind={seg.level.ornament} size={44 * k} />
+        <span style={{fontWeight: 600, fontSize: 34 * k, letterSpacing: '0.01em'}}>{seg.level.title}</span>
+      </div>
+      <div style={{position: 'absolute', right: L.hudPad, top: L.hudTop, ...pill}}>
+        <svg width={64 * k} height={64 * k} viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r={R} fill="none" stroke="rgba(255,241,214,0.2)" strokeWidth="4" />
+          <circle cx="32" cy="32" r={R} fill="none" stroke={RB.gold} strokeWidth="4" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - ringP)} transform="rotate(-90 32 32)" />
+          <circle cx="32" cy="32" r="5" fill={RB.gold} opacity="0.9" />
+        </svg>
+        <span style={{fontWeight: 600, fontSize: 38 * k, fontVariantNumeric: 'tabular-nums', letterSpacing: '0.01em'}}>
+          <span style={{display: 'inline-block', opacity: numP, transform: `translateY(${(1 - numP) * 14}px)`, filter: numP < 0.99 ? `blur(${(1 - numP) * 6}px)` : undefined}}>{id}</span>
+          <span style={{opacity: 0.7}}> / {TOTAL_Q}</span>
+        </span>
+      </div>
+    </div>
+  );
+};
