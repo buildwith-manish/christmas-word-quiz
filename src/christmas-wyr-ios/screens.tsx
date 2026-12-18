@@ -2,14 +2,15 @@ import React from 'react';
 import {Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp01, lerp} from '../quiz/components/fx/rand';
 import {BAND, CARD, cardLeft, cardWidth, FONT_DISPLAY, FONT_TEXT, H, IMG, labelSize, P, TINTS, W} from './design';
-import type {WyrLevel, WyrSegment} from '../christmas-wyr/timeline';
+import type {WyrLevel} from '../christmas-wyr/timeline';
+import type {WyrIosSegment} from './timeline';
 import {choiceImagePath} from './images';
 import {BaubleBadge, darkGlass, FlakePaper, glassBase, baubleScale, BaublePop, Lights, SnowCap, spring, Watermark} from './ui';
 
 /** Seconds between one bauble popping and the next. */
 const POP_STAGGER = 0.06;
 
-type QuestionSeg = Extract<WyrSegment, {kind: 'question'}>;
+type QuestionSeg = Extract<WyrIosSegment, {kind: 'question'}>;
 
 const Sfx: React.FC<{file: string; from: number; frames: number; volume?: number}> = ({file, from, frames, volume = 0.5}) => (
   <Sequence from={from} durationInFrames={frames} layout="none">
@@ -190,27 +191,28 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const {q, level, enterFrames, thinkFrames, thinkSec} = seg;
+  const {q, level, introFrames, thinkFrames, thinkSec} = seg;
   const n = q.options.length;
   const tints = TINTS[n];
   const accent = level.accent;
-  const enterEnd = enterFrames / fps;
-  const thinkEnd = (enterFrames + thinkFrames) / fps;
-  const elapsed = clamp01((t - enterEnd) / thinkSec) * thinkSec;
+  // The timer dial stays at full (paused) for the whole intro voiceover clip, and starts counting down the instant it ends.
+  const introEnd = introFrames / fps;
+  const thinkEnd = (introFrames + thinkFrames) / fps;
+  const elapsed = clamp01((t - introEnd) / thinkSec) * thinkSec;
   const remaining = Math.max(0, thinkSec - elapsed);
   const pickT = Math.max(0, t - thinkEnd);
   const pickIn = spring(pickT, 0, 0.55, 0.18);
   const tickFrac = elapsed - Math.floor(elapsed);
-  const tick = t > enterEnd && pickT === 0 ? Math.exp(-tickFrac * 10) * 0.07 : 0;
+  const tick = t > introEnd && pickT === 0 ? Math.exp(-tickFrac * 10) * 0.07 : 0;
   const prompt = q.prompt ?? 'Would you rather';
 
   return (
     <div style={{position: 'absolute', inset: 0}}>
       <Sfx file="swoosh-soft.wav" from={0} frames={40} volume={0.4} />
       {[0, 1, 2].slice(0, n).map((i) => <Sfx key={i} file="pop.wav" from={Math.round((0.2 + i * 0.07) * fps)} frames={20} volume={0.25} />)}
-      {thinkSec >= 3 && [3, 2, 1].map((k) => <Sfx key={k} file="tink.wav" from={Math.round(enterFrames + (thinkSec - k) * fps)} frames={14} volume={0.45} />)}
-      {q.options.map((_, i) => <Sfx key={`bp${i}`} file="pop.wav" from={enterFrames + thinkFrames + Math.round(i * POP_STAGGER * fps)} frames={20} volume={0.55} />)}
-      <Sfx file="notif.wav" from={enterFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.5} />
+      {thinkSec >= 3 && [3, 2, 1].map((k) => <Sfx key={k} file="tink.wav" from={Math.round(introFrames + (thinkSec - k) * fps)} frames={14} volume={0.45} />)}
+      {q.options.map((_, i) => <Sfx key={`bp${i}`} file="pop.wav" from={introFrames + thinkFrames + Math.round(i * POP_STAGGER * fps)} frames={20} volume={0.55} />)}
+      <Sfx file="notif.wav" from={introFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.5} />
 
       <Watermark t={t} />
 

@@ -33,6 +33,15 @@
     "bonusThinkSec": 4.5,
     "endSec": 6
   },
+  "voice": {
+    "hook": 6.687,
+    "end": 6.06,
+    "levels": {
+      "cozy": 4.624,
+      "snow": 4.624,
+      "impossible": 4.937
+    }
+  },
   "questions": [
     {
       "id": "q1",
@@ -40,7 +49,11 @@
       "options": [
         "Real tree",
         "Fake tree"
-      ]
+      ],
+      "voice": {
+        "intro": 4.885,
+        "punchline": 4.232
+      }
     },
     {
       "id": "q2",
@@ -49,7 +62,11 @@
       "options": [
         "Home Alone",
         "Elf"
-      ]
+      ],
+      "voice": {
+        "intro": 2.56,
+        "punchline": 3.683
+      }
     },
     {
       "id": "q3",
@@ -57,7 +74,11 @@
       "options": [
         "Hot cocoa",
         "Eggnog"
-      ]
+      ],
+      "voice": {
+        "intro": 5.93,
+        "punchline": 3.344
+      }
     },
     {
       "id": "q4",
@@ -66,7 +87,11 @@
       "options": [
         "Okay",
         "Never"
-      ]
+      ],
+      "voice": {
+        "intro": 5.982,
+        "punchline": 3.553
+      }
     },
     {
       "id": "q5",
@@ -74,7 +99,11 @@
       "options": [
         "White lights",
         "Colored lights"
-      ]
+      ],
+      "voice": {
+        "intro": 3.344,
+        "punchline": 2.586
+      }
     },
     {
       "id": "q6",
@@ -82,7 +111,11 @@
       "options": [
         "Turkey",
         "Ham"
-      ]
+      ],
+      "voice": {
+        "intro": 4.206,
+        "punchline": 3.788
+      }
     },
     {
       "id": "q7",
@@ -90,7 +123,11 @@
       "options": [
         "Sugar cookies",
         "Chocolate chip"
-      ]
+      ],
+      "voice": {
+        "intro": 4.075,
+        "punchline": 2.456
+      }
     },
     {
       "id": "q8",
@@ -99,7 +136,11 @@
       "options": [
         "Christmas Eve",
         "Christmas morning"
-      ]
+      ],
+      "voice": {
+        "intro": 5.042,
+        "punchline": 2.482
+      }
     },
     {
       "id": "b1",
@@ -110,7 +151,11 @@
         "Stocking",
         "Gift box",
         "Gift bag"
-      ]
+      ],
+      "voice": {
+        "intro": 6.06,
+        "punchline": 2.429
+      }
     },
     {
       "id": "q9",
@@ -118,7 +163,11 @@
       "options": [
         "Gingerbread",
         "Candy canes"
-      ]
+      ],
+      "voice": {
+        "intro": 3.396,
+        "punchline": 2.22
+      }
     },
     {
       "id": "q10",
@@ -126,7 +175,11 @@
       "options": [
         "Fireplace",
         "Fuzzy blanket"
-      ]
+      ],
+      "voice": {
+        "intro": 4.467,
+        "punchline": 1.933
+      }
     },
     {
       "id": "q11",
@@ -134,7 +187,11 @@
       "options": [
         "Pumpkin pie",
         "Apple pie"
-      ]
+      ],
+      "voice": {
+        "intro": 3.291,
+        "punchline": 2.769
+      }
     },
     {
       "id": "q12",
@@ -143,7 +200,11 @@
       "options": [
         "Go all out",
         "Keep it simple"
-      ]
+      ],
+      "voice": {
+        "intro": 4.336,
+        "punchline": 2.325
+      }
     },
     {
       "id": "q13",
@@ -151,7 +212,11 @@
       "options": [
         "Christmas morning chaos",
         "Christmas night calm"
-      ]
+      ],
+      "voice": {
+        "intro": 3.866,
+        "punchline": 2.247
+      }
     },
     {
       "id": "q14",
@@ -159,7 +224,11 @@
       "options": [
         "Open 1 gift now",
         "Wait for 2 on Christmas morning"
-      ]
+      ],
+      "voice": {
+        "intro": 5.93,
+        "punchline": 2.482
+      }
     },
     {
       "id": "q15",
@@ -167,7 +236,11 @@
       "options": [
         "Socks",
         "A gift card"
-      ]
+      ],
+      "voice": {
+        "intro": 2.769,
+        "punchline": 2.847
+      }
     },
     {
       "id": "b2",
@@ -177,7 +250,11 @@
       "options": [
         "Sour milk",
         "Burnt cookies"
-      ]
+      ],
+      "voice": {
+        "intro": 6.87,
+        "punchline": 2.429
+      }
     },
     {
       "id": "q16",
@@ -185,7 +262,11 @@
       "options": [
         "Snowball fight",
         "Building a snowman"
-      ]
+      ],
+      "voice": {
+        "intro": 4.153,
+        "punchline": 2.377
+      }
     },
     {
       "id": "q17",
@@ -193,15 +274,23 @@
       "options": [
         "Sledding",
         "Ice skating"
-      ]
+      ],
+      "voice": {
+        "intro": 4.728,
+        "punchline": 2.717
+      }
     },
     {
       "id": "q18",
       "level": "snow",
       "options": [
         "White Christmas",
-        "75° and sunny"
-      ]
+        "75\u00b0 and sunny"
+      ],
+      "voice": {
+        "intro": 4.833,
+        "punchline": 2.612
+      }
     },
     {
       "id": "q19",
@@ -209,7 +298,11 @@
       "options": [
         "Shoveling snow",
         "Scraping ice off the car"
-      ]
+      ],
+      "voice": {
+        "intro": 4.362,
+        "punchline": 2.299
+      }
     },
     {
       "id": "q20",
@@ -217,7 +310,11 @@
       "options": [
         "Snow day off",
         "Extra week of vacation"
-      ]
+      ],
+      "voice": {
+        "intro": 4.493,
+        "punchline": 2.325
+      }
     },
     {
       "id": "q21",
@@ -226,7 +323,11 @@
       "options": [
         "In the face",
         "Down your back"
-      ]
+      ],
+      "voice": {
+        "intro": 5.198,
+        "punchline": 2.691
+      }
     },
     {
       "id": "q22",
@@ -235,7 +336,11 @@
       "options": [
         "Fun",
         "Creepy"
-      ]
+      ],
+      "voice": {
+        "intro": 4.519,
+        "punchline": 2.09
+      }
     },
     {
       "id": "q23",
@@ -243,7 +348,11 @@
       "options": [
         "Travel for Christmas",
         "Stay home"
-      ]
+      ],
+      "voice": {
+        "intro": 3.396,
+        "punchline": 2.482
+      }
     },
     {
       "id": "b3",
@@ -253,7 +362,11 @@
       "options": [
         "Elf",
         "Reindeer"
-      ]
+      ],
+      "voice": {
+        "intro": 4.31,
+        "punchline": 3.135
+      }
     },
     {
       "id": "q24",
@@ -261,7 +374,11 @@
       "options": [
         "Matching family pajamas",
         "Ugly sweaters"
-      ]
+      ],
+      "voice": {
+        "intro": 3.762,
+        "punchline": 3.788
+      }
     },
     {
       "id": "q25",
@@ -269,7 +386,11 @@
       "options": [
         "Dunk cookies in milk",
         "Eat them plain"
-      ]
+      ],
+      "voice": {
+        "intro": 3.997,
+        "punchline": 2.978
+      }
     },
     {
       "id": "q26",
@@ -277,7 +398,11 @@
       "options": [
         "Christmas movie marathon",
         "Board games"
-      ]
+      ],
+      "voice": {
+        "intro": 3.892,
+        "punchline": 2.612
+      }
     },
     {
       "id": "q27",
@@ -286,7 +411,11 @@
       "options": [
         "Day after Thanksgiving",
         "Wait until December"
-      ]
+      ],
+      "voice": {
+        "intro": 5.277,
+        "punchline": 2.09
+      }
     },
     {
       "id": "q28",
@@ -294,7 +423,11 @@
       "options": [
         "Shop in stores",
         "Shop online"
-      ]
+      ],
+      "voice": {
+        "intro": 4.258,
+        "punchline": 2.743
+      }
     },
     {
       "id": "q29",
@@ -302,7 +435,11 @@
       "options": [
         "Host the party",
         "Be a guest"
-      ]
+      ],
+      "voice": {
+        "intro": 4.075,
+        "punchline": 3.082
+      }
     },
     {
       "id": "q30",
@@ -310,7 +447,11 @@
       "options": [
         "Open gifts slowly",
         "Rip the paper"
-      ]
+      ],
+      "voice": {
+        "intro": 3.997,
+        "punchline": 3.109
+      }
     },
     {
       "id": "b4",
@@ -320,7 +461,11 @@
       "options": [
         "His beard",
         "His red suit"
-      ]
+      ],
+      "voice": {
+        "intro": 5.198,
+        "punchline": 2.743
+      }
     },
     {
       "id": "q31",
@@ -328,7 +473,11 @@
       "options": [
         "No presents",
         "No Christmas dinner"
-      ]
+      ],
+      "voice": {
+        "intro": 5.068,
+        "punchline": 2.873
+      }
     },
     {
       "id": "q32",
@@ -336,7 +485,11 @@
       "options": [
         "No tree",
         "No lights"
-      ]
+      ],
+      "voice": {
+        "intro": 2.978,
+        "punchline": 1.829
+      }
     },
     {
       "id": "q33",
@@ -344,7 +497,11 @@
       "options": [
         "Wrap 1,000 gifts",
         "Bake 1,000 cookies"
-      ]
+      ],
+      "voice": {
+        "intro": 6.635,
+        "punchline": 2.717
+      }
     },
     {
       "id": "q34",
@@ -352,7 +509,11 @@
       "options": [
         "Snow all year",
         "Christmas lights all year"
-      ]
+      ],
+      "voice": {
+        "intro": 5.016,
+        "punchline": 1.933
+      }
     },
     {
       "id": "q35",
@@ -360,7 +521,11 @@
       "options": [
         "One huge gift",
         "Ten small ones"
-      ]
+      ],
+      "voice": {
+        "intro": 4.728,
+        "punchline": 2.142
+      }
     },
     {
       "id": "q36",
@@ -368,7 +533,11 @@
       "options": [
         "Wrap gifts all night",
         "Ship everything late"
-      ]
+      ],
+      "voice": {
+        "intro": 4.963,
+        "punchline": 2.638
+      }
     },
     {
       "id": "q37",
@@ -376,7 +545,11 @@
       "options": [
         "Christmas monthly",
         "Mega Christmas every 5 years"
-      ]
+      ],
+      "voice": {
+        "intro": 6.008,
+        "punchline": 2.299
+      }
     },
     {
       "id": "q38",
@@ -384,7 +557,11 @@
       "options": [
         "See all your gifts early",
         "Wait until New Year's"
-      ]
+      ],
+      "voice": {
+        "intro": 3.736,
+        "punchline": 2.821
+      }
     },
     {
       "id": "q39",
@@ -393,7 +570,11 @@
       "options": [
         "Leftovers for a week",
         "Never again"
-      ]
+      ],
+      "voice": {
+        "intro": 4.206,
+        "punchline": 2.847
+      }
     },
     {
       "id": "q40",
@@ -402,7 +583,11 @@
       "options": [
         "No phone",
         "No dessert"
-      ]
+      ],
+      "voice": {
+        "intro": 4.519,
+        "punchline": 2.325
+      }
     },
     {
       "id": "q41",
@@ -410,7 +595,11 @@
       "options": [
         "No Christmas music",
         "No Christmas movies"
-      ]
+      ],
+      "voice": {
+        "intro": 4.18,
+        "punchline": 1.959
+      }
     },
     {
       "id": "q42",
@@ -419,7 +608,11 @@
       "options": [
         "All sweet",
         "All savory"
-      ]
+      ],
+      "voice": {
+        "intro": 3.971,
+        "punchline": 2.273
+      }
     },
     {
       "id": "q43",
@@ -427,7 +620,11 @@
       "options": [
         "Relatives stay a week",
         "Spend Christmas alone"
-      ]
+      ],
+      "voice": {
+        "intro": 6.06,
+        "punchline": 2.194
+      }
     },
     {
       "id": "q44",
@@ -435,7 +632,11 @@
       "options": [
         "Never get another gift",
         "Never give another gift"
-      ]
+      ],
+      "voice": {
+        "intro": 4.571,
+        "punchline": 2.247
+      }
     },
     {
       "id": "q45",
@@ -443,7 +644,11 @@
       "options": [
         "Snowed-in cabin",
         "Crowded airport"
-      ]
+      ],
+      "voice": {
+        "intro": 3.84,
+        "punchline": 2.586
+      }
     },
     {
       "id": "b5",
@@ -453,7 +658,11 @@
       "options": [
         "Naughty list with gifts",
         "Nice list without them"
-      ]
+      ],
+      "voice": {
+        "intro": 4.728,
+        "punchline": 3.082
+      }
     }
   ]
 }

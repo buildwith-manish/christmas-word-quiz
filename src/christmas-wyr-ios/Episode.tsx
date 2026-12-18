@@ -1,9 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, cancelRender, continueRender, delayRender, staticFile} from 'remotion';
-import {buildWyrTimeline, WYR_FPS, type WyrEpisode} from '../christmas-wyr/timeline';
+import type {WyrEpisode} from '../christmas-wyr/timeline';
+import {buildWyrIosTimeline, WYR_IOS_FPS, type WyrVoice} from './timeline';
 import {EndScreen, HookScreen, LevelScreen, QuestionScreen} from './screens';
 import {commentCallIds, P} from './design';
 import {Wallpaper} from './ui';
+import {duckAmountAt, VoiceTrack} from './voice';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 /** Loads Inter and Inter Display from public/ before the first frame is taken. */
@@ -31,10 +33,16 @@ const useFonts = (): void => {
 
 const BED_FRAMES = 10778; // midday-december.mp3, trimmed to a whole frame count at 60 fps (179.6333s)
 const MUSIC_BASE = 0.26;
+const MUSIC_DUCKED = 0.09;
+const DUCK_ATTACK_SEC = 0.25;
+const DUCK_RELEASE_SEC = 0.6;
 const smooth = (v: number): number => v * v * (3 - 2 * v);
 
-/** The music bed looped back to back, faded in and out at each loop boundary. Volume is computed from the absolute frame. */
-const Music: React.FC<{totalFrames: number}> = ({totalFrames}) => {
+/**
+ * The music bed looped back to back, faded in and out at the start/end of the episode, and ducked under every voice
+ * clip (hook, level cards, question intros and punchlines, end) so the narration stays clear.
+ */
+const Music: React.FC<{totalFrames: number; voiceCues: readonly {from: number; to: number}[]}> = ({totalFrames, voiceCues}) => {
   const bed = BED_FRAMES;
   const loops = Math.max(1, Math.ceil(totalFrames / bed));
   return (
@@ -49,9 +57,11 @@ const Music: React.FC<{totalFrames: number}> = ({totalFrames}) => {
               src={staticFile('music/midday-december.mp3')}
               volume={(f) => {
                 const abs = from + f;
-                const fin = Math.min(1, abs / (2 * WYR_FPS));
-                const fout = Math.min(1, (totalFrames - abs) / (3 * WYR_FPS));
-                return MUSIC_BASE * smooth(Math.max(0, fin)) * smooth(Math.max(0, fout));
+                const fin = Math.min(1, abs / (2 * WYR_IOS_FPS));
+                const fout = Math.min(1, (totalFrames - abs) / (3 * WYR_IOS_FPS));
+                const duck = duckAmountAt(abs, voiceCues, WYR_IOS_FPS, DUCK_ATTACK_SEC, DUCK_RELEASE_SEC);
+                const level = MUSIC_BASE + (MUSIC_DUCKED - MUSIC_BASE) * duck;
+                return level * smooth(Math.max(0, fin)) * smooth(Math.max(0, fout));
               }}
             />
           </Sequence>
@@ -68,9 +78,9 @@ const LiveWallpaper: React.FC<{dimAt: (frame: number) => number}> = ({dimAt}) =>
   return <Wallpaper t={frame / fps} dim={dimAt(frame)} />;
 };
 
-export const WyrIosEpisodeVideo: React.FC<{episode: WyrEpisode}> = ({episode}) => {
+export const WyrIosEpisodeVideo: React.FC<{episode: WyrEpisode; voice: WyrVoice}> = ({episode, voice}) => {
   useFonts();
-  const timeline = React.useMemo(() => buildWyrTimeline(episode), [episode]);
+  const timeline = React.useMemo(() => buildWyrIosTimeline(episode, voice), [episode, voice]);
   const questionTotal = episode.questions.length;
   const indexOf = React.useMemo(() => {
     const m = new Map<string, number>();
@@ -90,7 +100,8 @@ export const WyrIosEpisodeVideo: React.FC<{episode: WyrEpisode}> = ({episode}) =
   return (
     <AbsoluteFill style={{background: P.night, overflow: 'hidden'}}>
       <LiveWallpaper dimAt={dimAt} />
-      <Music totalFrames={timeline.totalFrames} />
+      <Music totalFrames={timeline.totalFrames} voiceCues={timeline.voiceCues} />
+      <VoiceTrack cues={timeline.voiceCues} />
       {timeline.segments.map((seg, i) => (
         <Sequence key={i} from={seg.from} durationInFrames={seg.frames} name={seg.kind === 'question' ? seg.q.id : seg.kind}>
           {seg.kind === 'hook' && <HookScreen title={episode.title} subtitle={episode.subtitle} frames={seg.frames} />}

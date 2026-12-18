@@ -10,6 +10,8 @@
     "render": "remotion render src/index.ts ChristmasWord out/christmas-word.mp4",
     "render:wyr": "remotion render src/index.ts ChristmasWYR out/christmas-wyr.mp4",
     "check:images": "node scripts/check_wyr_images.mjs",
+    "check:voice": "node scripts/check_wyr_voice.mjs",
+    "sync:voice": "node scripts/sync_wyr_voice.mjs",
     "render:ios": "remotion render src/index.ts ChristmasWYRiOS out/christmas-wyr-ios.mp4"
   },
   "dependencies": {

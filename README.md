@@ -50,7 +50,7 @@ The code is in `src/christmas-wyr/` and registers itself, so nothing else needs 
 
 ## Christmas Would You Rather, iOS edition (`ChristmasWYRiOS`)
 
-Same episode data and timing as `ChristmasWYR` (`episodes/christmas-wyr.json`), a different look: a Christmas-dressed phone interface. Code is in `src/christmas-wyr-ios/`; the original look is untouched.
+Same episode content as `ChristmasWYR` (`episodes/christmas-wyr.json`: levels, questions, options), a different look and its own voice-aware timing. Code is in `src/christmas-wyr-ios/`; the original look and its `../christmas-wyr/timeline.ts` are untouched.
 
 Only the iOS look and motion: frosted-glass cards, spring animations, glass-bauble A/B/C badges, snowy rims and string lights. No phone chrome (no status bar, island or home indicator). Bonus rounds look and count like normal questions.
 
@@ -58,6 +58,17 @@ The top of every question screen has a centered picture slot (up to 1000x220 px)
 
 `npx remotion studio src/index.ts` then pick `ChristmasWYRiOS`, or `npm run render:ios`. In GitHub Actions use composition `ChristmasWYRiOS`. Fonts are the bundled Inter and Inter Display; no Apple logos, SF fonts or emoji.
 
+### Voiceover
+
+`src/christmas-wyr-ios/timeline.ts` (`buildWyrIosTimeline`) lays the episode out from `episodes/christmas-wyr.json`'s `voice` block (clip lengths in seconds) instead of fixed guesses, and `src/christmas-wyr-ios/voice.tsx` (`VoiceTrack`) plays the matching mp3 from `public/voiceover/wyr/` at every cue:
+
+- **Question intro** (`<id>_intro.mp3`): the timer ring stays at full, paused, for the whole clip, and starts counting down the instant it ends.
+- **Question punchline** (`<id>_punchline.mp3`): starts the moment the timer ends (the reveal/"comment your pick" beat), and the reveal hold expands past the episode's default `pickSec` whenever the punchline runs longer.
+- **Hook, level cards and the end screen** (`hook.mp3`, `level_<id>.mp3`, `end.mp3`) each stretch past their configured default (`hookSec`, `levelCardSec`, `endSec`) the same way if their own clip runs long.
+- The background music bed ducks under every clip (`duckAmountAt` in `voice.tsx`), the same shape as `src/quiz/sound/MusicTrack.tsx` on `main`, just pointed at this format's own cues.
+
+To update the voiceover: drop a new `clips.7z` (one `<id>.wav` per cue — `hook`, `level_cozy`/`level_snow`/`level_impossible`, and `<questionId>_intro`/`<questionId>_punchline` for every question and bonus id in the episode) at the repo root, then run `npm run sync:voice` (needs `7z` and `ffmpeg`/`ffprobe` on PATH). It converts every clip to mp3 under `public/voiceover/wyr/` and rewrites the episode's `voice` block from their measured lengths. `npm run check:voice` verifies the clips on disk still match what's recorded, without needing `clips.7z` or `7z`.
+
 ### Music
 
-`public/music/midday-december.mp3` ("Midday, December" — supplied by the channel owner; confirm it allows commercial / YouTube use) loops under the whole video and fades in/out at each loop boundary, same as the other formats' beds. Trimmed to 10778 frames (179.63s at 60 fps) and gain-matched to about -19 LUFS. `BED_FRAMES` and `MUSIC_BASE` in `src/christmas-wyr-ios/Episode.tsx` control the loop length and volume.
+`public/music/midday-december.mp3` ("Midday, December" — supplied by the channel owner; confirm it allows commercial / YouTube use) loops under the whole video and fades in/out at each loop boundary, same as the other formats' beds, and ducks to about a third of its base volume under every voice clip. Trimmed to 10778 frames (179.63s at 60 fps) and gain-matched to about -19 LUFS. `BED_FRAMES`, `MUSIC_BASE`/`MUSIC_DUCKED` and the duck attack/release in `src/christmas-wyr-ios/Episode.tsx` control the loop length and volume.
