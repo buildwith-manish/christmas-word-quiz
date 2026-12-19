@@ -5,7 +5,7 @@ import {AnswerText} from '../AnswerText';
 import {cardSpring, clamp01, lerp, popSpring, spr} from '../motion';
 import {DISPLAY, RB} from '../theme';
 import {BonusFrame} from './BonusFrame';
-import {CLOCKS} from './clock';
+import {BONUS_VOICE_LEAD, CLOCKS, RAPID_WORD_AT} from './clock';
 import {bonusLayoutFor} from './layout';
 import {FLASH_SEC} from './math';
 import {AnswerPic, GlassCard} from './ui';
@@ -47,7 +47,10 @@ export const RapidFire: React.FC<{def: BonusOf<'rapid-fire'>}> = ({def}) => {
     const count = row === 0 ? 3 : n - 3;
     return {x: cx + (inRow - (count - 1) / 2) * (cardW + 30), y: top + cardH / 2 + row * rowPitch};
   });
-  const wordAt = (i: number) => c.reveal + 0.75 + 0.2 * i;
+  /** The voiceover says answer i at c.reveal + BONUS_VOICE_LEAD + RAPID_WORD_AT[i]; its card lands and its word pops as it is spoken. */
+  const spokenAt = (i: number) => c.reveal + BONUS_VOICE_LEAD + RAPID_WORD_AT[i];
+  const flyAt = (i: number) => Math.max(c.reveal, spokenAt(i) - 0.2);
+  const wordAt = (i: number) => spokenAt(i) + 0.05;
   const sfx = [
     ...ids.flatMap((_, i) => [
       {sfx: 'swoosh-soft' as const, at: c.playStart + i * FLASH_SEC, volume: 0.5, rate: 1 + 0.05 * i},
@@ -64,7 +67,7 @@ export const RapidFire: React.FC<{def: BonusOf<'rapid-fire'>}> = ({def}) => {
         const s = c.playStart + i * FLASH_SEC;
         const enter = spr(t, s, 0.4, 0.1);
         const leave = i < n - 1 ? spr(t, s + FLASH_SEC - 0.22, 0.22) : 0;
-        const fin = spr(t, c.reveal + (i === n - 1 ? 0 : 0.1 * (i + 1)), 0.75, 0.1);
+        const fin = spr(t, flyAt(i), 0.75, 0.1);
         let x: number;
         let y: number;
         let scale: number;

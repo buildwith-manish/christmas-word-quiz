@@ -3,8 +3,8 @@ import {clamp01} from '../motion';
 
 /** "BONUS ROUND n of 5" ribbon card before every round. */
 export const BONUS_CARD_SEC = 2.2;
-/** Every round opens with 1.5 s of intro and closes with a 0.8 s exit. */
-export const INTRO_SEC = 1.5;
+/** Every round opens with 3 s of intro (the voiceover reads the round's name and rule in it) and closes with a 0.8 s exit. */
+export const INTRO_SEC = 3;
 export const EXIT_SEC = 0.8;
 
 /** A round's clock in seconds from the start of the round itself (the ribbon card is not part of it). */
@@ -27,14 +27,19 @@ const make = (playSec: number, dur: number, confettiAfterReveal = 0.5): BonusClo
 
 /** All durations are multiples of 0.5 s, so they land on whole frames at 30 and 60 fps. */
 export const CLOCKS: Record<BonusType, BonusClock> = {
-  'blur-rush': make(6, 13),
-  'missing-picture': make(5, 12.5, 0.65),
-  'odd-one-out': make(6, 13, 0.55),
+  'blur-rush': make(6, 14.5),
+  'missing-picture': make(5, 14, 0.65),
+  'odd-one-out': make(6, 14.5, 0.55),
   // Tiles spring home, then the picture pops in, then the confetti fires.
-  'scramble-rush': make(6, 13, 1.5),
-  // Five flashes of 1.5 s; the words come in one by one before the confetti.
-  'rapid-fire': make(7.5, 13.5, 1.8),
+  'scramble-rush': make(6, 14.5, 1.5),
+  // Five flashes of 1.5 s; the words come in one by one as the voiceover names them (RAPID_WORD_AT), confetti on the last.
+  'rapid-fire': make(7.5, 17, 4.3),
 };
+
+/** The voiceover clip of a round's reveal starts this long after the reveal. */
+export const BONUS_VOICE_LEAD = 0.05;
+/** Rapid Fire: when each of the five answers is spoken in b5_reveal.mp3, in seconds from the start of that clip. */
+export const RAPID_WORD_AT = [0, 0.92, 1.85, 2.9, 3.95] as const;
 
 /** Length of the whole bonus segment: ribbon card plus round. */
 export const bonusSegmentSec = (type: BonusType): number => BONUS_CARD_SEC + CLOCKS[type].dur;

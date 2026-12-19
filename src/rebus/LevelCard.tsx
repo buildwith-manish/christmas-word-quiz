@@ -13,17 +13,19 @@ const NUM: Record<string, number> = {medium: 1, hard: 2, veryHard: 3};
 /** Short title card that opens each level: the ornament pops in with a spring, then the title and range. */
 export const LevelCard: React.FC<{level: LevelDef}> = ({level}) => {
   const frame = useCurrentFrame();
-  const {fps, width, height} = useVideoConfig();
+  const {fps, width, height, durationInFrames} = useVideoConfig();
   const t = frame / fps;
+  /** The card leaves 0.5 s before its segment ends (the segment is as long as the level's voice clip, see levelSec). */
+  const exitAt = durationInFrames / fps - 0.65;
   const L = layoutFor(width, height);
   const p = popSpring(t, 0.1);
-  const ex = textSpring(t, 1.95, 0.5);
+  const ex = textSpring(t, exitAt, 0.5);
   const cy = L.portrait ? height * 0.34 : height * 0.36;
   const size = L.portrait ? 300 : 330;
   const title = [...level.title];
   return (
     <AbsoluteFill style={{opacity: 1 - ex, transform: `translateY(${-20 * ex}px) scale(${1 + 0.02 * ex})`, filter: ex > 0.01 ? `blur(${ex * 8}px)` : undefined}}>
-      <SfxTrack fps={fps} events={[{sfx: 'chime', at: 0.12, volume: 0.6}, {sfx: 'shimmer', at: 0.4, volume: 0.4}, {sfx: 'swish', at: 1.95, volume: 0.25}]} />
+      <SfxTrack fps={fps} events={[{sfx: 'chime', at: 0.12, volume: 0.6}, {sfx: 'shimmer', at: 0.4, volume: 0.4}, {sfx: 'swish', at: exitAt, volume: 0.25}]} />
       <div style={{position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.34)', opacity: spr(t, 0, 0.5)}} />
       <div style={{position: 'absolute', left: width / 2 - size / 2, top: cy - size * 0.6, width: size, transform: `scale(${p}) rotate(${(1 - p) * -10 + Math.sin(t * 1.8) * 1.5}deg)`, transformOrigin: '50% 0%', opacity: Math.min(1, p * 1.5)}}>
         <div style={{position: 'absolute', left: size / 2 - 2, top: -120, width: 4, height: 130, background: RB.goldDeep}} />

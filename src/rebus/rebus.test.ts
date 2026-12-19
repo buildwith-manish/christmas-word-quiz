@@ -3,7 +3,9 @@ import {ART} from '../art';
 import {LEVELS, REBUS} from '../data/rebus';
 import {BONUSES, BONUS_COUNT} from '../data/bonus';
 import {BONUS_CARD_SEC, CLOCKS, EXIT_SEC, INTRO_SEC, bonusSegmentSec} from './bonus/clock';
-import {Q, TIMING, buildSegments, COUNT_END, type Segment} from './timeline';
+import {Q, TIMING, buildSegments, COUNT_END, levelSec, type Segment} from './timeline';
+
+const ALL_LEVELS = levelSec('medium') + levelSec('hard') + levelSec('veryHard');
 
 describe('rebus data', () => {
   it('has 45 questions, 15 per level, ids 1..45', () => {
@@ -23,7 +25,7 @@ describe('rebus timeline', () => {
   it('fits every beat inside a question and lines up with 30 and 60 fps', () => {
     expect(Q.exit).toBeLessThan(TIMING.question);
     expect(COUNT_END).toBeLessThan(Q.reveal);
-    for (const fps of [30, 60]) for (const sec of [TIMING.intro, TIMING.level, TIMING.question, TIMING.outro, TIMING.bonusCard]) expect(Number.isInteger(sec * fps)).toBe(true);
+    for (const fps of [30, 60]) for (const sec of [TIMING.intro, levelSec('medium'), levelSec('hard'), levelSec('veryHard'), TIMING.question, TIMING.outro, TIMING.bonusCard]) expect(Number.isInteger(sec * fps)).toBe(true);
   });
   it('builds intro, 3 level cards, 45 questions, 5 bonus rounds, outro', () => {
     const {segments, total} = buildSegments();
@@ -31,12 +33,12 @@ describe('rebus timeline', () => {
     expect(segments.filter((s) => s.kind === 'level')).toHaveLength(3);
     expect(segments.filter((s) => s.kind === 'bonus')).toHaveLength(BONUS_COUNT);
     const bonusSec = BONUSES.reduce((sum, b) => sum + bonusSegmentSec(b.type), 0);
-    expect(total).toBeCloseTo(TIMING.intro + 3 * TIMING.level + 45 * TIMING.question + bonusSec + TIMING.outro);
+    expect(total).toBeCloseTo(TIMING.intro + ALL_LEVELS + 45 * TIMING.question + bonusSec + TIMING.outro);
   });
   it('is the old 45-question video when bonus is off', () => {
     const {segments, total} = buildSegments({bonus: false});
     expect(segments.some((s) => s.kind === 'bonus')).toBe(false);
-    expect(total).toBeCloseTo(TIMING.intro + 3 * TIMING.level + 45 * TIMING.question + TIMING.outro);
+    expect(total).toBeCloseTo(TIMING.intro + ALL_LEVELS + 45 * TIMING.question + TIMING.outro);
   });
   it('supports a short cut', () => {
     const {segments} = buildSegments({first: 1, last: 6});
@@ -69,7 +71,7 @@ describe('bonus timeline', () => {
     }
     expect(at).toBeCloseTo(buildSegments().total);
   });
-  it('gives every round 1.5 s of intro, a play window, a reveal, and 0.8 s of exit inside 12-14 s', () => {
+  it('gives every round 3 s of intro, a play window, a reveal, and 0.8 s of exit inside 14-17 s', () => {
     expect(BONUS_CARD_SEC).toBe(2.2);
     for (const [type, c] of Object.entries(CLOCKS)) {
       expect(c.playStart, type).toBe(INTRO_SEC);
@@ -78,8 +80,8 @@ describe('bonus timeline', () => {
       expect(c.confetti, type).toBeGreaterThan(c.reveal);
       expect(c.exit, type).toBeCloseTo(c.dur - EXIT_SEC);
       expect(c.exit - c.confetti, type).toBeGreaterThanOrEqual(1);
-      expect(c.dur, type).toBeGreaterThanOrEqual(12);
-      expect(c.dur, type).toBeLessThanOrEqual(14);
+      expect(c.dur, type).toBeGreaterThanOrEqual(14);
+      expect(c.dur, type).toBeLessThanOrEqual(17);
       for (const fps of [30, 60]) expect(Number.isInteger(c.dur * fps), `${type} @${fps}`).toBe(true);
     }
   });
@@ -92,7 +94,7 @@ describe('bonus timeline', () => {
   it('gives the Shorts cut (last: 6) no bonus rounds', () => {
     const {segments, total} = buildSegments({first: 1, last: 6});
     expect(segments.some((s) => s.kind === 'bonus')).toBe(false);
-    expect(total).toBeCloseTo(TIMING.intro + TIMING.level + 6 * TIMING.question + TIMING.outro);
+    expect(total).toBeCloseTo(TIMING.intro + levelSec('medium') + 6 * TIMING.question + TIMING.outro);
   });
   it('puts the Q45 round before the outro, and none when the outro is the only thing after it', () => {
     const seg = buildSegments({first: 45, last: 45}).segments;

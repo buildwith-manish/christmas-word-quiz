@@ -49,25 +49,25 @@ Five bonus rounds play inside the `ChristmasRebus` video, each after its questio
 | 5 | Rapid Fire | Q45 | Q4, Q11, Q22, Q35, Q43, 1.5 s each | 7.5 s |
 
 A round only plays when its question is inside `first`..`last`, so the Shorts cut (`last: 6`) has none. Turn them all off
-with the `bonus` prop (`--props='{"bonus":false}'`, or `bonus` in the Studio props panel); the video is then the original 473.7 s.
-With them it is 549.7 s. Answer pictures come from `src/data/answerImages.ts` (question id to file in `public/christmas/answers/`).
+with the `bonus` prop (`--props='{"bonus":false}'`, or `bonus` in the Studio props panel); the video is then 499.9 s.
+With them it is 585.4 s (every scene is as long as its voiceover needs). Answer pictures come from `src/data/answerImages.ts` (question id to file in `public/christmas/answers/`).
 
 **Previewing.** `npm run rebus:preview` renders frames 0-899 of `ChristmasRebusPreview` (30 fps), the first 30 s, which ends
 before Q1 is done, so it never reaches a bonus round. To preview one, render its frame range (30 fps, ribbon card included):
 
 | Round | Frames |
 |-------|--------|
-| 1 Blur Rush | 2940-3395 |
-| 2 Missing Picture | 6174-6614 |
-| 3 Odd One Out | 9315-9770 |
-| 4 Scramble Rush | 12549-13004 |
-| 5 Rapid Fire | 15705-16175 |
+| 1 Blur Rush | 3102-3602 |
+| 2 Missing Picture | 6543-7028 |
+| 3 Odd One Out | 9864-10364 |
+| 4 Scramble Rush | 13335-13835 |
+| 5 Rapid Fire | 16671-17246 |
 
-    npx remotion render src/index.ts ChristmasRebusPreview out/bonus1.mp4 --scale=0.3334 --crf=30 --x264-preset=veryfast --frames=2940-3395
+    npx remotion render src/index.ts ChristmasRebusPreview out/bonus1.mp4 --scale=0.3334 --crf=30 --x264-preset=veryfast --frames=3102-3602
 
 For a quick look at one round in both layouts without rendering the whole video, cut the range to the question before it, for example
-`--props='{"first":18,"last":18,"intro":false,"outro":false}'` (the round starts 14.8 s in).
+`--props='{"first":18,"last":18,"intro":false,"outro":false}'` (the round starts 16.2 s in).
 
 ## Voiceover (Two Pictures, One Christmas Word)
 106 clips in `public/voiceover/<id>.mp3`, ids and text in `public/voiceover/lines.csv` (same as `docs/rebus-voiceover.csv`, minus the `hook_alt` lines). `clips.7z` holds the raw WAV takes (`line_001` to `line_106`, in script order).
-`src/rebus/voice.ts` places them: `hook` on the intro, `lN_intro` on each level card, `qNN_read` at the start of a question and `qNN_reveal` at the reveal, `bN_intro` / `bN_reveal` in each bonus round, then `scoreboard` and `outro`. `VOICE_SEC` in `src/rebus/voiceClips.ts` holds each clip's length; a clip that would overlap the previous one waits for it. If you re-record a clip, update its length there.
+`src/rebus/voice.ts` places them: `hook` on the intro, `lN_intro` on each level card, `qNN_read` at the start of a question and `qNN_reveal` at the reveal, `bN_intro` / `bN_reveal` in each bonus round, then `scoreboard` and `outro`. Sync: the level card lasts as long as its clip, a question is 10.5 s so the longest reveal clip finishes before the scene leaves, each bonus round has a 3 s intro so its intro clip ends before the play window opens, the five Rapid Fire answers pop as `b5_reveal` names them (`RAPID_WORD_AT` in `src/rebus/bonus/clock.ts`), and the outro's Comment and Subscribe pills pop on those words of the sign-off. `src/rebus/voice.test.ts` checks that no clip overlaps another or runs past its scene. `VOICE_SEC` in `src/rebus/voiceClips.ts` holds each clip's length; a clip that would overlap the previous one waits for it. If you re-record a clip, update its length there.

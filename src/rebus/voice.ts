@@ -1,10 +1,9 @@
 import type {VoiceCue} from '../quiz/engine';
-import {BONUS_CARD_SEC, CLOCKS} from './bonus/clock';
-import {Q, type LevelDef, type Segment} from './timeline';
+import {BONUS_CARD_SEC, BONUS_VOICE_LEAD, CLOCKS} from './bonus/clock';
+import {LEVEL_CLIP, OUTRO_CTA_AT, OUTRO_VOICE_AT, Q, type Segment} from './timeline';
 import {VOICE_SEC} from './voiceClips';
 
 /** Clip ids follow docs/rebus-voiceover.csv; the file is public/voiceover/<id>.mp3 (played by quiz/sound/VoiceTrack). */
-const LEVEL_CLIP: Record<LevelDef['key'], string> = {medium: 'l1_intro', hard: 'l2_intro', veryHard: 'l3_intro'};
 const pad = (n: number) => String(n).padStart(2, '0');
 /** Silence kept between two clips when one has to wait for the previous to finish. */
 const GAP_SEC = 0.1;
@@ -19,17 +18,17 @@ const wanted = (s: Segment): {id: string; at: number}[] => {
     case 'question':
       return [
         {id: `q${pad(s.q.id)}_read`, at: 0.3},
-        {id: `q${pad(s.q.id)}_reveal`, at: Q.reveal + 0.05},
+        {id: `q${pad(s.q.id)}_reveal`, at: Q.reveal + 0.15},
       ];
     case 'bonus':
       return [
         {id: `b${s.bonus.id}_intro`, at: 0.2},
-        {id: `b${s.bonus.id}_reveal`, at: BONUS_CARD_SEC + CLOCKS[s.bonus.type].reveal + 0.05},
+        {id: `b${s.bonus.id}_reveal`, at: BONUS_CARD_SEC + CLOCKS[s.bonus.type].reveal + BONUS_VOICE_LEAD},
       ];
     case 'outro':
       return [
-        {id: 'scoreboard', at: 0.3},
-        {id: 'outro', at: 0.3},
+        {id: 'scoreboard', at: OUTRO_VOICE_AT},
+        {id: 'outro', at: OUTRO_CTA_AT},
       ];
   }
 };

@@ -1,11 +1,20 @@
 import {BONUSES, type BonusDef} from '../data/bonus';
 import {LEVELS, REBUS, type RebusQuestion} from '../data/rebus';
 import {BONUS_CARD_SEC, bonusSegmentSec} from './bonus/clock';
+import {VOICE_SEC} from './voiceClips';
 
 export const REBUS_FPS = 60;
 
 /** Section lengths in seconds. */
-export const TIMING = {intro: 5.4, level: 2.6, question: 10, outro: 10.5, bonusCard: BONUS_CARD_SEC} as const;
+export const TIMING = {intro: 5.4, question: 10.5, outro: 10.5, bonusCard: BONUS_CARD_SEC} as const;
+
+/** Voice clip ids of the three level cards. */
+export const LEVEL_CLIP = {medium: 'l1_intro', hard: 'l2_intro', veryHard: 'l3_intro'} as const;
+/** A level card lasts until its voice clip is done (+0.4 s), rounded up to 0.5 s so it lands on whole frames at 30 and 60 fps; never under 2.5 s. */
+export const levelSec = (key: keyof typeof LEVEL_CLIP): number => Math.max(2.5, Math.ceil((0.3 + VOICE_SEC[LEVEL_CLIP[key]] + 0.4) * 2) / 2);
+/** The outro: `scoreboard` starts at 0.3 s, the sign-off clip right after it. */
+export const OUTRO_VOICE_AT = 0.3;
+export const OUTRO_CTA_AT = OUTRO_VOICE_AT + VOICE_SEC.scoreboard + 0.1;
 
 /** One question's clock, in seconds from the start of its scene. */
 export const Q = {
@@ -17,7 +26,7 @@ export const Q = {
   countSec: 5,
   reveal: 6.8,
   confetti: 7.3,
-  exit: 9.2,
+  exit: 9.9,
 } as const;
 /** Second at which the countdown reaches zero. */
 export const COUNT_END = Q.countStart + Q.countSec;
@@ -55,7 +64,7 @@ export const buildSegments = (opts: TimelineOptions = {}): {segments: Segment[];
   for (const level of LEVELS) {
     const qs = REBUS.filter((r) => r.level === level.key && r.id >= first && r.id <= last);
     if (!qs.length) continue;
-    push({kind: 'level', level}, TIMING.level);
+    push({kind: 'level', level}, levelSec(level.key));
     for (const q of qs) {
       push({kind: 'question', q, level}, TIMING.question);
       const b = bonus ? BONUSES.find((x) => x.afterQuestion === q.id) : undefined;
