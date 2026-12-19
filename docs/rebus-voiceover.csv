@@ -1,0 +1,109 @@
+id,text
+hook,Forty-five picture puzzles. Two pictures each. Can you get them all?
+hook_alt1,Only the sharpest Christmas brains crack all forty-five.
+hook_alt2,Two pictures. One Christmas word. Forty-five times.
+l1_intro,Level one. Medium. Warm up!
+q01_read,Two pictures. One Christmas word. Go!
+q01_reveal,Snowflake! Every one's unique.
+q02_read,Join the pictures. What do you get?
+q02_reveal,Fireplace! Toasty toes.
+q03_read,Look closely. What's the word?
+q03_reveal,Wishlist! Mine's very long.
+q04_read,Say them together. Hear it?
+q04_reveal,Ice Skates! Wobbly legs not included.
+q05_read,Picture one plus picture two. Equals?
+q05_reveal,Snow Globe! Shake it up.
+q06_read,Think fast. What's the word?
+q06_reveal,"Rudolph! That nose, though."
+q07_read,Don't overthink this one.
+q07_reveal,Letter To Santa! Write early.
+q08_read,Easy points. Can you spot it?
+q08_reveal,Gift Card! The safe choice.
+q09_read,Mash them together in your head.
+q09_reveal,Wreath! Hang it high.
+q10_read,Double digits! Say it out loud.
+q10_reveal,Silver Bells! Ring-a-ding-ding.
+q11_read,Trust your first guess.
+q11_reveal,"Yule Log! Cake, not firewood."
+q12_read,Careful. This one's a little sneaky.
+q12_reveal,Ugly Sweater! Wear it proudly.
+q13_read,Look at the details.
+q13_reveal,Toy Soldier! Atten-tion!
+q14_read,Nearly through level one!
+q14_reveal,"Tree Skirt! Yes, trees wear skirts."
+q15_read,Last of the warm-ups. Make it count!
+q15_reveal,Cookie Cutter! Sharp answer.
+l2_intro,Level two. Hard. Here we go.
+q16_read,Same game. Trickier pictures.
+q16_reveal,"Secret Santa! Shhh, don't tell."
+q17_read,Put the pictures in order.
+q17_reveal,Jingle Bells! Dashing right in.
+q18_read,Forget the obvious. Think wordplay.
+q18_reveal,White Elephant! Steal that gift.
+q19_read,Read them left to right.
+q19_reveal,"Boxing Day! Left jab, right hook."
+q20_read,Listen carefully. This one's about sound.
+q20_reveal,Bah Humbug! Scrooge approves.
+q21_read,"Join the words, not the pictures."
+q21_reveal,Turtle Doves! Two of them.
+q22_read,Two pictures. One old favourite.
+q22_reveal,Calling Birds! Four of them.
+q23_read,Halfway there! What's the word?
+q23_reveal,Gravy Boat! Smooth sailing.
+q24_read,Stay focused. What do you see?
+q24_reveal,Honey Ham! Dinner is served.
+q25_read,Slow down. Read each picture.
+q25_reveal,"Little Drummer Boy! Drum solo, please."
+q26_read,Heads up. This one's a stretch.
+q26_reveal,North Star! Follow it home.
+q27_read,Words hide inside pictures.
+q27_reveal,Three Kings! Bring gold.
+q28_read,Quick! Say the first word you see.
+q28_reveal,Deck The Halls! Fa la la!
+q29_read,Take a breath. Then guess.
+q29_reveal,Last Minute Shopping! We've all been there.
+q30_read,Last of level two. Finish strong!
+q30_reveal,Naughty Or Nice! Check the list.
+l3_intro,Level three. Very Hard. Good luck.
+q31_read,Deep breath. Here we go.
+q31_reveal,Santa Paws! Who's a good boy?
+q32_read,Experts only. Are you one?
+q32_reveal,Snow Fort! Snowball fight HQ.
+q33_read,Take your time. But not too much.
+q33_reveal,Midnight Snack! No judgment.
+q34_read,Think about how they sound.
+q34_reveal,Sugar Rush! Hold on tight.
+q35_read,Tricky one. Any ideas?
+q35_reveal,Sweet Tooth! Brush after.
+q36_read,Say both words together. Out loud.
+q36_reveal,Holly Jolly! Ha ha ha.
+q37_read,A big one. Think first.
+q37_reveal,"Twelve Days! Of Christmas, naturally."
+q38_read,Read the pictures like a riddle.
+q38_reveal,"Christmas Spirit! Boo! Wait, aww."
+q39_read,Ready? Focus. What's the word?
+q39_reveal,Reindeer Games! Player two: Dasher.
+q40_read,Five to go. What's the word?
+q40_reveal,Christmas Bonus! Ka-ching!
+q41_read,Sound it out. Carefully.
+q41_reveal,"Ho Ho Ho! Hoe, hoe, hoe."
+q42_read,Three left after this. Stay sharp.
+q42_reveal,Cup Of Cheer! Cheers!
+q43_read,Two left after this. Stay sharp!
+q43_reveal,"Fairy Lights! Tangled, as always."
+q44_read,Second to last. What's the word?
+q44_reveal,Hot Toddy! Grown-ups only.
+q45_read,Final question! Finish strong!
+q45_reveal,"New Year's Eve! Ten, nine, eight!"
+b1_intro,Bonus round! Blur Rush. Name the mystery picture before it clears.
+b1_reveal,Snow Globe! Sneaky repeat.
+b2_intro,Bonus round! Missing Picture. The word is Ugly Sweater. What's missing?
+b2_reveal,A scowling monster face! Ugly plus sweater.
+b3_intro,Bonus round! Odd One Out. Three belong. One doesn't.
+b3_reveal,"Three foods, one wreath. The wreath's out!"
+b4_intro,Bonus round! Scramble Rush. Unscramble the letters before time's up.
+b4_reveal,"Snow Fort! Tiles, sorted."
+b5_intro,Final bonus! Rapid Fire. Five flashes. Name them all!
+b5_reveal,Ice Skates. Yule Log. Calling Birds. Sweet Tooth. Fairy Lights!
+scoreboard,"Count your answers out of forty-five. Over thirty-eight, you're a Christmas legend."
+outro,"Comment your score, subscribe, and Merry Christmas!"
