@@ -9,8 +9,10 @@ import {LevelCard} from './LevelCard';
 import {Outro} from './Outro';
 import {QuestionScene} from './QuestionScene';
 import {Snow} from './Snow';
+import {VoiceTrack} from '../quiz/sound/VoiceTrack';
 import {REBUS_MUSIC} from './audio';
 import {buildSegments} from './timeline';
+import {buildVoiceCues} from './voice';
 
 export type RebusProps = {
   /** First and last question to include (1..45). Use a small range for a Shorts cut. */
@@ -38,10 +40,11 @@ const Music: React.FC = () => {
   );
 };
 
-/** The whole video: persistent stage (gradient, bokeh, snow), scenes in sequence, HUD on top, music underneath. */
+/** The whole video: persistent stage (gradient, bokeh, snow), scenes in sequence, HUD on top, music and voiceover (public/voiceover) underneath. */
 export const ChristmasRebus: React.FC<RebusProps> = ({first, last, intro, outro, bonus}) => {
   const {fps} = useVideoConfig();
   const {segments} = React.useMemo(() => buildSegments({first, last, intro, outro, bonus}), [first, last, intro, outro, bonus]);
+  const voice = React.useMemo(() => buildVoiceCues(segments, fps), [segments, fps]);
   return (
     <AbsoluteFill>
       <Background />
@@ -53,6 +56,7 @@ export const ChristmasRebus: React.FC<RebusProps> = ({first, last, intro, outro,
       ))}
       <Hud segments={segments} />
       <Music />
+      <VoiceTrack cues={voice} />
     </AbsoluteFill>
   );
 };

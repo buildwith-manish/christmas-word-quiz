@@ -27,7 +27,7 @@ export const Outro: React.FC = () => {
   const {fps, width, height} = useVideoConfig();
   const t = frame / fps;
   const L = layoutFor(width, height);
-  const ex = textSpring(t, 7.7, 0.6);
+  const ex = textSpring(t, 9.7, 0.6);
   const sub = popSpring(t, 2.0);
   const com = popSpring(t, 2.45);
   const swing = Math.sin((t - 2.0) * 9) * 14 * Math.exp(-(t - 2.0) * 1.6) * (t > 2 ? 1 : 0);

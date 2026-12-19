@@ -1,111 +1,107 @@
 id,text
-hook,"Only one in ten people can guess all of these Christmas words. Can you?"
-rules,"Two clues per question. Guess the word before the timer ends. Score yourself as you go."
-level_easy,"Level one. Jingle Bells."
-q01_read,"Two clues, one Christmas word. Can you guess it?"
-q01_reveal,"It's Snowman!"
-q02_read,"Put these two pictures together. What do you get?"
-q02_reveal,"Candy Cane! Sweet, right?"
-q03_read,"Here's your next pair. What's the word?"
-q03_reveal,"Peppermint! Did you get it?"
-q04_read,"Look closely. What are these two telling you?"
-q04_reveal,"That's Fruitcake."
-q05_read,"Picture one, plus picture two. Equals?"
-q05_reveal,"Pine Cone! Nice one if you got it."
-q06_read,"Think fast. What word do these make?"
-q06_reveal,"The answer is Sleigh Bell."
-q07_read,"Two pictures, one festive answer. Go!"
-q07_reveal,"Toy Box! Easy points."
-q08_read,"Combine them in your head. What's the word?"
-q08_reveal,"Gingerbread! Smells like Christmas."
-q09_read,"Here's an easy one. Or is it?"
-q09_reveal,"Candlelight! Did you see it?"
-q10_read,"Say the clues out loud. Hear it yet?"
-q10_reveal,"Cookie Jar! Hands off the cookies."
-q11_read,"What Christmas word is hiding in these two?"
-q11_reveal,"Sugar Plum! Sweet dreams."
-q12_read,"Mix these together. What comes out?"
-q12_reveal,"Hot Chocolate! Warm and cozy."
-q13_read,"Two clues, one answer. You've got this."
-q13_reveal,"Gift Tag! Give yourself a point."
-q14_read,"Put your thinking hat on. What's the word?"
-q14_reveal,"Evergreen! Just like the tree."
-q15_read,"Last one of level one. Can you get it?"
-q15_reveal,"North Pole! How did you do?"
-score_easy,"Jingle Bells done. Count your correct answers."
-level_medium,"Level two. Snow Globe."
-q16_read,"Things are getting trickier. What's this one?"
-q16_reveal,"Reindeer! Was that one yours?"
-q17_read,"Read the pictures left to right. What's the word?"
-q17_reveal,"Mistletoe! Got it?"
-q18_read,"Don't overthink it. What do these spell out?"
-q18_reveal,"Cranberry! Tart and tasty."
-q19_read,"Here's a sneaky one. Can you crack it?"
-q19_reveal,"Icicle! Cool answer."
-q20_read,"Two clues. One word. Your move."
-q20_reveal,"Nutcracker! Crunch time."
-q21_read,"Look again. What are these two hiding?"
-q21_reveal,"Eggnog! Cheers if you got it."
-q22_read,"What festive word do these pictures make?"
-q22_reveal,"Jack Frost! Nipping at your nose."
-q23_read,"The clock is ticking. Can you work it out?"
-q23_reveal,"Tinsel! Nice and shiny."
-q24_read,"This one trips a lot of people up. What is it?"
-q24_reveal,"Carol! As in a Christmas carol."
-q25_read,"Join the clues together. What's the answer?"
-q25_reveal,"Advent! Counting down the days."
-q26_read,"Halfway through level two. What's this one?"
-q26_reveal,"The Grinch! Did he steal your point?"
-q27_read,"Sound it out. What Christmas word is it?"
-q27_reveal,"Santa Claus! Ho ho ho!"
-q28_read,"Picture puzzle time. Name that word!"
-q28_reveal,"Stocking! Hang it up."
-q29_read,"Think outside the box. What do these make?"
-q29_reveal,"Chimney! Santa's front door."
-q30_read,"Final question of level two. Make it count!"
-q30_reveal,"It was Shepherd!"
-score_medium,"Snow Globe done. Count your correct answers."
-level_hard,"Level three. North Pole."
-q31_read,"Welcome to the hard level. What's this one?"
-q31_reveal,"Blizzard! That one was a storm."
-q32_read,"Only the experts get this. Do you?"
-q32_reveal,"Mince Pie! Tasty one."
-q33_read,"Take your time, but not too much. What's the word?"
-q33_reveal,"Wrapping Paper! Well done if you got it."
-q34_read,"These two don't look related, but they are. What is it?"
-q34_reveal,"December! The best month of the year."
-q35_read,"Tough one. Can you see it?"
-q35_reveal,"Firewood! Keep that fire going."
-q36_read,"Check every detail. What's the answer?"
-q36_reveal,"The Polar Express! All aboard!"
-q37_read,"This one's a real head-scratcher. Any ideas?"
-q37_reveal,"Home Alone! A true classic."
-q38_read,"Put on your Christmas thinking cap. What's the word?"
-q38_reveal,"Silent Night! Beautiful."
-q39_read,"Big one coming. What do these pictures make?"
-q39_reveal,"Santa's Workshop! That was a big one."
-q40_read,"Can you crack this before the timer runs out?"
-q40_reveal,"Elf On The Shelf! He's watching."
-q41_read,"Short and sweet. What's the word?"
-q41_reveal,"Mitten! Keep those hands warm."
-q42_read,"Here's a classic with a twist. What is it?"
-q42_reveal,"Frankincense! That was a hard one."
-q43_read,"Only three left. Can you get this one?"
-q43_reveal,"Partridge! In a pear tree."
-q44_read,"Second to last. What Christmas word is this?"
-q44_reveal,"Lapland! Snowy and magical."
-q45_read,"The final question! Can you finish strong?"
-q45_reveal,"Marshmallow! And that's the final answer."
-score_hard,"North Pole done. Count your correct answers."
-b1_intro,"Bonus round! Blur Rush. The faster you guess, the more points."
-b1_reveal,"Snowman!"
-b2_intro,"Bonus round! Odd One Out. Which one doesn't belong?"
-b2_reveal,"Easter Bunny! That's the odd one out."
-b3_intro,"Bonus round! Mash-Up. Name both words for double points."
-b3_reveal,"Snow and Queen."
-b4_intro,"Bonus round! Missing Emoji. What completes the story?"
-b4_reveal,"The missing piece is Sleigh."
-b5_intro,"Bonus round! Spin the Wheel. Spin it, then guess it."
-b5_reveal,"Stocking!"
-scoreboard,"Score yourself. Over 38, you're a Christmas legend. Over 25, you're a Christmas pro. Below that, keep practicing."
-outro,"Comment your score below, and subscribe for more Christmas quizzes. Merry Christmas!"
+hook,Forty-five picture puzzles. Two pictures each. Can you get them all?
+l1_intro,Level one. Medium. Warm up!
+q01_read,Two pictures. One Christmas word. Go!
+q01_reveal,Snowflake! Every one's unique.
+q02_read,Join the pictures. What do you get?
+q02_reveal,Fireplace! Toasty toes.
+q03_read,Look closely. What's the word?
+q03_reveal,Wishlist! Mine's very long.
+q04_read,Say them together. Hear it?
+q04_reveal,Ice Skates! Wobbly legs not included.
+q05_read,Picture one plus picture two. Equals?
+q05_reveal,Snow Globe! Shake it up.
+q06_read,Think fast. What's the word?
+q06_reveal,"Rudolph! That nose, though."
+q07_read,Don't overthink this one.
+q07_reveal,Letter To Santa! Write early.
+q08_read,Easy points. Can you spot it?
+q08_reveal,Gift Card! The safe choice.
+q09_read,Mash them together in your head.
+q09_reveal,Wreath! Hang it high.
+q10_read,Double digits! Say it out loud.
+q10_reveal,Silver Bells! Ring-a-ding-ding.
+q11_read,Trust your first guess.
+q11_reveal,"Yule Log! Cake, not firewood."
+q12_read,Careful. This one's a little sneaky.
+q12_reveal,Ugly Sweater! Wear it proudly.
+q13_read,Look at the details.
+q13_reveal,Toy Soldier! Atten-tion!
+q14_read,Nearly through level one!
+q14_reveal,"Tree Skirt! Yes, trees wear skirts."
+q15_read,Last of the warm-ups. Make it count!
+q15_reveal,Cookie Cutter! Sharp answer.
+l2_intro,Level two. Hard. Here we go.
+q16_read,Same game. Trickier pictures.
+q16_reveal,"Secret Santa! Shhh, don't tell."
+q17_read,Put the pictures in order.
+q17_reveal,Jingle Bells! Dashing right in.
+q18_read,Forget the obvious. Think wordplay.
+q18_reveal,White Elephant! Steal that gift.
+q19_read,Read them left to right.
+q19_reveal,"Boxing Day! Left jab, right hook."
+q20_read,Listen carefully. This one's about sound.
+q20_reveal,Bah Humbug! Scrooge approves.
+q21_read,"Join the words, not the pictures."
+q21_reveal,Turtle Doves! Two of them.
+q22_read,Two pictures. One old favourite.
+q22_reveal,Calling Birds! Four of them.
+q23_read,Halfway there! What's the word?
+q23_reveal,Gravy Boat! Smooth sailing.
+q24_read,Stay focused. What do you see?
+q24_reveal,Honey Ham! Dinner is served.
+q25_read,Slow down. Read each picture.
+q25_reveal,"Little Drummer Boy! Drum solo, please."
+q26_read,Heads up. This one's a stretch.
+q26_reveal,North Star! Follow it home.
+q27_read,Words hide inside pictures.
+q27_reveal,Three Kings! Bring gold.
+q28_read,Quick! Say the first word you see.
+q28_reveal,Deck The Halls! Fa la la!
+q29_read,Take a breath. Then guess.
+q29_reveal,Last Minute Shopping! We've all been there.
+q30_read,Last of level two. Finish strong!
+q30_reveal,Naughty Or Nice! Check the list.
+l3_intro,Level three. Very Hard. Good luck.
+q31_read,Deep breath. Here we go.
+q31_reveal,Santa Paws! Who's a good boy?
+q32_read,Experts only. Are you one?
+q32_reveal,Snow Fort! Snowball fight HQ.
+q33_read,Take your time. But not too much.
+q33_reveal,Midnight Snack! No judgment.
+q34_read,Think about how they sound.
+q34_reveal,Sugar Rush! Hold on tight.
+q35_read,Tricky one. Any ideas?
+q35_reveal,Sweet Tooth! Brush after.
+q36_read,Say both words together. Out loud.
+q36_reveal,Holly Jolly! Ha ha ha.
+q37_read,A big one. Think first.
+q37_reveal,"Twelve Days! Of Christmas, naturally."
+q38_read,Read the pictures like a riddle.
+q38_reveal,"Christmas Spirit! Boo! Wait, aww."
+q39_read,Ready? Focus. What's the word?
+q39_reveal,Reindeer Games! Player two: Dasher.
+q40_read,Five to go. What's the word?
+q40_reveal,Christmas Bonus! Ka-ching!
+q41_read,Sound it out. Carefully.
+q41_reveal,"Ho Ho Ho! Hoe, hoe, hoe."
+q42_read,Three left after this. Stay sharp.
+q42_reveal,Cup Of Cheer! Cheers!
+q43_read,Two left after this. Stay sharp!
+q43_reveal,"Fairy Lights! Tangled, as always."
+q44_read,Second to last. What's the word?
+q44_reveal,Hot Toddy! Grown-ups only.
+q45_read,Final question! Finish strong!
+q45_reveal,"New Year's Eve! Ten, nine, eight!"
+b1_intro,Bonus round! Blur Rush. Name the mystery picture before it clears.
+b1_reveal,Snow Globe! Sneaky repeat.
+b2_intro,Bonus round! Missing Picture. The word is Ugly Sweater. What's missing?
+b2_reveal,A scowling monster face! Ugly plus sweater.
+b3_intro,Bonus round! Odd One Out. Three belong. One doesn't.
+b3_reveal,"Three foods, one wreath. The wreath's out!"
+b4_intro,Bonus round! Scramble Rush. Unscramble the letters before time's up.
+b4_reveal,"Snow Fort! Tiles, sorted."
+b5_intro,Final bonus! Rapid Fire. Five flashes. Name them all!
+b5_reveal,Ice Skates. Yule Log. Calling Birds. Sweet Tooth. Fairy Lights!
+scoreboard,"Count your answers out of forty-five. Over thirty-eight, you're a Christmas legend."
+outro,"Comment your score, subscribe, and Merry Christmas!"

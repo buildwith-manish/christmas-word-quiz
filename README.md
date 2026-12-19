@@ -49,8 +49,8 @@ Five bonus rounds play inside the `ChristmasRebus` video, each after its questio
 | 5 | Rapid Fire | Q45 | Q4, Q11, Q22, Q35, Q43, 1.5 s each | 7.5 s |
 
 A round only plays when its question is inside `first`..`last`, so the Shorts cut (`last: 6`) has none. Turn them all off
-with the `bonus` prop (`--props='{"bonus":false}'`, or `bonus` in the Studio props panel); the video is then the original 471.7 s.
-With them it is 547.7 s. Answer pictures come from `src/data/answerImages.ts` (question id to file in `public/christmas/answers/`).
+with the `bonus` prop (`--props='{"bonus":false}'`, or `bonus` in the Studio props panel); the video is then the original 473.7 s.
+With them it is 549.7 s. Answer pictures come from `src/data/answerImages.ts` (question id to file in `public/christmas/answers/`).
 
 **Previewing.** `npm run rebus:preview` renders frames 0-899 of `ChristmasRebusPreview` (30 fps), the first 30 s, which ends
 before Q1 is done, so it never reaches a bonus round. To preview one, render its frame range (30 fps, ribbon card included):
@@ -67,3 +67,7 @@ before Q1 is done, so it never reaches a bonus round. To preview one, render its
 
 For a quick look at one round in both layouts without rendering the whole video, cut the range to the question before it, for example
 `--props='{"first":18,"last":18,"intro":false,"outro":false}'` (the round starts 14.8 s in).
+
+## Voiceover (Two Pictures, One Christmas Word)
+106 clips in `public/voiceover/<id>.mp3`, ids and text in `public/voiceover/lines.csv` (same as `docs/rebus-voiceover.csv`, minus the `hook_alt` lines). `clips.7z` holds the raw WAV takes (`line_001` to `line_106`, in script order).
+`src/rebus/voice.ts` places them: `hook` on the intro, `lN_intro` on each level card, `qNN_read` at the start of a question and `qNN_reveal` at the reveal, `bN_intro` / `bN_reveal` in each bonus round, then `scoreboard` and `outro`. `VOICE_SEC` in `src/rebus/voiceClips.ts` holds each clip's length; a clip that would overlap the previous one waits for it. If you re-record a clip, update its length there.

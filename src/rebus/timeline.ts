@@ -5,7 +5,7 @@ import {BONUS_CARD_SEC, bonusSegmentSec} from './bonus/clock';
 export const REBUS_FPS = 60;
 
 /** Section lengths in seconds. */
-export const TIMING = {intro: 5.4, level: 2.6, question: 10, outro: 8.5, bonusCard: BONUS_CARD_SEC} as const;
+export const TIMING = {intro: 5.4, level: 2.6, question: 10, outro: 10.5, bonusCard: BONUS_CARD_SEC} as const;
 
 /** One question's clock, in seconds from the start of its scene. */
 export const Q = {
