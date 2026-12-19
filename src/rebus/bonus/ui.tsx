@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {ANSWER_IMAGE} from '../../data/answerImages';
-import {DISPLAY, RB} from '../theme';
+import {DISPLAY, RB, UI} from '../theme';
 
 /** Gold gradient text, the same fill AnswerText uses. */
 export const goldText: React.CSSProperties = {
@@ -76,6 +76,32 @@ export const GoldPill: React.FC<{text: string; x: number; y: number; width: numb
         lineHeight: 1.1,
         whiteSpace: 'nowrap',
         ...goldText,
+      }}
+    >
+      {text}
+    </div>
+  </div>
+);
+
+/** A small glass pill with one line of text (cream by default, gold when `gold`), centred on (x, y). */
+export const CaptionPill: React.FC<{text: string; x: number; y: number; size: number; p: number; gold?: boolean}> = ({text, x, y, size, p, gold = false}) => (
+  <div style={{position: 'absolute', left: x - 600, width: 1200, top: y - size * 0.9, display: 'flex', justifyContent: 'center', opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 14}px) scale(${0.94 + 0.06 * p})`}}>
+    <div
+      style={{
+        height: size * 1.8,
+        padding: `0 ${size * 0.7}px`,
+        display: 'flex',
+        alignItems: 'center',
+        borderRadius: size * 0.9,
+        background: 'rgba(7,31,25,0.66)',
+        boxShadow: `inset 0 0 0 2px rgba(242,195,90,${gold ? 0.7 : 0.5}), 0 12px 28px rgba(0,0,0,0.32)`,
+        backdropFilter: 'blur(14px)',
+        fontFamily: UI,
+        fontWeight: 600,
+        fontSize: size,
+        lineHeight: 1.1,
+        whiteSpace: 'nowrap',
+        color: gold ? RB.gold : RB.cream,
       }}
     >
       {text}
