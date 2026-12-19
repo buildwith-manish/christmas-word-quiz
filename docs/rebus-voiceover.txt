@@ -1,0 +1,106 @@
+[excited] Forty-five picture puzzles. Two pictures each. Can you get them all?
+[warm] Level one. Medium. Warm up!
+[cheerful] Two pictures. One Christmas word. Go!
+[excited] Snowflake! [playful] Every one's unique.
+[cheerful] Join the pictures. What do you get?
+[excited] Fireplace! [playful] Toasty toes.
+[cheerful] Look closely. What's the word?
+[excited] Wishlist! [playful] Mine's very long.
+[cheerful] Say them together. Hear it?
+[excited] Ice Skates! [playful] Wobbly legs not included.
+[cheerful] Picture one plus picture two. Equals?
+[excited] Snow Globe! [playful] Shake it up.
+[cheerful] Think fast. What's the word?
+[excited] Rudolph! [playful] That nose, though.
+[cheerful] Don't overthink this one.
+[excited] Letter To Santa! [playful] Write early.
+[cheerful] Easy points. Can you spot it?
+[excited] Gift Card! [playful] The safe choice.
+[cheerful] Mash them together in your head.
+[excited] Wreath! [playful] Hang it high.
+[cheerful] Double digits! Say it out loud.
+[excited] Silver Bells! [playful] Ring-a-ding-ding.
+[cheerful] Trust your first guess.
+[excited] Yule Log! [playful] Cake, not firewood.
+[cheerful] Careful. This one's a little sneaky.
+[excited] Ugly Sweater! [playful] Wear it proudly.
+[cheerful] Look at the details.
+[excited] Toy Soldier! [playful] Atten-tion!
+[cheerful] Nearly through level one!
+[excited] Tree Skirt! [playful] Yes, trees wear skirts.
+[cheerful] Last of the warm-ups. Make it count!
+[excited] Cookie Cutter! [playful] Sharp answer.
+[confident] Level two. Hard. Here we go.
+[confident] Same game. Trickier pictures.
+[excited] Secret Santa! [teasing] Shhh, don't tell.
+[confident] Put the pictures in order.
+[excited] Jingle Bells! [teasing] Dashing right in.
+[confident] Forget the obvious. Think wordplay.
+[excited] White Elephant! [teasing] Steal that gift.
+[confident] Read them left to right.
+[excited] Boxing Day! [teasing] Left jab, right hook.
+[confident] Listen carefully. This one's about sound.
+[excited] Bah Humbug! [teasing] Scrooge approves.
+[confident] Join the words, not the pictures.
+[excited] Turtle Doves! [teasing] Two of them.
+[confident] Two pictures. One old favourite.
+[excited] Calling Birds! [teasing] Four of them.
+[confident] Halfway there! What's the word?
+[excited] Gravy Boat! [teasing] Smooth sailing.
+[confident] Stay focused. What do you see?
+[excited] Honey Ham! [teasing] Dinner is served.
+[confident] Slow down. Read each picture.
+[excited] Little Drummer Boy! [teasing] Drum solo, please.
+[confident] Heads up. This one's a stretch.
+[excited] North Star! [teasing] Follow it home.
+[confident] Words hide inside pictures.
+[excited] Three Kings! [teasing] Bring gold.
+[confident] Quick! Say the first word you see.
+[excited] Deck The Halls! [teasing] Fa la la!
+[confident] Take a breath. Then guess.
+[excited] Last Minute Shopping! [teasing] We've all been there.
+[confident] Last of level two. Finish strong!
+[excited] Naughty Or Nice! [teasing] Check the list.
+[serious] Level three. Very Hard. Good luck.
+[intense] Deep breath. Here we go.
+[excited] Santa Paws! [dramatic] Who's a good boy?
+[intense] Experts only. Are you one?
+[excited] Snow Fort! [dramatic] Snowball fight HQ.
+[intense] Take your time. But not too much.
+[excited] Midnight Snack! [dramatic] No judgment.
+[intense] Think about how they sound.
+[excited] Sugar Rush! [dramatic] Hold on tight.
+[intense] Tricky one. Any ideas?
+[excited] Sweet Tooth! [dramatic] Brush after.
+[intense] Say both words together. Out loud.
+[excited] Holly Jolly! [dramatic] Ha ha ha.
+[intense] A big one. Think first.
+[excited] Twelve Days! [dramatic] Of Christmas, naturally.
+[intense] Read the pictures like a riddle.
+[excited] Christmas Spirit! [dramatic] Boo! Wait, aww.
+[intense] Ready? Focus. What's the word?
+[excited] Reindeer Games! [dramatic] Player two: Dasher.
+[intense] Five to go. What's the word?
+[excited] Christmas Bonus! [dramatic] Ka-ching!
+[intense] Sound it out. Carefully.
+[excited] Ho Ho Ho! [dramatic] Hoe, hoe, hoe.
+[intense] Three left after this. Stay sharp.
+[excited] Cup Of Cheer! [dramatic] Cheers!
+[intense] Two left after this. Stay sharp!
+[excited] Fairy Lights! [dramatic] Tangled, as always.
+[intense] Second to last. What's the word?
+[excited] Hot Toddy! [dramatic] Grown-ups only.
+[intense] Final question! Finish strong!
+[excited] New Year's Eve! [dramatic] Ten, nine, eight!
+[curious] Bonus round! Blur Rush. Name the mystery picture before it clears.
+[excited] Snow Globe! [teasing] Sneaky repeat.
+[curious] Bonus round! Missing Picture. The word is Ugly Sweater. What's missing?
+[excited] A scowling monster face! [teasing] Ugly plus sweater.
+[playful] Bonus round! Odd One Out. Three belong. One doesn't.
+[excited] Three foods, one wreath. The wreath's out!
+[excited] Bonus round! Scramble Rush. Unscramble the letters before time's up.
+[excited] Snow Fort! [teasing] Tiles, sorted.
+[excited] Final bonus! Rapid Fire. Five flashes. Name them all!
+[excited] Ice Skates. Yule Log. Calling Birds. Sweet Tooth. Fairy Lights!
+[warm] Count your answers out of forty-five. Over thirty-eight, you're a Christmas legend.
+[cheerful] Comment your score, subscribe, and Merry Christmas!
