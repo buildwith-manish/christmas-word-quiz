@@ -35,3 +35,35 @@ Never write tokens into the repo or the git remote URL.
 ## Thumbnail
 
 `npx remotion still src/index.ts ChristmasThumbnail thumbnails/christmas-word-thumbnail.jpg --scale=1.5 --image-format=jpeg --jpeg-quality=95` renders the 1920x1080 YouTube thumbnail (under YouTube's 2 MB limit). Edit `src/christmas/Thumbnail.tsx` (`THUMB_DEFAULTS`: heading and the two clue pictures). To use another question, make the two sticker pictures with `python3 scripts/make_thumb_stickers.py public/christmas/clues/rNN_a.png public/christmas/thumb/rNN_a_sticker.png`. The heading font is Anton (SIL OFL, `public/fonts/Anton-OFL.txt`).
+
+## Bonus rounds (Two Pictures, One Christmas Word)
+Five bonus rounds play inside the `ChristmasRebus` video, each after its question and each opened by a 2.2 s
+"BONUS ROUND n of 5" ribbon card. Data: `src/data/bonus.ts`. Components: `src/rebus/bonus/` (shared `BonusFrame`: title pill, timer ring, reveal).
+
+| # | Round | After | Picture(s) | Play window |
+|---|-------|-------|------------|-------------|
+| 1 | Blur Rush | Q9 | Q5 Snow Globe, blur 40 px to 0 | 6 s |
+| 2 | Missing Picture | Q18 | Q12 Ugly Sweater, "?" tag flips to the monster face | 5 s |
+| 3 | Odd One Out | Q27 | Honey Ham, Yule Log, Wreath, Midnight Snack | 6 s |
+| 4 | Scramble Rush | Q36 | Q32 Snow Fort, SNOW / FORT tiles | 6 s |
+| 5 | Rapid Fire | Q45 | Q4, Q11, Q22, Q35, Q43, 1.5 s each | 7.5 s |
+
+A round only plays when its question is inside `first`..`last`, so the Shorts cut (`last: 6`) has none. Turn them all off
+with the `bonus` prop (`--props='{"bonus":false}'`, or `bonus` in the Studio props panel); the video is then the original 471.7 s.
+With them it is 547.7 s. Answer pictures come from `src/data/answerImages.ts` (question id to file in `public/christmas/answers/`).
+
+**Previewing.** `npm run rebus:preview` renders frames 0-899 of `ChristmasRebusPreview` (30 fps), the first 30 s, which ends
+before Q1 is done, so it never reaches a bonus round. To preview one, render its frame range (30 fps, ribbon card included):
+
+| Round | Frames |
+|-------|--------|
+| 1 Blur Rush | 2940-3395 |
+| 2 Missing Picture | 6174-6614 |
+| 3 Odd One Out | 9315-9770 |
+| 4 Scramble Rush | 12549-13004 |
+| 5 Rapid Fire | 15705-16175 |
+
+    npx remotion render src/index.ts ChristmasRebusPreview out/bonus1.mp4 --scale=0.3334 --crf=30 --x264-preset=veryfast --frames=2940-3395
+
+For a quick look at one round in both layouts without rendering the whole video, cut the range to the question before it, for example
+`--props='{"first":18,"last":18,"intro":false,"outro":false}'` (the round starts 14.8 s in).
