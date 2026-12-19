@@ -1,9 +1,11 @@
+import {BONUSES, type BonusDef} from '../data/bonus';
 import {LEVELS, REBUS, type RebusQuestion} from '../data/rebus';
+import {BONUS_CARD_SEC, bonusSegmentSec} from './bonus/clock';
 
 export const REBUS_FPS = 60;
 
 /** Section lengths in seconds. */
-export const TIMING = {intro: 5.4, level: 2.6, question: 10, outro: 8.5} as const;
+export const TIMING = {intro: 5.4, level: 2.6, question: 10, outro: 8.5, bonusCard: BONUS_CARD_SEC} as const;
 
 /** One question's clock, in seconds from the start of its scene. */
 export const Q = {
@@ -27,7 +29,9 @@ export type Segment =
   | {kind: 'intro'; from: number; dur: number}
   | {kind: 'outro'; from: number; dur: number}
   | {kind: 'level'; from: number; dur: number; level: LevelDef}
-  | {kind: 'question'; from: number; dur: number; q: RebusQuestion; level: LevelDef};
+  | {kind: 'question'; from: number; dur: number; q: RebusQuestion; level: LevelDef}
+  /** Ribbon card plus one bonus round, played right after question `bonus.afterQuestion`. */
+  | {kind: 'bonus'; from: number; dur: number; bonus: BonusDef};
 
 export interface TimelineOptions {
   /** First and last question id to include (default all 45). */
@@ -35,10 +39,12 @@ export interface TimelineOptions {
   last?: number;
   intro?: boolean;
   outro?: boolean;
+  /** Insert the bonus rounds after their question (default true). A round only plays when its question is inside first..last. */
+  bonus?: boolean;
 }
 
 export const buildSegments = (opts: TimelineOptions = {}): {segments: Segment[]; total: number} => {
-  const {first = 1, last = REBUS.length, intro = true, outro = true} = opts;
+  const {first = 1, last = REBUS.length, intro = true, outro = true, bonus = true} = opts;
   const segments: Segment[] = [];
   let at = 0;
   const push = (seg: {kind: Segment['kind']} & Record<string, unknown>, dur: number) => {
@@ -50,7 +56,11 @@ export const buildSegments = (opts: TimelineOptions = {}): {segments: Segment[];
     const qs = REBUS.filter((r) => r.level === level.key && r.id >= first && r.id <= last);
     if (!qs.length) continue;
     push({kind: 'level', level}, TIMING.level);
-    for (const q of qs) push({kind: 'question', q, level}, TIMING.question);
+    for (const q of qs) {
+      push({kind: 'question', q, level}, TIMING.question);
+      const b = bonus ? BONUSES.find((x) => x.afterQuestion === q.id) : undefined;
+      if (b) push({kind: 'bonus', bonus: b}, bonusSegmentSec(b.type));
+    }
   }
   if (outro) push({kind: 'outro'}, TIMING.outro);
   return {segments, total: at};

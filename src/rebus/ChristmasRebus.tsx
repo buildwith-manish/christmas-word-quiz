@@ -1,6 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {Background} from './Background';
+import {BONUS_TITLES} from '../data/bonus';
+import {BonusSegment} from './bonus/BonusSegment';
 import {Hud} from './Hud';
 import {Intro} from './Intro';
 import {LevelCard} from './LevelCard';
@@ -16,9 +18,11 @@ export type RebusProps = {
   last: number;
   intro: boolean;
   outro: boolean;
+  /** Play the five bonus rounds after Q9, Q18, Q27, Q36 and Q45 (only those inside first..last). */
+  bonus: boolean;
 };
 
-export const REBUS_DEFAULTS: RebusProps = {first: 1, last: 45, intro: true, outro: true};
+export const REBUS_DEFAULTS: RebusProps = {first: 1, last: 45, intro: true, outro: true, bonus: true};
 
 const Music: React.FC = () => {
   const {fps, durationInFrames} = useVideoConfig();
@@ -35,16 +39,16 @@ const Music: React.FC = () => {
 };
 
 /** The whole video: persistent stage (gradient, bokeh, snow), scenes in sequence, HUD on top, music underneath. */
-export const ChristmasRebus: React.FC<RebusProps> = ({first, last, intro, outro}) => {
+export const ChristmasRebus: React.FC<RebusProps> = ({first, last, intro, outro, bonus}) => {
   const {fps} = useVideoConfig();
-  const {segments} = React.useMemo(() => buildSegments({first, last, intro, outro}), [first, last, intro, outro]);
+  const {segments} = React.useMemo(() => buildSegments({first, last, intro, outro, bonus}), [first, last, intro, outro, bonus]);
   return (
     <AbsoluteFill>
       <Background />
       <Snow />
       {segments.map((s, i) => (
-        <Sequence key={i} from={Math.round(s.from * fps)} durationInFrames={Math.round(s.dur * fps)} name={s.kind === 'question' ? `Q${s.q.id} ${s.q.answer}` : s.kind === 'level' ? `Level ${s.level.title}` : s.kind}>
-          {s.kind === 'intro' ? <Intro /> : s.kind === 'outro' ? <Outro /> : s.kind === 'level' ? <LevelCard level={s.level} /> : <QuestionScene q={s.q} />}
+        <Sequence key={i} from={Math.round(s.from * fps)} durationInFrames={Math.round(s.dur * fps)} name={s.kind === 'question' ? `Q${s.q.id} ${s.q.answer}` : s.kind === 'level' ? `Level ${s.level.title}` : s.kind === 'bonus' ? `Bonus ${s.bonus.id} ${BONUS_TITLES[s.bonus.type]}` : s.kind}>
+          {s.kind === 'intro' ? <Intro /> : s.kind === 'outro' ? <Outro /> : s.kind === 'level' ? <LevelCard level={s.level} /> : s.kind === 'bonus' ? <BonusSegment bonus={s.bonus} /> : <QuestionScene q={s.q} />}
         </Sequence>
       ))}
       <Hud segments={segments} />
