@@ -7,30 +7,32 @@ import {BonusCard} from './BonusCard';
 import {BONUS_CARD_SEC, CLOCKS} from './clock';
 import {MissingPicture} from './MissingPicture';
 import {OddOneOut} from './OddOneOut';
+import {RapidFire} from './RapidFire';
 import {ScrambleRush} from './ScrambleRush';
 
 type RoundComponent<T extends BonusType> = React.FC<{def: BonusOf<T>}>;
 
-/** One component per round type. A round without a component yet just plays its ribbon card. */
-const ROUNDS: {[K in BonusType]?: RoundComponent<K>} = {
+/** One component per round type; adding a BonusType without a round is a compile error. */
+const ROUNDS: {[K in BonusType]: RoundComponent<K>} = {
   'blur-rush': BlurRush,
   'missing-picture': MissingPicture,
   'odd-one-out': OddOneOut,
   'scramble-rush': ScrambleRush,
+  'rapid-fire': RapidFire,
 };
 
 const renderRound = (bonus: BonusDef): React.ReactNode => {
   switch (bonus.type) {
     case 'blur-rush':
-      return ROUNDS['blur-rush'] ? React.createElement(ROUNDS['blur-rush'], {def: bonus}) : null;
+      return React.createElement(ROUNDS['blur-rush'], {def: bonus});
     case 'missing-picture':
-      return ROUNDS['missing-picture'] ? React.createElement(ROUNDS['missing-picture'], {def: bonus}) : null;
+      return React.createElement(ROUNDS['missing-picture'], {def: bonus});
     case 'odd-one-out':
-      return ROUNDS['odd-one-out'] ? React.createElement(ROUNDS['odd-one-out'], {def: bonus}) : null;
+      return React.createElement(ROUNDS['odd-one-out'], {def: bonus});
     case 'scramble-rush':
-      return ROUNDS['scramble-rush'] ? React.createElement(ROUNDS['scramble-rush'], {def: bonus}) : null;
+      return React.createElement(ROUNDS['scramble-rush'], {def: bonus});
     case 'rapid-fire':
-      return ROUNDS['rapid-fire'] ? React.createElement(ROUNDS['rapid-fire'], {def: bonus}) : null;
+      return React.createElement(ROUNDS['rapid-fire'], {def: bonus});
   }
 };
 

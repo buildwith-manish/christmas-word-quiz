@@ -86,3 +86,13 @@ export const tilePosition = (i: number, t: number, start: readonly number[], slo
   const lift = bump(t - (reveal + i * SCRAMBLE_STAGGER), 0.7) * 36;
   return {x: lerp(a.x, b.x, m) + d.x * k, y: lerp(a.y, b.y, m) + d.y * k - lift, rot: d.rot * k, m};
 };
+
+// --- Rapid Fire ------------------------------------------------------------------------------------------------
+
+export const FLASH_SEC = 1.5;
+
+/** Which picture is on screen at time t: -1 before the first flash, 0..n-1 during, n after the last one. */
+export const flashIndexAt = (t: number, playStart: number, n: number): number => {
+  if (t < playStart) return -1;
+  return Math.min(n, Math.floor((t - playStart) / FLASH_SEC));
+};
