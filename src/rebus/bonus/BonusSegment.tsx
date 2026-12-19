@@ -2,13 +2,16 @@ import React from 'react';
 import {Sequence, useVideoConfig} from 'remotion';
 import type {BonusDef, BonusOf, BonusType} from '../../data/bonus';
 import {BONUS_TITLES} from '../../data/bonus';
+import {BlurRush} from './BlurRush';
 import {BonusCard} from './BonusCard';
 import {BONUS_CARD_SEC, CLOCKS} from './clock';
 
 type RoundComponent<T extends BonusType> = React.FC<{def: BonusOf<T>}>;
 
 /** One component per round type. A round without a component yet just plays its ribbon card. */
-const ROUNDS: {[K in BonusType]?: RoundComponent<K>} = {};
+const ROUNDS: {[K in BonusType]?: RoundComponent<K>} = {
+  'blur-rush': BlurRush,
+};
 
 const renderRound = (bonus: BonusDef): React.ReactNode => {
   switch (bonus.type) {
