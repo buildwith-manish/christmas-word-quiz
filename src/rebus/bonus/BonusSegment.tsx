@@ -7,6 +7,7 @@ import {BonusCard} from './BonusCard';
 import {BONUS_CARD_SEC, CLOCKS} from './clock';
 import {MissingPicture} from './MissingPicture';
 import {OddOneOut} from './OddOneOut';
+import {ScrambleRush} from './ScrambleRush';
 
 type RoundComponent<T extends BonusType> = React.FC<{def: BonusOf<T>}>;
 
@@ -15,6 +16,7 @@ const ROUNDS: {[K in BonusType]?: RoundComponent<K>} = {
   'blur-rush': BlurRush,
   'missing-picture': MissingPicture,
   'odd-one-out': OddOneOut,
+  'scramble-rush': ScrambleRush,
 };
 
 const renderRound = (bonus: BonusDef): React.ReactNode => {
