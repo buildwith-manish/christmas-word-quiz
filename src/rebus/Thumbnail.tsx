@@ -86,12 +86,12 @@ export const RebusThumbnail: React.FC<Partial<RebusThumbProps>> = (props) => {
       </div>
 
       {/* clue pair, white sticker borders */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 150, bottom: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 46, paddingBottom: 18}}>
-        <Clue src={p.clueA} tilt={-4} w={590} h={500} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 150, bottom: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 30, paddingBottom: 18}}>
+        <Clue src={p.clueA} tilt={-4} w={570} h={570} />
         <svg width={100} height={100} viewBox="0 0 92 92" style={{filter: 'drop-shadow(0 0 14px rgba(43,220,255,0.75)) drop-shadow(0 8px 8px rgba(0,0,0,0.5))'}}>
           <path d="M34 6h24v28h28v24H58v28H34V58H6V34h28z" fill={CYAN} />
         </svg>
-        <Clue src={p.clueB} tilt={3} w={420} h={420} />
+        <Clue src={p.clueB} tilt={3} w={480} h={480} />
       </div>
 
       <div style={{position: 'absolute', inset: 0, border: `9px solid ${CYAN}`, boxShadow: 'inset 0 0 0 3px rgba(0,0,0,0.55), inset 0 0 40px rgba(43,220,255,0.28)'}} />
