@@ -122,7 +122,7 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
         </div>
       ) : null}
 
-      <div style={{position: 'absolute', left: L.answer.x - 520, top: L.answer.y - 120, width: 1040, height: 240, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(242,195,90,0.34) 0%, rgba(242,195,90,0) 68%)', opacity: glowP}} />
+      <div style={{position: 'absolute', left: L.answerAfter.x - 520, top: L.answerAfter.y - 120, width: 1040, height: 240, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(242,195,90,0.34) 0%, rgba(242,195,90,0) 68%)', opacity: glowP}} />
       {t >= Q.pic ? (
         <div style={{position: 'absolute', left: L.pic.x - L.pic.w / 2, top: L.pic.y - picH / 2, width: L.pic.w, height: picH, opacity: clamp01(picP * 1.6), transform: `scale(${lerp(0.82, 1, picP)}) rotate(${lerp(-2.5, 0, picP)}deg)`, borderRadius: 30, padding: picBorder, boxSizing: 'border-box', background: `linear-gradient(160deg, ${RB.goldPale}, ${RB.gold} 55%, ${RB.goldDeep})`, boxShadow: '0 26px 60px rgba(0,0,0,0.45), 0 0 80px rgba(242,195,90,0.25)'}}>
           <div style={{width: '100%', height: '100%', borderRadius: 30 - picBorder, overflow: 'hidden', position: 'relative'}}>
@@ -130,8 +130,8 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
           </div>
         </div>
       ) : null}
-      {t >= Q.reveal ? <AnswerText text={q.answer} t={t} start={Q.reveal + 0.15} x={L.answer.x} y={L.answer.y} width={L.w} size={L.answer.size} also={q.alsoAccept} /> : null}
-      <Confetti x={L.answer.x} y={L.answer.y} tau={t - Q.confetti} width={L.w} height={L.h} scale={L.portrait ? 0.9 : 1} />
+      {t >= Q.reveal ? <AnswerText text={q.answer} t={t} start={Q.reveal + 0.15} x={L.answerAfter.x} y={L.answerAfter.y} width={L.w} size={L.answerAfter.size} also={q.alsoAccept} /> : null}
+      <Confetti x={L.answerAfter.x} y={L.answerAfter.y} tau={t - Q.confetti} width={L.w} height={L.h} scale={L.portrait ? 0.9 : 1} />
     </AbsoluteFill>
   );
 };

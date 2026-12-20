@@ -91,7 +91,7 @@ describe('bonus timeline', () => {
     expect(bonusAfter(buildSegments({first: 10, last: 27}).segments).map((b) => b.after)).toEqual([18, 27]);
     expect(bonusAfter(buildSegments({first: 19, last: 36}).segments).map((b) => b.after)).toEqual([27, 36]);
   });
-  it('gives the Shorts cut (last: 6) no bonus rounds', () => {
+  it('gives a short cut (last: 6) no bonus rounds', () => {
     const {segments, total} = buildSegments({first: 1, last: 6});
     expect(segments.some((s) => s.kind === 'bonus')).toBe(false);
     expect(total).toBeCloseTo(TIMING.intro + levelSec('medium') + 6 * TIMING.question + TIMING.outro);

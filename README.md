@@ -48,7 +48,7 @@ Five bonus rounds play inside the `ChristmasRebus` video, each after its questio
 | 4 | Scramble Rush | Q36 | Q32 Snow Fort, SNOW / FORT tiles | 6 s |
 | 5 | Rapid Fire | Q45 | Q4, Q11, Q22, Q35, Q43, 1.5 s each | 7.5 s |
 
-A round only plays when its question is inside `first`..`last`, so the Shorts cut (`last: 6`) has none. Turn them all off
+A round only plays when its question is inside `first`..`last`, so a short cut (`last: 6`) has none. Turn them all off
 with the `bonus` prop (`--props='{"bonus":false}'`, or `bonus` in the Studio props panel); the video is then 499.9 s.
 With them it is 585.4 s (every scene is as long as its voiceover needs). Answer pictures come from `src/data/answerImages.ts` (question id to file in `public/christmas/answers/`).
 
@@ -76,4 +76,4 @@ For a quick look at one round in both layouts without rendering the whole video,
 Each question's two pictures are `public/christmas/clues/hNN_a.png` (left) and `hNN_b.png` (right), 2048x2048 transparent PNGs for all 45 questions, listed in `src/data/clueImages.ts`. The code-drawn SVG art in `src/art` is only a fallback for a question that isn't listed there (the test checks every listed file exists).
 
 ## Answer pictures
-`public/christmas/answers/christmas_NN_*.png` (3:2, mapped by question id in `src/data/answerImages.ts`). At every question's reveal the two tags merge, fade out, and the answer picture settles in their place in a gold frame with the answer word below (`Q.pic` in `timeline.ts`, `layout.pic` in `layout.ts`, landscape and Shorts). The bonus rounds use the same pictures.
+`public/christmas/answers/christmas_NN_*.png` (3:2, mapped by question id in `src/data/answerImages.ts`). At every question's reveal the two tags merge, fade out, and the answer picture settles in their place in a large gold frame (1080 px wide) with the answer word below it (`Q.pic` in `timeline.ts`, `layout.pic` / `answerAfter` in `layout.ts`). The video is landscape only (1920x1080). The bonus rounds use the same pictures.

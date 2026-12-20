@@ -15,7 +15,7 @@ import {buildSegments} from './timeline';
 import {buildVoiceCues} from './voice';
 
 export type RebusProps = {
-  /** First and last question to include (1..45). Use a small range for a Shorts cut. */
+  /** First and last question to include (1..45). Use a small range for a short cut. */
   first: number;
   last: number;
   intro: boolean;
