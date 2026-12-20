@@ -4,7 +4,7 @@ import type {WyrEpisode} from '../christmas-wyr/timeline';
 import {buildWyrIosTimeline, WYR_IOS_FPS, type WyrVoice} from './timeline';
 import {EndScreen, HookScreen, LevelScreen, QuestionScreen} from './screens';
 import {commentCallIds, P} from './design';
-import {Wallpaper} from './ui';
+import {Wallpaper, Watermark} from './ui';
 import {duckAmountAt, VoiceTrack} from './voice';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
@@ -71,6 +71,24 @@ const Music: React.FC<{totalFrames: number; voiceCues: readonly {from: number; t
   );
 };
 
+/**
+ * Channel watermark, same behaviour as the main branch: it animates in once when the first question starts, stays
+ * pinned top-right through every question, and fades out just before the end screen. It lives outside the
+ * sequences so its intro never replays.
+ */
+const LiveWatermark: React.FC<{since: number; until: number}> = ({since, until}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const fade = Math.min(1, Math.max(0, (until - t) / 0.4));
+  if (t < since || fade <= 0) return null;
+  return (
+    <div style={{position: 'absolute', inset: 0, zIndex: 50, opacity: fade, pointerEvents: 'none'}}>
+      <Watermark t={t - since} />
+    </div>
+  );
+};
+
 /** The wallpaper lives outside the sequences so it never restarts; sheets and dialogs dim it through `dim`. */
 const LiveWallpaper: React.FC<{dimAt: (frame: number) => number}> = ({dimAt}) => {
   const frame = useCurrentFrame();
@@ -102,6 +120,10 @@ export const WyrIosEpisodeVideo: React.FC<{episode: WyrEpisode; voice: WyrVoice}
       <LiveWallpaper dimAt={dimAt} />
       <Music totalFrames={timeline.totalFrames} voiceCues={timeline.voiceCues} />
       <VoiceTrack cues={timeline.voiceCues} />
+      <LiveWatermark
+        since={(timeline.segments.find((s) => s.kind === 'question')?.from ?? 0) / WYR_IOS_FPS}
+        until={(timeline.segments.find((s) => s.kind === 'end')?.from ?? timeline.totalFrames) / WYR_IOS_FPS}
+      />
       {timeline.segments.map((seg, i) => (
         <Sequence key={i} from={seg.from} durationInFrames={seg.frames} name={seg.kind === 'question' ? seg.q.id : seg.kind}>
           {seg.kind === 'hook' && <HookScreen title={episode.title} subtitle={episode.subtitle} frames={seg.frames} />}

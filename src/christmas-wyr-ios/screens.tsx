@@ -5,7 +5,7 @@ import {BAND, CARD, cardLeft, cardWidth, FONT_DISPLAY, FONT_TEXT, H, IMG, labelS
 import type {WyrLevel} from '../christmas-wyr/timeline';
 import type {WyrIosSegment} from './timeline';
 import {choiceImagePath} from './images';
-import {BaubleBadge, darkGlass, FlakePaper, glassBase, baubleScale, BaublePop, Lights, SnowCap, spring, Watermark} from './ui';
+import {BaubleBadge, darkGlass, FlakePaper, glassBase, baubleScale, BaublePop, Lights, SnowCap, spring} from './ui';
 
 /** Seconds between one bauble popping and the next. */
 const POP_STAGGER = 0.06;
@@ -213,8 +213,6 @@ export const QuestionScreen: React.FC<{seg: QuestionSeg; num: number; total: num
       {thinkSec >= 3 && [3, 2, 1].map((k) => <Sfx key={k} file="tink.wav" from={Math.round(introFrames + (thinkSec - k) * fps)} frames={14} volume={0.45} />)}
       {q.options.map((_, i) => <Sfx key={`bp${i}`} file="pop.wav" from={introFrames + thinkFrames + Math.round(i * POP_STAGGER * fps)} frames={20} volume={0.55} />)}
       <Sfx file="notif.wav" from={introFrames + thinkFrames} frames={Math.round(1.2 * fps)} volume={0.5} />
-
-      <Watermark t={t} />
 
       {/* cards */}
       {q.options.map((opt, i) => {
