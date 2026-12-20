@@ -5,7 +5,7 @@ import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remoti
  * YouTube thumbnail for "Christmas Would You Rather" (iOS edition), 1280 x 720 reference units, rendered as a still.
  * Same channel look as src/christmas/Thumbnail.tsx (navy, cyan frame, Anton, cyan accent word), tuned for click-through:
  * a split screen with two opposite worlds (snowy village vs beach Christmas, question 18), a cyan "OR" badge,
- * the choices written out under each picture, and a three-word heading with the question mark on the cyan word.
+ * and a three-word heading with the question mark on the cyan word. Nothing else to read: the two pictures say it.
  */
 export const WYR_THUMB = {width: 1280, height: 720} as const;
 
@@ -39,7 +39,7 @@ const useAnton = (): void => {
 
 const stroke = (px: number): React.CSSProperties => ({WebkitTextStroke: `${px}px #000`, paintOrder: 'stroke fill'});
 
-const Label: React.FC<{text: string; color: string; side: 'left' | 'right'}> = ({text, color, side}) => (
+export const Label: React.FC<{text: string; color: string; side: 'left' | 'right'}> = ({text, color, side}) => (
   <div
     style={{
       position: 'absolute',
@@ -69,10 +69,10 @@ export const WyrThumbnail: React.FC<Partial<WyrThumbProps>> = (props) => {
     <AbsoluteFill style={{background: '#050A18', fontFamily: FONT, overflow: 'hidden'}}>
       {/* two pictures split by a diagonal */}
       <div style={{position: 'absolute', inset: 0, clipPath: `polygon(0 0, ${mid + CUT}px 0, ${mid - CUT}px 100%, 0 100%)`}}>
-        <Img src={staticFile(p.left.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 60%', transform: 'scale(1.1)', transformOrigin: '25% 70%'}} />
+        <Img src={staticFile(p.left.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 60%'}} />
       </div>
       <div style={{position: 'absolute', inset: 0, clipPath: `polygon(${mid + CUT}px 0, 100% 0, 100% 100%, ${mid - CUT}px 100%)`}}>
-        <Img src={staticFile(p.right.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 60%', transform: 'scale(1.1)', transformOrigin: '75% 70%'}} />
+        <Img src={staticFile(p.right.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 60%'}} />
       </div>
       {/* cyan divider */}
       <svg width={1280} height={720} style={{position: 'absolute', inset: 0}}>
@@ -101,8 +101,6 @@ export const WyrThumbnail: React.FC<Partial<WyrThumbProps>> = (props) => {
         <span style={{color: CYAN}}>RATHER?</span>
       </div>
 
-      <Label text={p.left.label} color={p.left.color} side="left" />
-      <Label text={p.right.label} color={p.right.color} side="right" />
 
       {/* OR badge */}
       <div
