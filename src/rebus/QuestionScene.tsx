@@ -88,7 +88,8 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
   const ringScale = 1 + 0.06 * tickPulse(t);
 
   // Prompt line, then 3-2-1 digits, then the answer.
-  const promptP = textSpring(t, 1.6, 0.5) * (1 - textSpring(t, COUNT_END - 3.2, 0.4));
+  // Stays up through the whole countdown and leaves as the answer picture takes the stage.
+  const promptP = textSpring(t, 1.0, 0.5) * (1 - textSpring(t, Q.reveal - 0.1, 0.4));
   const digit = remSec > 0 && remSec <= 3 && t >= Q.countStart ? Math.ceil(remSec) : 0;
   const digitStart = COUNT_END - digit;
   const dp = digit ? spr(t, digitStart, 0.4) : 0;
@@ -113,8 +114,8 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
         <circle cx={ringSize / 2} cy={ringSize / 2} r={L.ringR} fill="none" stroke={ringCol} strokeWidth="10" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - rem)} transform={`rotate(-90 ${ringSize / 2} ${ringSize / 2})`} />
       </svg>
 
-      <div style={{position: 'absolute', left: L.answer.x - L.w / 2, top: L.answer.y - 30, width: L.w, textAlign: 'center', fontFamily: UI, fontWeight: 500, fontSize: L.portrait ? 42 : 46, color: RB.cream, opacity: promptP * 0.85, transform: `translateY(${(1 - promptP) * 12}px)`}}>
-        What&apos;s the Christmas word?
+      <div style={{position: 'absolute', left: L.prompt.x - L.w / 2, top: L.prompt.y - L.prompt.size * 0.62, width: L.w, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 700, fontSize: L.prompt.size, lineHeight: 1.1, letterSpacing: '0.01em', color: RB.cream, textShadow: '0 4px 24px rgba(0,0,0,0.45), 0 0 40px rgba(242,195,90,0.25)', opacity: promptP, transform: `translateY(${(1 - promptP) * -14}px)`}}>
+        Guess the Christmas word
       </div>
       {digit > 0 ? (
         <div style={{position: 'absolute', left: L.answer.x - 200, top: L.answer.y - 100, width: 400, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 700, fontSize: 170, color: RB.cream, textShadow: '0 0 40px rgba(232,86,112,0.55), 0 6px 0 rgba(0,0,0,0.25)', opacity: dp * (1 - dOut), transform: `scale(${lerp(1.45, 1, dp)})`, filter: dp < 0.99 ? `blur(${(1 - dp) * 10}px)` : undefined}}>

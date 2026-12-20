@@ -18,6 +18,8 @@ export interface Layout {
   mergeB: Pt;
   mergeScale: number;
   answer: Pt & {size: number};
+  /** The "Guess the Christmas word" line shown above the clue while the countdown runs (y is its vertical centre). */
+  prompt: Pt & {size: number};
   /** The answer picture shown at the reveal (3:2): centre and width. */
   pic: Pt & {w: number};
   /** Where the answer word sits once the picture is up (below it). */
@@ -52,6 +54,7 @@ export const layoutFor = (w: number, h: number): Layout => {
       mergeB: {x: cx + 206, y: 400},
       mergeScale: 0.72,
       answer: {x: cx, y: 800, size: 124},
+      prompt: {x: cx, y: 84, size: 58},
       pic: {x: cx, y: 420, w: 1080},
       answerAfter: {x: cx, y: 925, size: 112},
       hudTop: 44,
@@ -75,6 +78,7 @@ export const layoutFor = (w: number, h: number): Layout => {
     mergeB: {x: cx, y: 882},
     mergeScale: 0.72,
     answer: {x: cx, y: 1380, size: 112},
+    prompt: {x: cx, y: 1380, size: 52},
     pic: {x: cx, y: 780, w: 880},
     answerAfter: {x: cx, y: 1380, size: 112},
     hudTop: 84,
