@@ -77,3 +77,6 @@ Each question's two pictures are `public/christmas/clues/hNN_a.png` (left) and `
 
 ## Answer pictures
 `public/christmas/answers/christmas_NN_*.png` (3:2, mapped by question id in `src/data/answerImages.ts`). At every question's reveal the two tags merge, fade out, and the answer picture settles in their place in a large gold frame (1080 px wide) with the answer word below it (`Q.pic` in `timeline.ts`, `layout.pic` / `answerAfter` in `layout.ts`). The video is landscape only (1920x1080). The bonus rounds use the same pictures.
+
+## Rendering (4K)
+Actions > "Render video (chunked)" > Run workflow on this branch: composition `ChristmasRebus`, preset `rebus-final-4k` (3840x2160, 60 fps, CRF 17, loudness -14 LUFS). The channel watermark (the bulb with "QUIZ MATRIX", same badge as the main video) is on from the first question to the outro (`src/rebus/Watermark.tsx`).

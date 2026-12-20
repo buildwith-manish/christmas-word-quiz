@@ -10,6 +10,7 @@ import {Outro} from './Outro';
 import {QuestionScene} from './QuestionScene';
 import {Snow} from './Snow';
 import {VoiceTrack} from '../quiz/sound/VoiceTrack';
+import {Watermark} from './Watermark';
 import {REBUS_MUSIC} from './audio';
 import {buildSegments} from './timeline';
 import {buildVoiceCues} from './voice';
@@ -44,6 +45,9 @@ const Music: React.FC = () => {
 export const ChristmasRebus: React.FC<RebusProps> = ({first, last, intro, outro, bonus}) => {
   const {fps} = useVideoConfig();
   const {segments} = React.useMemo(() => buildSegments({first, last, intro, outro, bonus}), [first, last, intro, outro, bonus]);
+  // Watermark: from the first question to the outro, like the main video.
+  const watermarkSince = segments.find((s) => s.kind === 'question')?.from ?? 0;
+  const watermarkUntil = segments.find((s) => s.kind === 'outro')?.from ?? Number.POSITIVE_INFINITY;
   const voice = React.useMemo(() => buildVoiceCues(segments, fps), [segments, fps]);
   return (
     <AbsoluteFill>
@@ -57,6 +61,7 @@ export const ChristmasRebus: React.FC<RebusProps> = ({first, last, intro, outro,
       <Hud segments={segments} />
       <Music />
       <VoiceTrack cues={voice} />
+      <Watermark since={watermarkSince} until={watermarkUntil} />
     </AbsoluteFill>
   );
 };
