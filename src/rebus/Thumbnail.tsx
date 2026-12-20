@@ -4,8 +4,8 @@ import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remoti
 /**
  * YouTube thumbnail for "Two Pictures, One Christmas Word", 1280 x 720 reference units, rendered as a still
  * (README, "Thumbnail"). Same channel look as src/christmas/Thumbnail.tsx (navy, cyan frame, Anton, white outlined
- * stickers, cyan "+"), tuned for click-through: a short two-part promise, one cyan word, the funniest clue pair
- * (Q12: angry monster + sweater) as bait with the answer hidden behind a cyan "?", and a "45 puzzles" count badge.
+ * stickers, cyan "+"), tuned for click-through: the heading "GUESS CHRISTMAS WORD" with one cyan word and nothing else to read: just the funniest clue pair
+ * (Q12: angry monster + sweater), as large as possible, with the answer left out.
  */
 export const REBUS_THUMB = {width: 1280, height: 720} as const;
 
@@ -41,7 +41,7 @@ const stroke = (px: number): React.CSSProperties => ({WebkitTextStroke: `${px}px
 const Clue: React.FC<{src: string; tilt: number}> = ({src, tilt}) => (
   <Img
     src={staticFile(src)}
-    style={{width: 480, height: 480, objectFit: 'contain', transform: `rotate(${tilt}deg)`, filter: 'drop-shadow(0 0 3px rgba(0,0,0,0.6)) drop-shadow(0 16px 20px rgba(0,0,0,0.6))'}}
+    style={{width: 560, height: 560, objectFit: 'contain', transform: `rotate(${tilt}deg)`, filter: 'drop-shadow(0 0 3px rgba(0,0,0,0.6)) drop-shadow(0 16px 20px rgba(0,0,0,0.6))'}}
   />
 );
 
@@ -58,7 +58,7 @@ export const RebusThumbnail: React.FC<Partial<RebusThumbProps>> = (props) => {
           right: 0,
           top: 20,
           textAlign: 'center',
-          fontSize: 150,
+          fontSize: 116,
           lineHeight: 1.08,
           letterSpacing: '0.012em',
           whiteSpace: 'nowrap',
@@ -67,34 +67,18 @@ export const RebusThumbnail: React.FC<Partial<RebusThumbProps>> = (props) => {
           textShadow: '0 8px 0 rgba(0,0,0,0.45), 0 0 26px rgba(0,0,0,0.8)',
         }}
       >
-        <span style={{color: '#fff'}}>2 PICTURES </span>
-        <span style={{color: CYAN}}>1 WORD?</span>
+        <span style={{color: '#fff'}}>GUESS CHRISTMAS </span>
+        <span style={{color: CYAN}}>WORD</span>
       </div>
 
       {/* clue pair */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 168, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 4}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 138, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 4}}>
         <Clue src={p.clueA} tilt={-3} />
-        <svg width={96} height={96} viewBox="0 0 92 92" style={{margin: '0 -2px', filter: 'drop-shadow(0 6px 8px rgba(0,0,0,0.6))'}}>
+        <svg width={110} height={110} viewBox="0 0 92 92" style={{margin: '0 -2px', filter: 'drop-shadow(0 6px 8px rgba(0,0,0,0.6))'}}>
           <path d="M34 6h24v28h28v24H58v28H34V58H6V34h28z" fill={CYAN} stroke="#000" strokeWidth={7} strokeLinejoin="round" paintOrder="stroke" />
           <path d="M34 6h24v28h28v24H58v28H34V58H6V34h28z" fill={CYAN} />
         </svg>
         <Clue src={p.clueB} tilt={3} />
-      </div>
-
-      {/* count badge: the hook for "can I get them all?" */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          bottom: 22,
-          display: 'flex',
-          justifyContent: 'center',
-        }}
-      >
-        <div style={{background: CYAN, color: '#04121E', fontSize: 58, letterSpacing: '0.04em', padding: '4px 38px 2px', borderRadius: 14, border: '6px solid #000', boxShadow: '0 8px 0 rgba(0,0,0,0.45)', transform: 'rotate(-1.5deg)'}}>
-          45 PUZZLES. CAN YOU GET THEM ALL?
-        </div>
       </div>
 
       <div style={{position: 'absolute', inset: 0, border: `9px solid ${CYAN}`, boxShadow: 'inset 0 0 0 3px rgba(0,0,0,0.55), inset 0 0 40px rgba(43,220,255,0.28)'}} />
