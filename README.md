@@ -74,3 +74,6 @@ For a quick look at one round in both layouts without rendering the whole video,
 
 ## Clue pictures
 Each question's two pictures are `public/christmas/clues/hNN_a.png` (left) and `hNN_b.png` (right), 2048x2048 transparent PNGs for all 45 questions, listed in `src/data/clueImages.ts`. The code-drawn SVG art in `src/art` is only a fallback for a question that isn't listed there (the test checks every listed file exists).
+
+## Answer pictures
+`public/christmas/answers/christmas_NN_*.png` (3:2, mapped by question id in `src/data/answerImages.ts`). At every question's reveal the two tags merge, fade out, and the answer picture settles in their place in a gold frame with the answer word below (`Q.pic` in `timeline.ts`, `layout.pic` in `layout.ts`, landscape and Shorts). The bonus rounds use the same pictures.

@@ -4,6 +4,7 @@ import {idleDrift} from '../kit/motion';
 import {SfxTrack, type SfxEvent} from '../quiz/sound/SfxTrack';
 import type {RebusQuestion} from '../data/rebus';
 import {AnswerText} from './AnswerText';
+import {AnswerPic} from './bonus/ui';
 import {Confetti} from './Confetti';
 import {Knot} from './Knot';
 import {Ribbon} from './Ribbon';
@@ -22,6 +23,7 @@ const SFX: SfxEvent[] = [
   {sfx: 'tick-urgent', at: COUNT_END - 1, volume: 0.42},
   {sfx: 'tink', at: COUNT_END, volume: 0.4},
   {sfx: 'reveal-soft', at: Q.reveal + 0.05, volume: 0.8},
+  {sfx: 'swoosh-soft', at: Q.pic, volume: 0.35, rate: 1.1},
   {sfx: 'shimmer', at: Q.confetti, volume: 0.5},
   {sfx: 'swish', at: Q.exit, volume: 0.3},
 ];
@@ -65,6 +67,12 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
     rotate: -sway + (1 - pB) * 5,
   };
 
+  // The answer picture settles over the merged tags, which fade out underneath it.
+  const picP = spr(t, Q.pic, 0.65, 0.1);
+  const tagsOut = textSpring(t, Q.pic, 0.5);
+  const picH = L.pic.w * (2 / 3);
+  const picBorder = 10;
+
   // Knot and countdown ring.
   const knotIn = popSpring(t, Q.knotIn);
   const knotOut = spr(t, Q.reveal - 0.05, 0.45);
@@ -94,8 +102,8 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
     <AbsoluteFill style={{opacity: 1 - ex, transform: `translateY(${-26 * ex}px) scale(${1 + 0.02 * ex})`, filter: ex > 0.01 ? `blur(${ex * 8}px)` : undefined}}>
       <SfxTrack events={SFX} fps={fps} />
       <Ribbon layout={L} draw={spr(t, Q.ribbon, 0.75)} t={t} opacity={lerp(1, 0.55, clamp01(m))} />
-      <TagCard art={q.left.art} image={q.left.image} size={L.card} x={cardA.x} y={cardA.y} scale={cardA.scale} scaleX={sqX} scaleY={sqY} rotate={cardA.rotate} opacity={oA} blur={(1 - oA) * 10} />
-      <TagCard art={q.right.art} image={q.right.image} size={L.card} x={cardB.x} y={cardB.y} scale={cardB.scale} scaleX={sqX} scaleY={sqY} rotate={cardB.rotate} opacity={oB} blur={(1 - oB) * 10} />
+      <TagCard art={q.left.art} image={q.left.image} size={L.card} x={cardA.x} y={cardA.y} scale={cardA.scale} scaleX={sqX} scaleY={sqY} rotate={cardA.rotate} opacity={oA * (1 - tagsOut)} blur={(1 - oA) * 10} />
+      <TagCard art={q.right.art} image={q.right.image} size={L.card} x={cardB.x} y={cardB.y} scale={cardB.scale} scaleX={sqX} scaleY={sqY} rotate={cardB.rotate} opacity={oB * (1 - tagsOut)} blur={(1 - oB) * 10} />
 
       <div style={{position: 'absolute', left: L.knot.x - L.knotSize * 0.95, top: L.knot.y - L.knotSize * 0.95, transform: `scale(${knotScale})`, opacity: clamp01(knotIn)}}>
         <Knot size={L.knotSize} glow={glow} />
@@ -115,6 +123,13 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
       ) : null}
 
       <div style={{position: 'absolute', left: L.answer.x - 520, top: L.answer.y - 120, width: 1040, height: 240, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(242,195,90,0.34) 0%, rgba(242,195,90,0) 68%)', opacity: glowP}} />
+      {t >= Q.pic ? (
+        <div style={{position: 'absolute', left: L.pic.x - L.pic.w / 2, top: L.pic.y - picH / 2, width: L.pic.w, height: picH, opacity: clamp01(picP * 1.6), transform: `scale(${lerp(0.82, 1, picP)}) rotate(${lerp(-2.5, 0, picP)}deg)`, borderRadius: 30, padding: picBorder, boxSizing: 'border-box', background: `linear-gradient(160deg, ${RB.goldPale}, ${RB.gold} 55%, ${RB.goldDeep})`, boxShadow: '0 26px 60px rgba(0,0,0,0.45), 0 0 80px rgba(242,195,90,0.25)'}}>
+          <div style={{width: '100%', height: '100%', borderRadius: 30 - picBorder, overflow: 'hidden', position: 'relative'}}>
+            <AnswerPic id={q.id} w={L.pic.w - picBorder * 2} h={picH - picBorder * 2} style={{transform: `scale(${1 + 0.035 * clamp01((t - Q.pic) / 2.6)})`}} />
+          </div>
+        </div>
+      ) : null}
       {t >= Q.reveal ? <AnswerText text={q.answer} t={t} start={Q.reveal + 0.15} x={L.answer.x} y={L.answer.y} width={L.w} size={L.answer.size} also={q.alsoAccept} /> : null}
       <Confetti x={L.answer.x} y={L.answer.y} tau={t - Q.confetti} width={L.w} height={L.h} scale={L.portrait ? 0.9 : 1} />
     </AbsoluteFill>

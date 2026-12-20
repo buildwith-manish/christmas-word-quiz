@@ -26,6 +26,8 @@ export const Q = {
   countSec: 5,
   reveal: 6.8,
   confetti: 7.3,
+  /** The answer picture (public/christmas/answers) settles over the merged tags. */
+  pic: 7.3,
   exit: 9.9,
 } as const;
 /** Second at which the countdown reaches zero. */

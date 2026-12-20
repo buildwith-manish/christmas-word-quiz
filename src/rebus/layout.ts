@@ -18,6 +18,8 @@ export interface Layout {
   mergeB: Pt;
   mergeScale: number;
   answer: Pt & {size: number};
+  /** The answer picture shown at the reveal (3:2): centre and width. */
+  pic: Pt & {w: number};
   hudTop: number;
   hudPad: number;
   /** Distance the cards slide in from (px). */
@@ -48,6 +50,7 @@ export const layoutFor = (w: number, h: number): Layout => {
       mergeB: {x: cx + 206, y: 400},
       mergeScale: 0.72,
       answer: {x: cx, y: 800, size: 124},
+      pic: {x: cx, y: 406, w: 660},
       hudTop: 44,
       hudPad: 72,
       slide: 360,
@@ -69,6 +72,7 @@ export const layoutFor = (w: number, h: number): Layout => {
     mergeB: {x: cx, y: 882},
     mergeScale: 0.72,
     answer: {x: cx, y: 1380, size: 112},
+    pic: {x: cx, y: 780, w: 880},
     hudTop: 84,
     hudPad: 56,
     slide: 300,
