@@ -5,7 +5,7 @@ import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remoti
  * YouTube thumbnail for "Two Pictures, One Christmas Word", 1280 x 720 reference units, rendered as a still
  * (README, "Thumbnail"). Same channel look as src/christmas/Thumbnail.tsx (navy, cyan frame, Anton, white outlined
  * stickers, cyan "+"), tuned for click-through: the heading "GUESS CHRISTMAS WORD" with one cyan word and nothing else to read: just the funniest clue pair
- * (Q12: angry monster + sweater), as large as possible, with the answer left out.
+ * (Q6: reindeer + red nose = Rudolph), as large as possible, with the answer left out.
  */
 export const REBUS_THUMB = {width: 1280, height: 720} as const;
 
@@ -15,8 +15,8 @@ export interface RebusThumbProps {
 }
 
 export const REBUS_THUMB_DEFAULTS: RebusThumbProps = {
-  clueA: 'christmas/thumb/h12_a_sticker.png',
-  clueB: 'christmas/thumb/h12_b_sticker.png',
+  clueA: 'christmas/thumb/h06_a_sticker.png',
+  clueB: 'christmas/thumb/h06_b_sticker.png',
 };
 
 const CYAN = '#2BDCFF';
