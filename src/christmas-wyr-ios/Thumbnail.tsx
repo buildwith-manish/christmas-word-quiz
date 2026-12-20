@@ -4,19 +4,20 @@ import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remoti
 /**
  * YouTube thumbnail for "Christmas Would You Rather" (iOS edition), 1280 x 720 reference units, rendered as a still.
  * Same channel look as src/christmas/Thumbnail.tsx (navy, cyan frame, Anton, cyan accent word), tuned for click-through:
- * a split screen with two opposite worlds (snowy village vs beach Christmas, question 18), a cyan "OR" badge,
- * and a three-word heading with the question mark on the cyan word. Nothing else to read: the two pictures say it.
+ * a split screen with two opposite worlds (hot cocoa vs eggnog, question 3), a cyan "OR" badge,
+ * the two choices written large under their pictures, and a three-word heading with the question mark on the cyan word.
  */
 export const WYR_THUMB = {width: 1280, height: 720} as const;
 
 export interface WyrThumbProps {
-  left: {image: string; label: string; color: string};
-  right: {image: string; label: string; color: string};
+  /** shift: horizontal px nudge of the picture inside its half, so the subject sits clear of the diagonal. */
+  left: {image: string; label: string; color: string; shift: number};
+  right: {image: string; label: string; color: string; shift: number};
 }
 
 export const WYR_THUMB_DEFAULTS: WyrThumbProps = {
-  left: {image: 'wyr/q18_a.png', label: 'WHITE CHRISTMAS', color: '#C42846'},
-  right: {image: 'wyr/q18_b.png', label: '75° & SUNNY', color: '#16915F'},
+  left: {image: 'wyr/q3_a.png', label: 'HOT COCOA', color: '#C42846', shift: -300},
+  right: {image: 'wyr/q3_b.png', label: 'EGGNOG', color: '#16915F', shift: 340},
 };
 
 const CYAN = '#2BDCFF';
@@ -43,11 +44,11 @@ export const Label: React.FC<{text: string; color: string; side: 'left' | 'right
   <div
     style={{
       position: 'absolute',
-      bottom: 34,
-      [side]: 34,
+      bottom: 26,
+      [side]: 30,
       background: color,
       color: '#fff',
-      fontSize: 66,
+      fontSize: 60,
       letterSpacing: '0.03em',
       padding: '6px 28px 2px',
       borderRadius: 16,
@@ -69,10 +70,10 @@ export const WyrThumbnail: React.FC<Partial<WyrThumbProps>> = (props) => {
     <AbsoluteFill style={{background: '#050A18', fontFamily: FONT, overflow: 'hidden'}}>
       {/* two pictures split by a diagonal */}
       <div style={{position: 'absolute', inset: 0, clipPath: `polygon(0 0, ${mid + CUT}px 0, ${mid - CUT}px 100%, 0 100%)`}}>
-        <Img src={staticFile(p.left.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 60%'}} />
+        <Img src={staticFile(p.left.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', transform: `translate(${p.left.shift}px, 20px)`}} />
       </div>
       <div style={{position: 'absolute', inset: 0, clipPath: `polygon(${mid + CUT}px 0, 100% 0, 100% 100%, ${mid - CUT}px 100%)`}}>
-        <Img src={staticFile(p.right.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 60%'}} />
+        <Img src={staticFile(p.right.image)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', transform: `translate(${p.right.shift}px, 20px)`}} />
       </div>
       {/* cyan divider */}
       <svg width={1280} height={720} style={{position: 'absolute', inset: 0}}>
@@ -101,6 +102,9 @@ export const WyrThumbnail: React.FC<Partial<WyrThumbProps>> = (props) => {
         <span style={{color: CYAN}}>RATHER?</span>
       </div>
 
+
+      <Label text={p.left.label} color={p.left.color} side="left" />
+      <Label text={p.right.label} color={p.right.color} side="right" />
 
       {/* OR badge */}
       <div
