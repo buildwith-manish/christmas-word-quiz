@@ -15,8 +15,8 @@ export interface RebusThumbProps {
 }
 
 export const REBUS_THUMB_DEFAULTS: RebusThumbProps = {
-  clueA: 'christmas/thumb/h31_a_sticker.png',
-  clueB: 'christmas/thumb/h31_b_sticker.png',
+  clueA: 'christmas/thumb/h31_a_cutout.png',
+  clueB: 'christmas/thumb/h31_b_cutout.png',
 };
 
 const CYAN = '#2BDCFF';
@@ -38,11 +38,25 @@ const useAnton = (): void => {
 
 const stroke = (px: number): React.CSSProperties => ({WebkitTextStroke: `${px}px #000`, paintOrder: 'stroke fill'});
 
-const Clue: React.FC<{src: string; tilt: number}> = ({src, tilt}) => (
-  <Img
-    src={staticFile(src)}
-    style={{width: 520, height: 500, objectFit: 'contain', transform: `rotate(${tilt}deg)`, filter: 'drop-shadow(0 0 3px rgba(0,0,0,0.6)) drop-shadow(0 16px 20px rgba(0,0,0,0.6))'}}
-  />
+/**
+ * One clue: the picture itself (no outline), lifted off the background with a soft cyan backlight, a hairline
+ * rim light and a deep contact shadow. `size` is the box it is fitted into.
+ */
+const Clue: React.FC<{src: string; tilt: number; w: number; h: number}> = ({src, tilt, w, h}) => (
+  <div style={{position: 'relative', width: w, height: h, transform: `rotate(${tilt}deg)`}}>
+    <div style={{position: 'absolute', inset: '-14% -14%', borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(43,220,255,0.40), rgba(43,220,255,0.12) 55%, rgba(43,220,255,0) 100%)'}} />
+    <Img
+      src={staticFile(src)}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: w,
+        height: h,
+        objectFit: 'contain',
+        filter: 'drop-shadow(0 0 1px rgba(255,255,255,0.55)) drop-shadow(0 6px 6px rgba(0,0,0,0.35)) drop-shadow(0 22px 26px rgba(0,0,0,0.6))',
+      }}
+    />
+  </div>
 );
 
 export const RebusThumbnail: React.FC<Partial<RebusThumbProps>> = (props) => {
@@ -72,13 +86,12 @@ export const RebusThumbnail: React.FC<Partial<RebusThumbProps>> = (props) => {
       </div>
 
       {/* clue pair */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 160, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 4}}>
-        <Clue src={p.clueA} tilt={-3} />
-        <svg width={110} height={110} viewBox="0 0 92 92" style={{margin: '0 -2px', filter: 'drop-shadow(0 6px 8px rgba(0,0,0,0.6))'}}>
-          <path d="M34 6h24v28h28v24H58v28H34V58H6V34h28z" fill={CYAN} stroke="#000" strokeWidth={7} strokeLinejoin="round" paintOrder="stroke" />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 160, bottom: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 50, paddingBottom: 20}}>
+        <Clue src={p.clueA} tilt={-4} w={560} h={470} />
+        <svg width={104} height={104} viewBox="0 0 92 92" style={{filter: 'drop-shadow(0 0 14px rgba(43,220,255,0.75)) drop-shadow(0 8px 8px rgba(0,0,0,0.5))'}}>
           <path d="M34 6h24v28h28v24H58v28H34V58H6V34h28z" fill={CYAN} />
         </svg>
-        <Clue src={p.clueB} tilt={3} />
+        <Clue src={p.clueB} tilt={3} w={400} h={400} />
       </div>
 
       <div style={{position: 'absolute', inset: 0, border: `9px solid ${CYAN}`, boxShadow: 'inset 0 0 0 3px rgba(0,0,0,0.55), inset 0 0 40px rgba(43,220,255,0.28)'}} />
