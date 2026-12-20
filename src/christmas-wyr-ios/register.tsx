@@ -1,10 +1,11 @@
 import React from 'react';
-import {Composition} from 'remotion';
+import {Composition, Still} from 'remotion';
 import raw from '../../episodes/christmas-wyr.json';
 import {parseWyrEpisode} from '../christmas-wyr/timeline';
 import {buildWyrIosTimeline, parseWyrVoice, WYR_IOS_FPS} from './timeline';
 import {H, W} from './design';
 import {WyrIosEpisodeVideo} from './Episode';
+import {WYR_THUMB, WYR_THUMB_DEFAULTS, WyrThumbnail} from './Thumbnail';
 
 /**
  * "Christmas Would You Rather", iOS edition. Same episode data and timing as ChristmasWYR (episodes/christmas-wyr.json),
@@ -17,7 +18,8 @@ const voice = parseWyrVoice(raw);
 const timeline = buildWyrIosTimeline(episode, voice);
 
 const ChristmasWyrIosRegister: React.FC = () => (
-  <Composition
+  <>
+    <Composition
     id="ChristmasWYRiOS"
     component={WyrIosEpisodeVideo}
     durationInFrames={Math.max(1, timeline.totalFrames)}
@@ -26,6 +28,8 @@ const ChristmasWyrIosRegister: React.FC = () => (
     height={H}
     defaultProps={{episode, voice}}
   />
+    <Still id="ChristmasWYRiOSThumbnail" component={WyrThumbnail} width={WYR_THUMB.width} height={WYR_THUMB.height} defaultProps={WYR_THUMB_DEFAULTS} />
+  </>
 );
 
 export default ChristmasWyrIosRegister;
