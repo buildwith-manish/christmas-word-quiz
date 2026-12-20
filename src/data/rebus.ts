@@ -1,10 +1,14 @@
+import {clueImage} from './clueImages';
+
 export type RebusLevel = 'medium' | 'hard' | 'veryHard';
 
 export interface RebusPicture {
   /** Short plain-English description of the picture (also used as alt text). */
   label: string;
-  /** Key of the SVG art component in src/art/index.ts. */
+  /** Key of the SVG art component in src/art/index.ts (used when there is no image). */
   art: string;
+  /** Real picture, relative to public/ (see clueImages.ts). When set it is drawn instead of the SVG art. */
+  image?: string;
 }
 
 export interface RebusQuestion {
@@ -28,8 +32,8 @@ const q = (
   id,
   level,
   answer,
-  left: {label: left[0], art: left[1]},
-  right: {label: right[0], art: right[1]},
+  left: {label: left[0], art: left[1], image: clueImage(id, 'a')},
+  right: {label: right[0], art: right[1], image: clueImage(id, 'b')},
   ...(alsoAccept ? {alsoAccept} : {}),
 });
 

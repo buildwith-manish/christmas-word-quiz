@@ -94,8 +94,8 @@ export const QuestionScene: React.FC<{q: RebusQuestion}> = ({q}) => {
     <AbsoluteFill style={{opacity: 1 - ex, transform: `translateY(${-26 * ex}px) scale(${1 + 0.02 * ex})`, filter: ex > 0.01 ? `blur(${ex * 8}px)` : undefined}}>
       <SfxTrack events={SFX} fps={fps} />
       <Ribbon layout={L} draw={spr(t, Q.ribbon, 0.75)} t={t} opacity={lerp(1, 0.55, clamp01(m))} />
-      <TagCard art={q.left.art} size={L.card} x={cardA.x} y={cardA.y} scale={cardA.scale} scaleX={sqX} scaleY={sqY} rotate={cardA.rotate} opacity={oA} blur={(1 - oA) * 10} />
-      <TagCard art={q.right.art} size={L.card} x={cardB.x} y={cardB.y} scale={cardB.scale} scaleX={sqX} scaleY={sqY} rotate={cardB.rotate} opacity={oB} blur={(1 - oB) * 10} />
+      <TagCard art={q.left.art} image={q.left.image} size={L.card} x={cardA.x} y={cardA.y} scale={cardA.scale} scaleX={sqX} scaleY={sqY} rotate={cardA.rotate} opacity={oA} blur={(1 - oA) * 10} />
+      <TagCard art={q.right.art} image={q.right.image} size={L.card} x={cardB.x} y={cardB.y} scale={cardB.scale} scaleX={sqX} scaleY={sqY} rotate={cardB.rotate} opacity={oB} blur={(1 - oB) * 10} />
 
       <div style={{position: 'absolute', left: L.knot.x - L.knotSize * 0.95, top: L.knot.y - L.knotSize * 0.95, transform: `scale(${knotScale})`, opacity: clamp01(knotIn)}}>
         <Knot size={L.knotSize} glow={glow} />

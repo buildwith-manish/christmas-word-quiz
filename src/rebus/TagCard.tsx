@@ -1,10 +1,13 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {getArt} from '../art';
 import {Sparkle} from './Sparkle';
 import {DISPLAY, RB} from './theme';
 
 export interface TagCardProps {
   art: string;
+  /** A real picture (relative to public/) drawn instead of the SVG `art`. */
+  image?: string;
   size: number;
   x: number;
   y: number;
@@ -21,7 +24,7 @@ export interface TagCardProps {
 }
 
 /** One face of the tag: twine loop, cream card, gold dashed border, punched eyelet, and the picture (or the "?"). */
-const TagFace: React.FC<{art: string; size: number; mystery: boolean}> = ({art, size, mystery}) => {
+const TagFace: React.FC<{art: string; image?: string; size: number; mystery: boolean}> = ({art, image, size, mystery}) => {
   const Art = getArt(art);
   return (
     <>
@@ -75,6 +78,8 @@ const TagFace: React.FC<{art: string; size: number; mystery: boolean}> = ({art, 
               </svg>
             ))}
           </>
+        ) : image ? (
+          <Img src={staticFile(image)} style={{width: '100%', height: '100%', objectFit: 'contain', display: 'block'}} />
         ) : (
           <Art size="100%" />
         )}
@@ -87,7 +92,7 @@ const TagFace: React.FC<{art: string; size: number; mystery: boolean}> = ({art, 
  * A gift-tag card: cream card, gold dashed inner border, punched eyelet with a twine loop. Centred on (x, y).
  * With `flip` set it becomes a two-sided tag: the "?" front turns over to the picture on its back.
  */
-export const TagCard: React.FC<TagCardProps> = ({art, size, x, y, scale = 1, scaleX = 1, scaleY = 1, rotate = 0, opacity = 1, blur = 0, variant = 'art', flip}) => {
+export const TagCard: React.FC<TagCardProps> = ({art, image, size, x, y, scale = 1, scaleX = 1, scaleY = 1, rotate = 0, opacity = 1, blur = 0, variant = 'art', flip}) => {
   const frame: React.CSSProperties = {
     position: 'absolute',
     left: x - size / 2,
@@ -102,7 +107,7 @@ export const TagCard: React.FC<TagCardProps> = ({art, size, x, y, scale = 1, sca
   if (flip === undefined) {
     return (
       <div style={frame}>
-        <TagFace art={art} size={size} mystery={variant === 'mystery'} />
+        <TagFace art={art} image={image} size={size} mystery={variant === 'mystery'} />
       </div>
     );
   }
@@ -113,7 +118,7 @@ export const TagCard: React.FC<TagCardProps> = ({art, size, x, y, scale = 1, sca
           <TagFace art={art} size={size} mystery />
         </div>
         <div style={{position: 'absolute', inset: 0, backfaceVisibility: 'hidden', transform: 'rotateY(180deg)'}}>
-          <TagFace art={art} size={size} mystery={false} />
+          <TagFace art={art} image={image} size={size} mystery={false} />
         </div>
       </div>
     </div>

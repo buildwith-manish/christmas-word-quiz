@@ -69,8 +69,8 @@ export const MissingPicture: React.FC<{def: BonusOf<'missing-picture'>}> = ({def
       ) : (
         <Ribbon layout={ribbonLayout} draw={spr(t, 0.35, 0.75)} t={t} opacity={ribbonOpacity} />
       )}
-      <TagCard art={q.left.art} variant="mystery" flip={flip} size={card} x={A.x - slide * (1 - pA)} y={A.y - 14 * lift} scale={scaleA} rotate={sway - (1 - pA) * 5} opacity={oA} blur={(1 - oA) * 10} />
-      <TagCard art={q.right.art} size={card} x={Bc.x + slide * (1 - pB)} y={Bc.y} scale={0.84 + 0.16 * pB} rotate={-sway + (1 - pB) * 5} opacity={oB} blur={(1 - oB) * 10} />
+      <TagCard art={q.left.art} image={q.left.image} variant="mystery" flip={flip} size={card} x={A.x - slide * (1 - pA)} y={A.y - 14 * lift} scale={scaleA} rotate={sway - (1 - pA) * 5} opacity={oA} blur={(1 - oA) * 10} />
+      <TagCard art={q.right.art} image={q.right.image} size={card} x={Bc.x + slide * (1 - pB)} y={Bc.y} scale={0.84 + 0.16 * pB} rotate={-sway + (1 - pB) * 5} opacity={oB} blur={(1 - oB) * 10} />
       <div style={{position: 'absolute', left: knot.x - knotSize * 0.95, top: knot.y - knotSize * 0.95, transform: `scale(${knotScale})`, opacity: clamp01(knotIn)}}>
         <Knot size={knotSize} glow={glow} />
       </div>
